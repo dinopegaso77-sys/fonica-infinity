@@ -16,7 +16,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Registra le frasi
-        run: python voce/crea_voce.py
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -u voce/crea_voce.py
         env:
           RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
       - name: Salva i file
