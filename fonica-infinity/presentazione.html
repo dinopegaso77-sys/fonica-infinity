@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>rooMusic – Karaoke e tracce separate, gratis nel browser</title>
+<meta name="description" content="La tua sala prove in tasca: separa le canzoni in voce e strumenti, canta in karaoke col testo che scorre e suona con i tuoi effetti. Gratis, dal telefono o dal PC.">
+<meta name="theme-color" content="#07080d">
+<script>/* colori: lo stesso tema scelto nell'app */try{var _t=localStorage.getItem('f8_theme');document.documentElement.dataset.theme=/^(carta|nebbia|giallo|celeste|notte)$/.test(_t)?_t:'notte'}catch(e){document.documentElement.dataset.theme='notte'}</script>
+
+<link rel="canonical" href="https://roomusic.it/presentazione.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="rooMusic"><meta property="og:locale" content="it_IT"><meta property="og:type" content="website">
+<meta property="og:title" content="rooMusic · La tua sala prove in tasca">
+<meta property="og:description" content="Hai una canzone in testa? Separala in voce e strumenti, cantala in karaoke e suonaci sopra con i tuoi effetti. Gratis, dal telefono o dal PC.">
+<meta property="og:url" content="https://roomusic.it/presentazione.html"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Come collegare rooMusic: cloud R2 e RunPod passo passo", "description": "Video tutorial: crea lo spazio cloud Cloudflare R2, la regola CORS e le chiavi, l'account RunPod con la chiave API, e salva le chiavi in un file. Si fa una volta sola, in circa 20 minuti.", "thumbnailUrl": ["https://roomusic.it/video/copertina.jpg"], "uploadDate": "2026-11-27", "duration": "PT3M46S", "contentUrl": "https://roomusic.it/video/tutorial-collegamenti.mp4", "inLanguage": "it"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "rooMusic", "url": "https://roomusic.it/", "inLanguage": "it", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://roomusic.it/rm-share.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I miei brani e le mie chiavi finiscono da qualche parte?", "acceptedAnswer": {"@type": "Answer", "text": "No. rooMusic non ha archivi propri: brani, registrazioni e chiavi restano nel tuo browser e, se li colleghi, nel tuo cloud R2 e nel tuo RunPod, che sono account a tuo nome. L'autore dell'app non può aprirli. Su RunPod i file si cancellano a lavoro finito; ai siti per testi e copertine arriva solo il nome del brano."}}, {"@type": "Question", "name": "Quanto costa?", "acceptedAnswer": {"@type": "Answer", "text": "L'app è gratuita. Per separare i brani in modo veloce si collega un proprio account RunPod, un servizio a consumo: si paga solo il tempo di calcolo, pochi centesimi a brano. C'è anche un servizio gratuito, più lento."}}, {"@type": "Question", "name": "Devo installare qualcosa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si apre dal browser. Sul telefono e sul PC puoi aggiungerla alla schermata principale e usarla come un'app."}}, {"@type": "Question", "name": "Posso usare la mia scheda audio?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, sul computer: rooMusic riconosce gli ingressi della scheda audio, per voce e strumenti, e puoi ascoltarti in cuffia mentre suona la base. Su telefono e tablet no, perché il suono torna in cuffia con troppo ritardo."}}, {"@type": "Question", "name": "Dove finiscono i miei brani?", "acceptedAnswer": {"@type": "Answer", "text": "Restano sul tuo dispositivo, nel browser, e se vuoi anche in una cartella del tuo PC. Se preferisci, nel tuo spazio cloud Cloudflare R2, per ritrovarli su tutti i dispositivi. Puoi salvare in un file le tue chiavi e impostazioni, per ritrovarle sempre."}}, {"@type": "Question", "name": "Posso vederlo sul televisore?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Dal Palco tocca l'icona di trasmissione: con un TV con Chromecast o Google TV il testo e la tablatura vanno sul televisore, mentre la musica resta sul telefono o sulle casse. In alternativa puoi trasmettere tutto lo schermo del telefono."}}, {"@type": "Question", "name": "Posso imparare a suonare?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Con le Lezioni impari chitarra, basso, batteria e pianoforte passo passo: note, scale, accordi, spartiti, rudimenti, ritmi, accompagnamenti ed esercizi per le mani, anche con una tastiera MIDI collegata, con il manico che suona, il metronomo e l'allenamento del giorno. Funzionano anche senza internet."}}, {"@type": "Question", "name": "Posso usare qualsiasi canzone?", "acceptedAnswer": {"@type": "Answer", "text": "rooMusic non contiene e non vende musica: lavora sui file che scegli tu. Usala con brani acquistati regolarmente, tuoi o liberi da diritti, per studio e uso personale."}}]}</script>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+
+
+<style>
+:root{
+  --bg:#07080d;--bg2:#0d1020;--card:#12152a;--line:#2a3150;
+  --fg:#e8edff;--dim:#a3aed0;--ink:#ffffff;
+  --gold:#6fd8ff;
+  --goldgrad:linear-gradient(90deg,#5ee0ff 0%,#7f9bff 50%,#c06bff 100%);
+  --goldbtn:linear-gradient(90deg,#1d8fe0 0%,#5a5cf0 55%,#8a3df0 100%);
+  --f-lux:"rooText",system-ui,sans-serif;
+  --f-display:"rooText",system-ui,sans-serif;
+  --f-body:"rooText",system-ui,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.g{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid #6f7dff;transition:transform .15s ease,box-shadow .2s ease}
+.btn.pri{background:var(--goldbtn);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 26px rgba(110,130,255,.28)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 34px rgba(110,130,255,.4)}
+.btn.sec{background:rgba(0,0,0,.35);color:var(--fg);border-color:rgba(110,130,255,.55)}
+.btn:focus-visible{outline:2px solid #bfe9ff;outline-offset:3px}
+
+/* barra in alto */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+.nav.on{background:rgba(8,8,10,.86);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-lux);font-weight:700;letter-spacing:.14em;font-size:18px}
+.nav .logo img{height:42px;width:auto}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* apertura */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 38%,rgba(110,130,255,.14),transparent 60%),#05060b;padding:84px 0 48px!important}
+.hero .stage{position:relative;width:min(640px,96vw,90vh);aspect-ratio:16/9;margin:0 auto 10px}
+.hero .stage video,.hero .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 72%)}
+.hero .wrap{text-align:center}
+.eyebrow{font-family:var(--f-display);letter-spacing:.32em;text-transform:uppercase;font-size:13px;color:var(--dim);margin:0 0 10px}
+.hero h1{font-family:var(--f-lux);font-weight:700;font-size:clamp(34px,6vw,68px);line-height:1.05;letter-spacing:.04em;margin:0 0 14px;text-shadow:0 0 40px rgba(110,130,255,.25)}
+.hero p.lead{font-size:clamp(18px,2.2vw,23px);max-width:680px;margin:0 auto 26px;color:#e3e9ff}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* sezioni */
+section{padding:clamp(64px,10vw,120px) 0}
+.kicker{font-family:var(--f-display);letter-spacing:.28em;text-transform:uppercase;font-size:13px;color:var(--gold);margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--goldgrad)}
+h2{font-family:var(--f-lux);font-weight:700;font-size:clamp(28px,4.4vw,48px);line-height:1.12;margin:0 0 18px;letter-spacing:.02em}
+.intro-txt{max-width:720px;color:var(--dim);font-size:18px;margin:0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(110,130,255,.6),transparent);border:0;margin:0}
+
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.pillar{position:relative;background:linear-gradient(180deg,#141831,#0c0f1d);border:1px solid var(--line);border-radius:22px;padding:28px 26px 26px;overflow:hidden}
+.pillar::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--goldgrad);opacity:.8}
+.pillar .n{font-family:var(--f-lux);font-size:15px;color:var(--gold);letter-spacing:.2em}
+.pillar h3{font-family:var(--f-display);font-weight:700;font-size:24px;margin:6px 0 8px}
+.pillar p{margin:0 0 12px;color:var(--dim)}
+.pillar ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pillar li{padding-left:24px;position:relative}
+.pillar li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--goldgrad)}
+
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.who div{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg2)}
+.who b{display:block;font-family:var(--f-display);font-size:19px;margin-bottom:4px}
+.who span{color:var(--dim);font-size:16px}
+
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--goldbtn);color:var(--ink);font-family:var(--f-lux);font-weight:700;font-size:20px;margin-bottom:12px}
+.step h3{font-family:var(--f-display);margin:0 0 6px;font-size:20px}
+.step p{margin:0;color:var(--dim)}
+
+.pcgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:32px;align-items:start}
+.pccard{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg2)}
+.pccard h3{font-family:var(--f-display);margin:0 0 10px;font-size:21px}.pccard h4{font-family:var(--f-display);margin:2px 0 6px;font-size:18px}.pccard p{margin:0;color:var(--dim)}
+.pcside{display:grid;gap:12px}.pcn{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tips{margin:0;padding-left:22px;display:grid;gap:9px;color:var(--dim)}.tips b{color:var(--fg)}
+@media (max-width:820px){.pcgrid{grid-template-columns:1fr}}
+.faq{margin-top:30px;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--dim)}
+
+.final{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(110,130,255,.16),transparent 60%)}
+.final img{width:min(260px,60vw);margin:0 auto 22px}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.skip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--dim);font-size:16px;cursor:pointer}.skip input{width:22px;height:22px;accent-color:#6f7dff}
+.note{font-size:14px;color:#7d88ad;max-width:760px;margin:26px auto 0}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));color:#7d88ad;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:820px){
+  .pillars,.steps{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .who{grid-template-columns:1fr}
+  .nav .logo span{display:none}
+  .hero .cta .btn{width:100%}
+}
+
+/* ===== temi chiari (gli stessi dell'app) ===== */
+[data-theme=carta]{--bg:#f4f1ea;--bg2:#fbf9f4;--card:#fbf9f4;--line:#dcd5c6;--fg:#262a38;--dim:#5f5e57;--ink:#ffffff;--gold:#4a5aa8;--goldgrad:linear-gradient(90deg,#2f8fb8 0%,#4f66c4 50%,#7a55b8 100%);--goldbtn:linear-gradient(90deg,#4a5aa8 0%,#5c55a8 100%)}
+[data-theme=nebbia]{--bg:#edf1f5;--bg2:#f6f8fb;--card:#f6f8fb;--line:#d3dae3;--fg:#243040;--dim:#5a6573;--ink:#ffffff;--gold:#2d7899;--goldgrad:linear-gradient(90deg,#2a8fb5 0%,#4a6fc4 50%,#7056b5 100%);--goldbtn:linear-gradient(90deg,#2d7899 0%,#3f6aa8 100%)}
+[data-theme=giallo]{--bg:#f6f0df;--bg2:#fbf6e8;--card:#fbf6e8;--line:#e1d6b8;--fg:#33291a;--dim:#6f644c;--ink:#2e2104;--gold:#a8710f;--goldgrad:linear-gradient(90deg,#2f8fb8 0%,#6a55b8 55%,#b07a12 100%);--goldbtn:linear-gradient(90deg,#ebbb45 0%,#dc9e22 100%)}
+[data-theme=celeste]{--bg:#f6f0df;--bg2:#fbf6e8;--card:#fbf6e8;--line:#e1d6b8;--fg:#33291a;--dim:#6f644c;--ink:#0b2f3d;--gold:#1f7f9e;--goldgrad:linear-gradient(90deg,#2a8fb5 0%,#4a6fc4 50%,#7056b5 100%);--goldbtn:linear-gradient(90deg,#86d9f0 0%,#52b9dc 100%)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .hero{background:radial-gradient(ellipse at 50% 38%,rgba(110,130,255,.10),transparent 60%),var(--bg)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .hero h1{text-shadow:none}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .hero p.lead{color:var(--fg)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .btn{border-color:var(--line)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .btn.pri{box-shadow:0 4px 16px rgba(60,60,90,.18)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .btn.sec{background:var(--bg2);color:var(--fg);border-color:var(--line)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .nav.on{background:rgba(250,249,245,.9)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .pillar{background:var(--bg2)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .note,:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) footer{color:var(--dim)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .final img{box-shadow:none}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .divider{background:linear-gradient(90deg,transparent,var(--line),transparent)}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) #heroV{display:block}
+:is([data-theme=carta],[data-theme=nebbia],[data-theme=giallo],[data-theme=celeste]) .hero .stage img{-webkit-mask-image:none;mask-image:none;object-fit:contain}
+
+/* rooMusic: l'immagine di riserva compare solo se il video non parte */
+.hero .stage img{display:none}
+.hero .stage.novid img{display:block}
+
+.vtbox{margin:26px auto 0;max-width:960px}
+.vtbox video{display:block;width:100%;border-radius:18px;background:#000;border:1px solid var(--line);aspect-ratio:16/9}
+.vtbox video.vert{max-width:420px;margin:0 auto;aspect-ratio:9/16}
+.vtbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.vtbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.vtbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vtbtn[aria-pressed=false] #vtWave{display:none}
+
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 0;max-width:760px}
+.tribtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:22px;border:2px solid rgba(110,130,255,.45);background:rgba(255,255,255,.05);color:var(--fg);font:inherit;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.tribtn svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tribtn b{font-size:22px}
+.tribtn:hover{transform:translateY(-2px)}.tribtn[aria-selected=true]{border-color:#7fd7ff;background:linear-gradient(135deg,rgba(63,198,236,.22),rgba(165,90,224,.22))}
+.trok{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#2f8a5b;display:none}
+.trok:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}.tribtn.seen .trok{display:block}
+.tripanel{max-width:760px;margin:16px auto 0;padding:22px 24px;border-radius:22px;border:1px solid rgba(110,130,255,.35);background:rgba(255,255,255,.04);text-align:left}
+#tp-none{text-align:center;color:var(--dim)}.tripanel h3{margin:0 0 6px;font-size:26px}.tridesc{margin:0 0 12px;font-size:18px}
+.tripanel ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px;font-size:17px;line-height:1.45}.trinext{min-height:46px;font-size:16px}
+.triprog{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;color:var(--dim);font-weight:600}
+.tdots{display:inline-flex;gap:6px}.tdots i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(110,130,255,.6)}.tdots i.on{background:#2f8a5b;border-color:#2f8a5b}
+.trycta[hidden],.tripanel[hidden]{display:none}.trycta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 0;animation:tryin .6s ease}.bigcta{min-height:64px;font-size:21px;padding:0 40px}.trycta small{color:var(--dim)}
+@keyframes tryin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+html:not(.seen) .lockcta{display:none!important}html.seen .lockmsg{display:none}.lockmsg{margin:14px 0;font-weight:600}
+@media (max-width:560px){.tri{gap:8px}.tribtn{padding:14px 4px;border-radius:18px}.tribtn svg{width:38px;height:38px}.tribtn b{font-size:19px}.tripanel{padding:18px 16px}.tripanel h3{font-size:22px}.tridesc{font-size:17px}.tripanel ul{font-size:16px}}
+</style>
+<style>/* caratteri dentro l'app (Inter, licenza SIL OFL 1.1): niente richieste a Google */
+@font-face{font-family:"rooText";src:url("rm-text.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"rooText";src:url("rm-text-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="rooMusic"><img src="rm-logo.svg" alt="rooMusic"></a>
+    <a class="btn pri lockcta" href="./?app">Prova il programma</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="stage"><img src="rm-logo-verticale.svg" alt="Logo rooMusic"><video id="heroV" src="intro-roomusic-scuro.mp4" autoplay muted playsinline preload="auto" onerror="this.parentNode.classList.add('novid');this.style.display='none'"></video></div>
+    <div class="wrap">
+      <h1 class="g">La tua sala prove</h1>
+      <p class="lead">Prendi una canzone, togli la voce o uno strumento e mettiti al suo posto. Gratis, nel browser: telefono, tablet o computer.</p>
+      <a class="btn sec" href="#scegli">Scopri cosa puoi fare</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="scegli">
+    <div class="wrap">
+      <p class="kicker reveal">Cosa puoi fare</p>
+      <h2 class="g reveal">Canta, suona, impara</h2>
+      <p class="intro-txt reveal">Tocca le tre schede: in un minuto sai tutto quello che fa rooMusic.</p>
+      <div class="tri" role="tablist" aria-label="Cosa puoi fare con rooMusic">
+        <button class="tribtn" role="tab" id="tb-canta" aria-controls="tp-canta" aria-selected="false" data-t="canta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><b>Canta</b><i class="trok" aria-hidden="true"></i></button>
+        <button class="tribtn" role="tab" id="tb-suona" aria-controls="tp-suona" aria-selected="false" data-t="suona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><b>Suona</b><i class="trok" aria-hidden="true"></i></button>
+        <button class="tribtn" role="tab" id="tb-impara" aria-controls="tp-impara" aria-selected="false" data-t="impara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11M21.5 9v5"/></svg><b>Impara</b><i class="trok" aria-hidden="true"></i></button>
+      </div>
+      <div class="tripanel" id="tp-none"><p>Scegli una scheda qui sopra per cominciare.</p></div>
+      <div class="tripanel" role="tabpanel" id="tp-canta" aria-labelledby="tb-canta" hidden>
+        <h3 class="g">Canta le tue canzoni</h3>
+        <p class="tridesc">Prendi una canzone, togli la voce e canta tu al suo posto, come al karaoke.</p>
+        <ul>
+          <li><b>Voce tolta in un attimo:</b> rooMusic divide la canzone in voce e strumenti</li>
+          <li><b>Testo che scorre a tempo</b>, grande e chiaro, anche sul televisore</li>
+          <li><b>Tonalità più alta o più bassa:</b> l'app misura la tua voce e ti dice quella giusta</li>
+          <li><b>Registra il tuo video</b>, anche in duetto con un amico</li>
+        </ul>
+        <button class="btn sec trinext" data-next="suona">Avanti: Suona ›</button>
+      </div>
+      <div class="tripanel" role="tabpanel" id="tp-suona" aria-labelledby="tb-suona" hidden>
+        <h3 class="g">Suona con la tua band</h3>
+        <p class="tridesc">Togli il tuo strumento dal brano e suonaci sopra: il resto della band suona con te.</p>
+        <ul>
+          <li><b>Chitarra, basso, batteria e piano</b> separati, ognuno col suo volume</li>
+          <li><b>Tablature e accordi</b> che scorrono, accordatore e metronomo</li>
+          <li><b>Al computer:</b> scheda audio, amplificatori e pedali per voce e strumenti</li>
+          <li><b>Palco a schermo intero</b> e scaletta pronta per la serata</li>
+        </ul>
+        <button class="btn sec trinext" data-next="impara">Avanti: Impara ›</button>
+      </div>
+      <div class="tripanel" role="tabpanel" id="tp-impara" aria-labelledby="tb-impara" hidden>
+        <h3 class="g">Impara a suonare</h3>
+        <p class="tridesc">Lezioni passo passo per chitarra, basso, batteria e pianoforte, dalle prime note ai brani veri.</p>
+        <ul>
+          <li><b>Il manico, la griglia e la tastiera</b> ti mostrano dove mettere le dita</li>
+          <li><b>Allenamento del giorno:</b> pochi minuti, fatti apposta per te</li>
+          <li><b>Rallenta e ripeti</b> i passaggi difficili finché ti vengono</li>
+          <li><b>Con la tastiera MIDI</b> l'app ti aspetta nota per nota</li>
+        </ul>
+        <button class="btn sec trinext" data-next="canta">Rivedi: Canta ›</button>
+      </div>
+      <div class="triprog" id="triProg" aria-live="polite"><span class="tdots"><i></i><i></i><i></i></span><span id="triTxt">Schede viste: 0 di 3</span></div>
+      <div class="trycta" id="tryCta" hidden>
+        <a class="btn pri bigcta" href="./?app">Prova il programma</a>
+        <small>È gratis · nessuna registrazione · funziona nel browser</small>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="video">
+    <div class="wrap">
+      <p class="kicker reveal">Video tutorial</p>
+      <h2 class="g reveal">Collega rooMusic in 20 minuti</h2>
+      <p class="intro-txt reveal">Il cloud R2 per i tuoi brani e RunPod per separare le tracce, spiegati passo passo con la voce. Si fa una volta sola.</p>
+      <div class="vtbox reveal">
+        <video id="vt" controls playsinline preload="metadata" aria-label="Video tutorial: collegare il cloud R2 e RunPod"></video>
+        <div class="vtbar"><button class="vtbtn" id="vtVoice" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="vtWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Voce attiva</span></button><a class="vtbtn" href="./?app">Apri rooMusic e segui il video</a></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="pc">
+    <div class="wrap">
+      <p class="kicker reveal">Al computer</p>
+      <h2 class="g reveal">Il PC diventa la tua sala prove</h2>
+      <p class="intro-txt reveal">Con una scheda audio USB colleghi microfono, chitarra, basso e tastiera, ti ascolti in cuffia e mandi la musica alle casse. Con una scheda a 4 uscite, anche nel Palco, casse e cuffie sono separate: il pubblico sente base e voce, tu il tuo ascolto. rooMusic riconosce da sola ingressi e uscite. Su telefono e tablet il suono torna in cuffia con troppo ritardo per suonare dal vivo: lì usi il Palco per cantare con la base e il Video per registrarti.</p>
+      <div class="pcgrid">
+        <div class="pccard reveal">
+          <h3>Consigli per partire bene</h3>
+          <ol class="tips">
+            <li><b>Usa Chrome o Edge aggiornati</b> e installa l'app dal browser: si apre a tutto schermo come un programma.</li>
+            <li><b>Collega la scheda audio prima di aprire l'app.</b> Se la colleghi dopo, l'app se ne accorge e la usa da sola.</li>
+            <li><b>Regola il volume d'ingresso (GAIN)</b> cantando forte: la spia non deve diventare rossa.</li>
+            <li><b>Ascoltati con il «Direct monitor»</b> della scheda: senti la tua voce senza ritardo.</li>
+            <li><b>Per registrare usa le cuffie chiuse.</b> Senza cuffie la base rientra nel microfono: l'app la toglie lo stesso con «Ho cantato senza cuffie».</li>
+            <li><b>Casse sulle uscite principali (MAIN o 1-2), cuffie nella presa cuffie:</b> controlla che le manopole MAIN e PHONES non siano a zero.</li>
+            <li>Nel browser ogni scheda audio porta <b>al massimo 2 ingressi alla volta</b>: con schede a 4 ingressi scegli tu quali usare.</li>
+          </ol>
+        </div>
+        <div class="pcside">
+          <div class="pccard reveal"><span class="pcn">1 ingresso</span><h4>Una voce o uno strumento</h4><p>Behringer UMC22 · Focusrite Scarlett Solo · M-Audio M-Track Solo</p></div>
+          <div class="pccard reveal"><span class="pcn">2 ingressi</span><h4>Voce e strumento insieme</h4><p>Behringer UMC202HD o UMC204HD · Focusrite Scarlett 2i2 · PreSonus AudioBox USB 96 · Steinberg UR22C</p></div>
+          <div class="pccard reveal"><span class="pcn">4 ingressi</span><h4>Più musicisti</h4><p>Behringer UMC404HD (quella usata per provare rooMusic) · Steinberg UR44C · PreSonus Studio 68c</p></div>
+        </div>
+      </div>
+      <p class="note reveal">Sono solo esempi: va bene qualunque scheda audio USB che il computer riconosce, senza programmi speciali. I nomi dei prodotti sono marchi dei rispettivi proprietari; rooMusic non è collegata ai produttori e non riceve compensi da loro.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="privacy">
+    <div class="wrap">
+      <p class="kicker reveal">Privacy</p>
+      <h2 class="g reveal">La tua musica resta tua</h2>
+      <p class="intro-txt reveal">La tua privacy è tutelata: rooMusic non ha archivi propri. Nessun brano, registrazione, chiave o dato personale resta nei nostri sistemi.</p>
+      <div class="who">
+        <div class="reveal"><b class="g">Sul tuo dispositivo</b><span>Brani, tracce, impostazioni e chiavi restano nel tuo browser. Chi ha creato rooMusic non li vede e non li riceve.</span></div>
+        <div class="reveal"><b class="g">R2 e RunPod sono tuoi</b><span>Il cloud R2 e RunPod sono account a tuo nome: solo tu hai le chiavi. Su RunPod i brani si cancellano a lavoro finito, e nessuno, nemmeno l'autore, può aprire il tuo spazio.</span></div>
+        <div class="reveal"><b class="g">Siti esterni: solo il necessario</b><span>Per testi e copertine si invia solo il nome del brano o dell'artista. rooMusic non tiene copie di quello che mandi ai servizi esterni.</span></div>
+        <div class="reveal"><b class="g">Niente pubblicità</b><span>Nessun cookie e nessun tracciamento personale: contiamo solo le visite, in forma anonima. All'autore arrivano solo i messaggi che scrivi tu con «Dimmi la tua». Per qualsiasi domanda: <a href="mailto:info@roomusic.it">info@roomusic.it</a>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <p class="kicker reveal">Domande frequenti</p>
+      <h2 class="g reveal">Le risposte, in breve</h2>
+      <div class="faq">
+        <details class="reveal"><summary>I miei brani e le mie chiavi finiscono da qualche parte?</summary><p>No. rooMusic non ha archivi propri: brani, registrazioni e chiavi restano nel tuo browser e, se li colleghi, nel tuo cloud R2 e nel tuo RunPod, che sono account a tuo nome. L'autore dell'app non può aprirli. Su RunPod i file si cancellano a lavoro finito; ai siti per testi e copertine arriva solo il nome del brano.</p></details>
+      <details class="reveal"><summary>Quanto costa?</summary><p>L'app è gratuita. Per separare i brani in modo veloce si collega un proprio account RunPod, un servizio a consumo: si paga solo il tempo di calcolo, pochi centesimi a brano. C'è anche un servizio gratuito, più lento.</p></details>
+        <details class="reveal"><summary>Devo installare qualcosa?</summary><p>No. Si apre dal browser. Sul telefono e sul PC puoi aggiungerla alla schermata principale e usarla come un'app.</p></details>
+        <details class="reveal"><summary>Posso usare la mia scheda audio?</summary><p>Sì, sul computer: rooMusic riconosce gli ingressi della scheda audio, per voce e strumenti, e puoi ascoltarti in cuffia mentre suona la base. Su telefono e tablet no, perché il suono torna in cuffia con troppo ritardo.</p></details>
+        <details class="reveal"><summary>Dove finiscono i miei brani?</summary><p>Restano sul tuo dispositivo, nel browser, e se vuoi anche in una cartella del tuo PC. Se preferisci, nel tuo spazio cloud Cloudflare R2, per ritrovarli su tutti i dispositivi. Puoi salvare in un file le tue chiavi e impostazioni, per ritrovarle sempre.</p></details>
+        <details class="reveal"><summary>Posso vederlo sul televisore?</summary><p>Sì. Dal Palco tocca l'icona di trasmissione: con un TV con Chromecast o Google TV il testo e la tablatura vanno sul televisore, mentre la musica resta sul telefono o sulle casse. In alternativa puoi trasmettere tutto lo schermo del telefono.</p></details>
+        <details class="reveal"><summary>Posso imparare a suonare?</summary><p>Sì. Con le Lezioni impari chitarra, basso, batteria e pianoforte passo passo: note, scale, accordi, spartiti, rudimenti, ritmi, accompagnamenti ed esercizi per le mani, anche con una tastiera MIDI collegata, con il manico che suona, il metronomo e l'allenamento del giorno. Funzionano anche senza internet.</p></details>
+        <details class="reveal"><summary>Posso usare qualsiasi canzone?</summary><p>rooMusic non contiene e non vende musica: lavora sui file che scegli tu. Usala con brani acquistati regolarmente, tuoi o liberi da diritti, per studio e uso personale.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <img src="rm-logo-verticale.svg" alt="Logo rooMusic" class="reveal">
+      <h2 class="g reveal">Accendi la tua musica</h2>
+      <p class="intro-txt reveal" style="margin:0 auto">Apri rooMusic e prova con la tua canzone preferita.</p>
+      <p class="lockmsg"><a href="#scegli">Prima guarda le tre schede Canta, Suona e Impara</a>: poi il pulsante per provare si accende.</p>
+      <div class="cta reveal">
+        <a class="btn pri lockcta" href="./?app">Prova il programma</a>
+        <!-- PayPal nascosto per ora: <a class="btn sec" href="https://www.paypal.me/fonicainfinity" target="_blank" rel="noopener">Sostieni il progetto</a> -->
+      </div>
+      <label class="skip reveal"><input type="checkbox" id="skipPres"> La prossima volta apri direttamente l'app, senza questa presentazione</label>
+      <p class="note">rooMusic è uno strumento per lo studio e l'uso personale della musica. Non contiene, non vende e non distribuisce brani: chi la usa si impegna a rispettare il diritto d'autore.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© rooMusic</span><a href="mailto:info@roomusic.it">info@roomusic.it</a><a class="lockcta" href="./?app">Prova il programma</a></div>
+</footer>
+
+<script>
+(()=>{
+  const v=document.getElementById('heroV');
+  v.addEventListener('error',()=>{v.remove()});
+  const sk=document.getElementById('skipPres');try{sk.checked=localStorage.getItem('f8_skipPres')==='1'}catch(e){}
+  sk.onchange=()=>{try{sk.checked?localStorage.setItem('f8_skipPres','1'):localStorage.removeItem('f8_skipPres')}catch(e){}};
+  const nav=document.getElementById('nav');
+  const onS=()=>nav.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+<script>/* temi chiari: logo chiaro al posto di quello scuro */
+(function(){var t=document.documentElement.dataset.theme;if(!/^(carta|nebbia|giallo|celeste)$/.test(t))return;var C={carta:'#f4f1ea',nebbia:'#edf1f5',giallo:'#f6f0df',celeste:'#f6f0df'};var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',C[t]);
+  document.querySelectorAll('img').forEach(function(i){var a=i.getAttribute('src');if(a==='rm-logo.svg')i.src='rm-logo-chiaro.svg';else if(a==='rm-logo-verticale.svg')i.src='rm-logo-verticale-chiaro.svg'});var v=document.getElementById('heroV');if(v){v.src='intro-roomusic-chiaro.mp4';try{v.play()}catch(e){}}})();</script>
+<script>
+/* video tutorial: verticale sul telefono, orizzontale sul PC; la voce (stessa voce del tutorial dell'app) parte con ogni parte del video.
+   Se una frase dura più della sua parte, il video aspetta la fine della frase. */
+(function(){var v=document.getElementById('vt');if(!v)return;
+  var vert=matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+  v.src='video/tutorial-collegamenti'+(vert?'-verticale':'')+'.mp4';v.poster='video/copertina'+(vert?'-verticale':'')+'.jpg';if(vert)v.classList.add('vert');
+  var P=null,cur=-1,au=null,waiting=false,on=true,raf=0;
+  fetch('video/tutorial.json').then(function(r){return r.json()}).then(function(j){P=j.parti}).catch(function(){});
+  function stopAu(){if(au){try{au.pause()}catch(e){}au=null}waiting=false}
+  function seg(t){if(!P)return -1;for(var i=0;i<P.length;i++)if(t>=P[i].s&&t<P[i].s+P[i].d)return i;return -1}
+  function tick(){raf=0;if(v.paused&&!waiting)return;var t=v.currentTime,i=seg(t);
+    if(i!==cur){stopAu();cur=i;if(on&&i>=0){var off=t-P[i].s;au=new Audio('voce/'+P[i].h+'.mp3');au.onerror=function(){au=null};
+        au.onended=function(){au=null;if(waiting){waiting=false;v.play()}};
+        try{au.currentTime=Math.max(0,off-.2)}catch(e){}au.play().catch(function(){au=null})}}
+    else if(i>=0&&au&&!au.ended&&t>=P[i].s+P[i].d-.12&&!v.paused){waiting=true;v.pause()}
+    raf=requestAnimationFrame(tick)}
+  v.addEventListener('play',function(){if(au&&!waiting&&au.paused)au.play().catch(function(){});if(!raf)raf=requestAnimationFrame(tick)});
+  v.addEventListener('pause',function(){if(!waiting&&au)au.pause()});
+  v.addEventListener('seeking',function(){stopAu();cur=-1});
+  v.addEventListener('ended',stopAu);
+  document.getElementById('vtVoice').onclick=function(){on=!on;this.setAttribute('aria-pressed',on);this.querySelector('span').textContent=on?'Voce attiva':'Voce spenta';if(!on){var w=waiting;stopAu();if(w)v.play()}else cur=-1};
+})();
+</script>
+<script>
+/* tre schede: il pulsante «Prova il programma» si accende solo dopo averle viste tutte e tre */
+(function(){var K='f8_presSeen',seen={};try{if(localStorage.getItem(K)==='1')document.documentElement.classList.add('seen')}catch(e){}
+  var tabs=[].slice.call(document.querySelectorAll('.tribtn')),dots=document.querySelectorAll('.tdots i');
+  function upd(){var n=Object.keys(seen).length;dots.forEach(function(d,i){d.classList.toggle('on',i<n)});
+    var all=n>=3||document.documentElement.classList.contains('seen');
+    document.getElementById('triTxt').textContent=all?'Hai visto tutto: ora prova!':'Schede viste: '+n+' di 3';
+    var c=document.getElementById('tryCta');if(all&&c.hidden){c.hidden=false;document.documentElement.classList.add('seen');try{localStorage.setItem(K,'1')}catch(e){}}}
+  function show(t,focus){tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);document.getElementById('tp-'+b.dataset.t).hidden=!on;if(on){b.classList.add('seen');seen[t]=1}});
+    document.getElementById('tp-none').hidden=true;upd();if(focus){var p=document.getElementById('scegli');var y=p.getBoundingClientRect().top+scrollY-70;if(Math.abs(scrollY-y)>300)scrollTo({top:y,behavior:'smooth'})}}
+  tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  [].forEach.call(document.querySelectorAll('.trinext'),function(b){b.onclick=function(){show(b.dataset.next,true)}});
+  upd();
+})();
+</script>
+<!-- Cloudflare Web Analytics: conta solo le visite, in forma anonima e senza cookie --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5b57f722d9a4defb5ec1d75875777f4"}'></script>
+</body>
+</html>
