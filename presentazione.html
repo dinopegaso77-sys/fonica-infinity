@@ -159,6 +159,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .vtbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
 .vtbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vtbtn[aria-pressed=false] #vtWave{display:none}
+
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 0;max-width:760px}
+.tribtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:22px;border:2px solid rgba(110,130,255,.45);background:rgba(255,255,255,.05);color:var(--fg);font:inherit;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.tribtn svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tribtn b{font-size:22px}
+.tribtn:hover{transform:translateY(-2px)}.tribtn[aria-selected=true]{border-color:#7fd7ff;background:linear-gradient(135deg,rgba(63,198,236,.22),rgba(165,90,224,.22))}
+.trok{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#2f8a5b;display:none}
+.trok:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}.tribtn.seen .trok{display:block}
+.tripanel{max-width:760px;margin:16px auto 0;padding:22px 24px;border-radius:22px;border:1px solid rgba(110,130,255,.35);background:rgba(255,255,255,.04);text-align:left}
+#tp-none{text-align:center;color:var(--dim)}.tripanel h3{margin:0 0 6px;font-size:26px}.tridesc{margin:0 0 12px;font-size:18px}
+.tripanel ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px;font-size:17px;line-height:1.45}.trinext{min-height:46px;font-size:16px}
+.triprog{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;color:var(--dim);font-weight:600}
+.tdots{display:inline-flex;gap:6px}.tdots i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(110,130,255,.6)}.tdots i.on{background:#2f8a5b;border-color:#2f8a5b}
+.trycta[hidden],.tripanel[hidden]{display:none}.trycta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 0;animation:tryin .6s ease}.bigcta{min-height:64px;font-size:21px;padding:0 40px}.trycta small{color:var(--dim)}
+@keyframes tryin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+html:not(.seen) .lockcta{display:none!important}html.seen .lockmsg{display:none}.lockmsg{margin:14px 0;font-weight:600}
+@media (max-width:560px){.tri{gap:8px}.tribtn{padding:14px 4px;border-radius:18px}.tribtn svg{width:38px;height:38px}.tribtn b{font-size:19px}.tripanel{padding:18px 16px}.tripanel h3{font-size:22px}.tridesc{font-size:17px}.tripanel ul{font-size:16px}}
 </style>
 <style>/* caratteri dentro l'app (Inter, licenza SIL OFL 1.1): niente richieste a Google */
 @font-face{font-family:"rooText";src:url("rm-text.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -170,7 +186,7 @@ body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="rooMusic"><img src="rm-logo.svg" alt="rooMusic"></a>
-    <a class="btn pri" href="./?app">Apri l'app</a>
+    <a class="btn pri lockcta" href="./?app">Prova il programma</a>
   </div>
 </header>
 
@@ -179,104 +195,61 @@ body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
     <div class="stage"><img src="rm-logo-verticale.svg" alt="Logo rooMusic"><video id="heroV" src="intro-roomusic-scuro.mp4" autoplay muted playsinline preload="auto" onerror="this.parentNode.classList.add('novid');this.style.display='none'"></video></div>
     <div class="wrap">
       <h1 class="g">La tua sala prove</h1>
-      <p class="lead">Prendi una canzone, togli la voce o uno strumento e mettiti al suo posto. Canta, registra e duetta nel browser, sul PC, sul tablet e sullo smartphone. Per suonare dal vivo con la scheda audio c'è il computer.</p>
-      <div class="cta">
-        <a class="btn pri" href="./?app">Prova subito, è gratis</a>
-        <a class="btn sec" href="#cosa">Scopri cosa fa</a>
-      </div>
+      <p class="lead">Prendi una canzone, togli la voce o uno strumento e mettiti al suo posto. Gratis, nel browser: telefono, tablet o computer.</p>
+      <a class="btn sec" href="#scegli">Scopri cosa puoi fare</a>
     </div>
   </section>
 
   <hr class="divider">
 
-  <section id="cosa">
+  <section id="scegli">
     <div class="wrap">
-      <p class="kicker reveal">Cosa fa</p>
-      <h2 class="g reveal">Quattro strumenti in uno, a tutta energia</h2>
-      <p class="intro-txt reveal">rooMusic è pensata per chi ama la musica, a qualsiasi età: pulsanti grandi, scritte chiare e nessun programma da installare.</p>
-      <div class="pillars">
-        <article class="pillar reveal">
-          <div class="n">I</div>
-          <h3 class="g">Separa qualsiasi brano</h3>
-          <p>Da una canzone completa ottieni le tracce divise, pronte da usare.</p>
-          <ul>
-            <li>Voce, batteria, basso, chitarra, piano e altri strumenti</li>
-            <li>Testo trovato o trascritto in automatico</li>
-            <li>Riconosce le voci dei duetti e le colora</li>
-            <li>Anche un album intero, un brano dopo l'altro</li>
-            <li>Canzoni consigliate da comprare, e le più ascoltate del momento</li>
-            <li>Brani salvati sul dispositivo o nel tuo cloud, pronti ovunque</li>
-          </ul>
-        </article>
-        <article class="pillar reveal">
-          <div class="n">II</div>
-          <h3 class="g">Canta e suona</h3>
-          <p>Il karaoke e la sala prove che si adattano a te.</p>
-          <ul>
-            <li>Testo che scorre a tempo e melodia della voce</li>
-            <li>Tonalità più alta o più bassa, fino a 3 toni</li>
-            <li>Misura la tua estensione vocale: il brano si adatta a chi canta</li>
-            <li>Sul computer: pedaliera con effetti per voce e strumenti, con preset scelti per la canzone</li>
-            <li>Tablature, accordatore, metronomo e ripetizione dei passaggi</li>
-            <li>Lezioni di chitarra, basso, batteria e pianoforte, dalle basi all'avanzato, con allenamento del giorno</li>
-          </ul>
-        </article>
-        <article class="pillar reveal">
-          <div class="n">III</div>
-          <h3 class="g">Suona dal vivo</h3>
-          <p>Il palco di casa, o quello vero. Microfono e strumenti dal vivo si usano sul computer.</p>
-          <ul>
-            <li>Microfono e strumenti dalla tua scheda audio</li>
-            <li>Ti ascolti in cuffia mentre suona la base</li>
-            <li>Togli o rimetti uno strumento in un attimo</li>
-            <li>Scaletta della serata, da salvare e riaprire</li>
-            <li>Palco a schermo intero: testo, tablatura, tracce e duetto a portata di dito</li>
-            <li>Testo e tablatura anche sul televisore</li>
-          </ul>
-        </article>
-        <article class="pillar reveal">
-          <div class="n">IV</div>
-          <h3 class="g">Crea video e duetti</h3>
-          <p>Registra le tue esibizioni e condividile con chi vuoi.</p>
-          <ul>
-            <li>Sfondi, anche con le tue foto, e ritocco del viso</li>
-            <li>Duetto con il video di un amico, a schermo diviso</li>
-            <li>Video finale passo passo: voce a tempo, effetti, trucco, sfondo e labbra a tempo</li>
-            <li>Autotune naturale, o effetto robot se ti piace</li>
-            <li>Bozze da finire in un secondo momento, video pronto da salvare o condividere</li>
-          </ul>
-        </article>
+      <p class="kicker reveal">Cosa puoi fare</p>
+      <h2 class="g reveal">Canta, suona, impara</h2>
+      <p class="intro-txt reveal">Tocca le tre schede: in un minuto sai tutto quello che fa rooMusic.</p>
+      <div class="tri" role="tablist" aria-label="Cosa puoi fare con rooMusic">
+        <button class="tribtn" role="tab" id="tb-canta" aria-controls="tp-canta" aria-selected="false" data-t="canta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><b>Canta</b><i class="trok" aria-hidden="true"></i></button>
+        <button class="tribtn" role="tab" id="tb-suona" aria-controls="tp-suona" aria-selected="false" data-t="suona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><b>Suona</b><i class="trok" aria-hidden="true"></i></button>
+        <button class="tribtn" role="tab" id="tb-impara" aria-controls="tp-impara" aria-selected="false" data-t="impara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11M21.5 9v5"/></svg><b>Impara</b><i class="trok" aria-hidden="true"></i></button>
       </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section>
-    <div class="wrap">
-      <p class="kicker reveal">Per chi è</p>
-      <h2 class="g reveal">Per chiunque abbia una canzone nel cuore</h2>
-      <div class="who">
-        <div class="reveal"><b class="g">Cantanti</b><span>Basi senza voce, testo a tempo e la tonalità giusta per la tua voce, misurata dall'app.</span></div>
-        <div class="reveal"><b class="g">Musicisti</b><span>Togli il tuo strumento dal brano e suonaci sopra con i tuoi effetti, al computer.</span></div>
-        <div class="reveal"><b class="g">Cover band</b><span>Prove a casa e scaletta pronta per la serata.</span></div>
-        <div class="reveal"><b class="g">Chi studia musica</b><span>Lezioni di chitarra e basso con il manico che suona, di batteria con la griglia dei ritmi, di piano con tastiera e spartito; poi rallenta, ripeti i passaggi difficili, segui la tablatura.</span></div>
-        <div class="reveal"><b class="g">Serate karaoke</b><span>Testo grande e chiaro, anche sul TV, e duetti con i colori delle voci.</span></div>
-        <div class="reveal"><b class="g">Nonni e nipoti</b><span>Facile da usare insieme, per cantare e registrare un ricordo.</span></div>
+      <div class="tripanel" id="tp-none"><p>Scegli una scheda qui sopra per cominciare.</p></div>
+      <div class="tripanel" role="tabpanel" id="tp-canta" aria-labelledby="tb-canta" hidden>
+        <h3 class="g">Canta le tue canzoni</h3>
+        <p class="tridesc">Prendi una canzone, togli la voce e canta tu al suo posto, come al karaoke.</p>
+        <ul>
+          <li><b>Voce tolta in un attimo:</b> rooMusic divide la canzone in voce e strumenti</li>
+          <li><b>Testo che scorre a tempo</b>, grande e chiaro, anche sul televisore</li>
+          <li><b>Tonalità più alta o più bassa:</b> l'app misura la tua voce e ti dice quella giusta</li>
+          <li><b>Registra il tuo video</b>, anche in duetto con un amico</li>
+        </ul>
+        <button class="btn sec trinext" data-next="suona">Avanti: Suona ›</button>
       </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section>
-    <div class="wrap">
-      <p class="kicker reveal">Come si inizia</p>
-      <h2 class="g reveal">Tre passi e sei sul palco</h2>
-      <div class="steps">
-        <div class="step reveal"><h3>Apri l'app</h3><p>Funziona nel browser: Chrome, Edge o Brave, sul PC come sul telefono. Puoi anche aggiungerla alla schermata Home.</p></div>
-        <div class="step reveal"><h3>Carica una canzone</h3><p>Scegli un MP3 o un intero album: rooMusic lo separa in voce e strumenti e lo mette in Libreria. Per separare colleghi una volta sola RunPod, oppure il servizio gratuito più lento.</p></div>
-        <div class="step reveal"><h3>Canta e suona</h3><p>Togli la parte che vuoi fare tu, scegli la tonalità e premi Play. Se vuoi, registra il video.</p></div>
+      <div class="tripanel" role="tabpanel" id="tp-suona" aria-labelledby="tb-suona" hidden>
+        <h3 class="g">Suona con la tua band</h3>
+        <p class="tridesc">Togli il tuo strumento dal brano e suonaci sopra: il resto della band suona con te.</p>
+        <ul>
+          <li><b>Chitarra, basso, batteria e piano</b> separati, ognuno col suo volume</li>
+          <li><b>Tablature e accordi</b> che scorrono, accordatore e metronomo</li>
+          <li><b>Al computer:</b> scheda audio, amplificatori e pedali per voce e strumenti</li>
+          <li><b>Palco a schermo intero</b> e scaletta pronta per la serata</li>
+        </ul>
+        <button class="btn sec trinext" data-next="impara">Avanti: Impara ›</button>
+      </div>
+      <div class="tripanel" role="tabpanel" id="tp-impara" aria-labelledby="tb-impara" hidden>
+        <h3 class="g">Impara a suonare</h3>
+        <p class="tridesc">Lezioni passo passo per chitarra, basso, batteria e pianoforte, dalle prime note ai brani veri.</p>
+        <ul>
+          <li><b>Il manico, la griglia e la tastiera</b> ti mostrano dove mettere le dita</li>
+          <li><b>Allenamento del giorno:</b> pochi minuti, fatti apposta per te</li>
+          <li><b>Rallenta e ripeti</b> i passaggi difficili finché ti vengono</li>
+          <li><b>Con la tastiera MIDI</b> l'app ti aspetta nota per nota</li>
+        </ul>
+        <button class="btn sec trinext" data-next="canta">Rivedi: Canta ›</button>
+      </div>
+      <div class="triprog" id="triProg" aria-live="polite"><span class="tdots"><i></i><i></i><i></i></span><span id="triTxt">Schede viste: 0 di 3</span></div>
+      <div class="trycta" id="tryCta" hidden>
+        <a class="btn pri bigcta" href="./?app">Prova il programma</a>
+        <small>È gratis · nessuna registrazione · funziona nel browser</small>
       </div>
     </div>
   </section>
@@ -365,8 +338,9 @@ body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
       <img src="rm-logo-verticale.svg" alt="Logo rooMusic" class="reveal">
       <h2 class="g reveal">Accendi la tua musica</h2>
       <p class="intro-txt reveal" style="margin:0 auto">Apri rooMusic e prova con la tua canzone preferita.</p>
+      <p class="lockmsg"><a href="#scegli">Prima guarda le tre schede Canta, Suona e Impara</a>: poi il pulsante per provare si accende.</p>
       <div class="cta reveal">
-        <a class="btn pri" href="./?app">Apri l'app</a>
+        <a class="btn pri lockcta" href="./?app">Prova il programma</a>
         <!-- PayPal nascosto per ora: <a class="btn sec" href="https://www.paypal.me/fonicainfinity" target="_blank" rel="noopener">Sostieni il progetto</a> -->
       </div>
       <label class="skip reveal"><input type="checkbox" id="skipPres"> La prossima volta apri direttamente l'app, senza questa presentazione</label>
@@ -376,7 +350,7 @@ body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
 </main>
 
 <footer>
-  <div class="wrap"><span>© rooMusic</span><a href="mailto:info@roomusic.it">info@roomusic.it</a><a href="./?app">Apri l'app</a></div>
+  <div class="wrap"><span>© rooMusic</span><a href="mailto:info@roomusic.it">info@roomusic.it</a><a class="lockcta" href="./?app">Prova il programma</a></div>
 </footer>
 
 <script>
@@ -415,6 +389,21 @@ body{font-variant-numeric:tabular-nums;font-optical-sizing:auto}</style>
   v.addEventListener('seeking',function(){stopAu();cur=-1});
   v.addEventListener('ended',stopAu);
   document.getElementById('vtVoice').onclick=function(){on=!on;this.setAttribute('aria-pressed',on);this.querySelector('span').textContent=on?'Voce attiva':'Voce spenta';if(!on){var w=waiting;stopAu();if(w)v.play()}else cur=-1};
+})();
+</script>
+<script>
+/* tre schede: il pulsante «Prova il programma» si accende solo dopo averle viste tutte e tre */
+(function(){var K='f8_presSeen',seen={};try{if(localStorage.getItem(K)==='1')document.documentElement.classList.add('seen')}catch(e){}
+  var tabs=[].slice.call(document.querySelectorAll('.tribtn')),dots=document.querySelectorAll('.tdots i');
+  function upd(){var n=Object.keys(seen).length;dots.forEach(function(d,i){d.classList.toggle('on',i<n)});
+    var all=n>=3||document.documentElement.classList.contains('seen');
+    document.getElementById('triTxt').textContent=all?'Hai visto tutto: ora prova!':'Schede viste: '+n+' di 3';
+    var c=document.getElementById('tryCta');if(all&&c.hidden){c.hidden=false;document.documentElement.classList.add('seen');try{localStorage.setItem(K,'1')}catch(e){}}}
+  function show(t,focus){tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);document.getElementById('tp-'+b.dataset.t).hidden=!on;if(on){b.classList.add('seen');seen[t]=1}});
+    document.getElementById('tp-none').hidden=true;upd();if(focus){var p=document.getElementById('scegli');var y=p.getBoundingClientRect().top+scrollY-70;if(Math.abs(scrollY-y)>300)scrollTo({top:y,behavior:'smooth'})}}
+  tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  [].forEach.call(document.querySelectorAll('.trinext'),function(b){b.onclick=function(){show(b.dataset.next,true)}});
+  upd();
 })();
 </script>
 <!-- Cloudflare Web Analytics: conta solo le visite, in forma anonima e senza cookie --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5b57f722d9a4defb5ec1d75875777f4"}'></script>
