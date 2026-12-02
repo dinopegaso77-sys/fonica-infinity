@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="29/11 · 15:15"><meta name="pv-notes" content="Un solo Aiuto per tutto, con «Mostramelo» a voce. Presentazione nuova: Canta, Suona, Impara. Con il cloud collegato il brano arriva a RunPod dal tuo R2: niente più errore «manca il file audio» con i brani grandi."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="02/12 · 19:58"><meta name="pv-notes" content="Affina: scegli solo le tracce da rifare (le altre restano), dividi voce e cori, e decidi tu se toccare il testo. Il testo corretto a mano non si perde più e si può sempre rimettere. Sala prove: la riga del testo usa il lettore della Sala."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -445,6 +445,15 @@ a#bLic{display:inline-block;padding:10px 2px}
 .sheet>*{flex-shrink:0}
 .slsheet{height:min(860px,calc(100% - 20px));overflow:hidden;gap:10px}
 #ovTrAsk .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
+#ovAff .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
+.afgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.afck{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--raise);color:var(--fg);cursor:pointer;font-size:16px;line-height:1.2}
+.afck input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.afck small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.afck:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.afck.off{opacity:.45}
+.afh{margin:6px 0 0;font-size:15px;font-weight:700}
+.aflyr{display:flex;flex-direction:column;gap:8px}
 .slhead{display:flex;align-items:center;gap:10px}.slhead h3{flex:1;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slmore{border:1px solid var(--line);border-radius:12px;padding:0 10px}.slmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.slmore[open]{padding-bottom:10px}
 .slgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end}.slbtns{display:flex;gap:6px;flex-wrap:wrap}.slfull{grid-column:1/-1}
@@ -1580,7 +1589,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Un solo Aiuto per tutto, con «Mostramelo» a voce. Presentazione nuova: Canta, Suona, Impara. Con il cloud collegato il brano arriva a RunPod dal tuo R2: niente più errore «manca il file audio» con i brani grandi.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Affina: scegli solo le tracce da rifare (le altre restano), dividi voce e cori, e decidi tu se toccare il testo. Il testo corretto a mano non si perde più e si può sempre rimettere. Sala prove: la riga del testo usa il lettore della Sala.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -2796,6 +2805,21 @@ themeApply();</script>
   <p class="snote" id="taSpace"></p>
   <div class="row"><button class="chip" id="taNone">Solo originale</button><button class="chip pri grow" id="taGo">Separa il brano</button></div>
 </div></div>
+<div class="ov" id="ovAff" hidden><div class="sheet slsheet">
+  <div class="slhead"><h3>Cosa vuoi affinare?</h3><button class="mini" data-close>Chiudi</button></div>
+  <p class="snote">Scegli solo quello che non va. Tutto il resto del brano resta com'è: tracce, testo e tempi.</p>
+  <p class="afh">Tracce da rifare</p>
+  <div class="afgrid" id="afTracks"></div>
+  <p class="snote" id="afCost"></p>
+  <p class="afh">Testo</p>
+  <div class="aflyr">
+    <label class="afck"><input type="radio" name="afLyr" value="no" checked><span>Non toccarlo<small>parole e tempi restano come sono</small></span></label>
+    <label class="afck"><input type="radio" name="afLyr" value="sync"><span>Rimetti a tempo le mie parole<small>tengo il testo, rifaccio solo i tempi sulla voce</small></span></label>
+    <label class="afck"><input type="radio" name="afLyr" value="words"><span>Riascolta le parole dalla voce<small>rifà il testo da capo</small></span></label>
+  </div>
+  <p class="snote" id="afMan" hidden>Questo testo l'hai corretto a mano: la tua versione resta comunque salvata e puoi rimetterla quando vuoi.</p>
+  <div class="row"><button class="chip" data-close>Annulla</button><button class="chip pri grow" id="afGo" disabled>Affina</button></div>
+</div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -2807,7 +2831,8 @@ if(TVMODE)document.documentElement.classList.add('tvmode');
 const TC=(blu,oro)=>document.documentElement.dataset.theme==='blu'?blu:oro;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STEMS=[
- {k:'vocals',label:'Voce',re:/vocal|voce|voice|vox|sing|lead/i},
+ {k:'vocals',label:'Voce',re:/^(?!.*(backing|cori\b|coro\b|choir)).*(vocal|voce|voice|vox|sing|lead)/i},
+ {k:'backing',label:'Cori',re:/backing|cori\b|coro\b|choir/i},
  {k:'bass',label:'Basso',re:/bass|basso/i},
  {k:'drums',label:'Batteria',re:/drum|batter/i},
  {k:'guitar',label:'Chitarra',re:/guitar|chitarr/i},
@@ -3140,7 +3165,11 @@ async function openStored0(id,tok){let s=await dbGet(id);if(tok!==LQ.tok)return;
   if(tok!==LQ.tok)return;if(!Object.keys(bufs).length){toast('Non riesco a leggere l\'audio di questo brano');return}
   await loadSong({...s,stems:undefined,stored:true},bufs)}finally{BGW.loading--}}
 async function saveCur(fields){if(!song||!song.stored)return;const s=await dbGet(song.id);if(!s)return;Object.assign(s,fields);Object.assign(song,fields);await dbPut(s)}
-function saveLyr(){writeLrcSoon();const lyr=K.lines.map(l=>({t:l.t,s:l.s,st:l.st,w:l.w||null,p:l.p||0,pm:l.pm||0,pq:l.pq||0}));if(song){song.lyr=lyr;song.lyrOff=K.off}saveCur({lyr,lyrOff:K.off,lyrics:K.lines.map(l=>ts(l.t)+' '+l.s).join('\n')})}
+function saveLyr(man){writeLrcSoon();const lyr=K.lines.map(l=>({t:l.t,s:l.s,st:l.st,w:l.w||null,p:l.p||0,pm:l.pm||0,pq:l.pq||0}));const lyrics=K.lines.map(l=>ts(l.t)+' '+l.s).join('\n');if(song){song.lyr=lyr;song.lyrOff=K.off}
+  const f={lyr,lyrOff:K.off,lyrics};
+  /* testo corretto a mano (parole o tempi): da qui in poi nessuna separazione o trascrizione lo sostituisce, e ne resta una copia da ripristinare */
+  if(man&&song){f.lyrMan=Date.now();f.lyrManBak={lyr,lyrOff:K.off,lyrics,t:f.lyrMan};Object.assign(song,{lyrMan:f.lyrMan,lyrManBak:f.lyrManBak});try{lyrManUI()}catch(e){}}
+  saveCur(f);if(man)infoSoon()}
 
 /* ================= mixer ================= */
 function renderChans(){
@@ -3394,7 +3423,10 @@ function kBuild(){singAuto();setTimeout(partUI,0);const L=K.lines;
   const html=L.length?`<div class="kcount" aria-hidden="true"></div><div class="klines">${L.map((l,i)=>`<div class="kl ${l.st&&i?'st':''} ${l.p&&(K.duo||K.duoEdit)?'p'+l.p:''} ${l.pq&&(K.duo||K.duoEdit)?'pq':''} ${l.pm?'pmx':''}" data-kl="${i}">${lyrWords(l).map(w=>`<span class="kw">${esc(w.s)}</span>`).join(' ')}</div>`).join('')}</div>`
     :`<div class="kempty"><div>Nessun testo per questo brano.<br>Tocca <b>Trascrivi dalla voce</b>, oppure <b>Modifica</b> per scriverlo.</div></div>`;
   $$('.kpanel').forEach(P=>{P.innerHTML=html;delete P.dataset.ci});
-  $$('.kpanel [data-kl]').forEach(el=>el.onclick=()=>{if(K.duoEdit){const l=K.lines[+el.dataset.kl];if(!l)return;l.p=((l.p||0)+1)%4;l.pm=1;l.pq=0;singRecalc();$$(`.kpanel [data-kl="${el.dataset.kl}"]`).forEach(x=>{x.classList.remove('p1','p2','p3','pq');if(l.p)x.classList.add('p'+l.p);x.classList.add('pmx')});saveLyr();partUI();return}if(K.sync)return;const l=K.lines[+el.dataset.kl];if(l){seek(Math.max(0,l.t+K.off-.6));if(!playing())play()}})}
+  $$('.kpanel [data-kl]').forEach(el=>el.onclick=()=>{if(K.duoEdit){const l=K.lines[+el.dataset.kl];if(!l)return;l.p=((l.p||0)+1)%4;l.pm=1;l.pq=0;singRecalc();$$(`.kpanel [data-kl="${el.dataset.kl}"]`).forEach(x=>{x.classList.remove('p1','p2','p3','pq');if(l.p)x.classList.add('p'+l.p);x.classList.add('pmx')});saveLyr(1);partUI();return}if(K.sync)return;const l=K.lines[+el.dataset.kl];if(!l)return;const t=Math.max(0,l.t+K.off-.6);
+    /* in Sala prove si usa il suo lettore (quello della scheda audio), mai quello del Palco */
+    if(!$('#salaOv').hidden){salaSeekTo(t,true);return}
+    seek(t);if(!playing())play()})}
 $('#bVoices').onclick=voicesRun;
 $('#bDuo').onclick=()=>{K.duoEdit=!K.duoEdit;$('#bDuo').setAttribute('aria-pressed',K.duoEdit);$('#bDuo').textContent=K.duoEdit?'✓ Fatto':'🎭 Correggi a mano';$('#duoLeg').hidden=!K.duoEdit;$$('.kpanel').forEach(P=>P.classList.toggle('duoedit',K.duoEdit));partClasses();if(K.duoEdit){if(playing())pause();toast('Tocca le righe da correggere: 1 blu, 2 rosso, insieme giallo')}};
 function karaUpdate(cur,only){const L=K.lines;if(!L.length)return;const tt=cur-K.off;let idx=-1;for(let i=0;i<L.length;i++){if(L[i].t<=tt)idx=i;else break}
@@ -3408,11 +3440,11 @@ function karaUpdate(cur,only){const L=K.lines;if(!L.length)return;const tt=cur-K
     if(idx>=0&&!sy){const el=box.querySelector(`[data-kl="${idx}"]`);if(el){const ws=lyrWords(L[idx]);el.querySelectorAll('.kw').forEach((sp,j)=>{const w=ws[j];if(!w)return;const p=Math.max(0,Math.min(1,(tt-w.t)/Math.max(.08,w.e-w.t)));const v=Math.round(p*100)+'%';if(sp._p!==v){sp._p=v;sp.style.setProperty('--p',v)}})}}
     const kc=P.querySelector('.kcount');if(kc){const nx=L[idx+1];const lastEnd=idx>=0?L[idx].e:-1e9;let txt='';if(!sy&&nx&&nx.t-tt<=3.2&&nx.t-tt>0&&nx.t-lastEnd>3.5)txt='● '.repeat(Math.max(1,Math.ceil(nx.t-tt-.2))).trim();if(kc.textContent!==txt)kc.textContent=txt}})}
 function updOff(){$('#offVal').textContent=(K.off>0?'+':'')+K.off.toFixed(1).replace('.',',')+' s'}
-$('#offM').onclick=()=>{K.off=Math.round((K.off-.2)*10)/10;updOff();saveLyr()};
-$('#offP').onclick=()=>{K.off=Math.round((K.off+.2)*10)/10;updOff();saveLyr()};
+$('#offM').onclick=()=>{K.off=Math.round((K.off-.2)*10)/10;updOff();saveLyr(1)};
+$('#offP').onclick=()=>{K.off=Math.round((K.off+.2)*10)/10;updOff();saveLyr(1)};
 let kscale=+(prefGet('kscale')||1);const setK=v=>{kscale=Math.max(.7,Math.min(1.8,v));document.documentElement.style.setProperty('--kscale',kscale);prefSet('kscale',kscale);$$('.kpanel').forEach(P=>delete P.dataset.ci)};setK(kscale);
 $('#kSm').onclick=$('#pSm').onclick=()=>setK(kscale-.1);$('#kLg').onclick=$('#pLg').onclick=()=>setK(kscale+.1);
-$('#bAlign').onclick=()=>{if(!K.lines.length){openEdit('ly');return}if(song&&song.asr){const r=applyLyricsText(linesText(),true);if(r>=.25){kBuild();saveLyr();toast(`Testo messo a tempo sulle parole riconosciute (${Math.round(r*100)}%)`);return}}lyrAlign();kBuild();saveLyr();toast(stems.vocals?'Testo allineato sulla voce. Controlla e, se serve, sincronizza a mano':'Senza traccia voce l\'allineamento è approssimativo')};
+$('#bAlign').onclick=()=>{if(!K.lines.length){openEdit('ly');return}if(song&&song.asr){const r=applyLyricsText(linesText(),true);if(r>=.25){kBuild();saveLyr(1);toast(`Testo messo a tempo sulle parole riconosciute (${Math.round(r*100)}%)`);return}}lyrAlign();kBuild();saveLyr(1);toast(stems.vocals?'Testo allineato sulla voce. Controlla e, se serve, sincronizza a mano':'Senza traccia voce l\'allineamento è approssimativo')};
 
 /* ================= melodia della voce + microfono ================= */
 let guide=null,gMin=48,gMax=76;const HOP=0.06;
@@ -3875,7 +3907,7 @@ function updSync(){const items=syncT.kind==='ly'?K.lines:blocks;const it=items[s
 function markSync(){if(!syncT)return;const t=Math.max(0,now()-.15);if(syncT.kind==='ly'){const L=K.lines,i=syncT.i;L[i].t=Math.max(i?L[i-1].t+.2:0,t-K.off);L[i].w=null;for(let j=i+1;j<L.length;j++)if(L[j].t<=L[j-1].t)L[j].t=L[j-1].t+.3;lyrFix();K.sync.i=i+1}
   else blocks[syncT.i].t=t;syncT.i++;const items=syncT.kind==='ly'?K.lines:blocks;if(syncT.i>=items.length)endSync();else{updSync();$$('.kpanel').forEach(P=>delete P.dataset.ci)}}
 function endSync(){if(!syncT)return;const k=syncT.kind;syncT=null;K.sync=null;$('#syncbar').hidden=true;
-  if(k==='ly'){lyrFix();kBuild();saveLyr()}else{if(song)song.tab=tabText();parseTab();renderTab();saveCur({tab:song.tab})}toast('Sincronizzazione salvata')}
+  if(k==='ly'){lyrFix();kBuild();saveLyr(1)}else{if(song)song.tab=tabText();parseTab();renderTab();saveCur({tab:song.tab})}toast('Sincronizzazione salvata')}
 $('#syTap').onclick=markSync;$('#syStop').onclick=endSync;
 $('#bSyncLy').onclick=()=>startSync('ly');$('#bSyncTab').onclick=()=>startSync('tab');
 
@@ -4207,7 +4239,7 @@ if(location.protocol==='content:'||(isMobileOpen()&&location.protocol==='file:')
 function isMobileOpen(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
   if(e.key==='Escape'&&palOn){palOpen(false);return}
-  if(e.code==='Space'||(e.key==='Enter'&&syncT)){if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;e.preventDefault();if(e.repeat)return;syncT?markSync():(playing()?pause():play())}});
+  if(e.code==='Space'||(e.key==='Enter'&&syncT)){if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;e.preventDefault();if(e.repeat)return;if(!$('#salaOv').hidden){if(!SA.on){if(SP.on)sListenStop(true);else sListen()}return}syncT?markSync():(playing()?pause():play())}});
 
 /* ================= libreria e importazione ================= */
 let delArm=null;
@@ -4493,8 +4525,8 @@ const BATCH={on:false,i:0,n:0,res:null};
 const PV_SEP='bs_roformer_sw',FIX_EXP=518400,FIX_KEYS=['vocals','drums','bass','guitar','piano','other'];
 const FIX=(()=>{let o={};try{o=JSON.parse(prefGet('cloudFix')||'{}')}catch(e){}return{jobs:o.jobs||{},fails:o.fails||{},later:o.later||0,cand:null}})();
 function fixSave(){prefSet('cloudFix',JSON.stringify({jobs:FIX.jobs,fails:FIX.fails,later:FIX.later}))}
-function infoOf(s){const ls=s.noVoice?'none':(s.lsrc&&!s.asr?s.lsrc:lyrSrcOf(s));const has=s.asr?!!(s.asr.segments&&s.asr.segments.length):!!s.hasAsr;return{v:2,lsrc:ls,has:has?1:0,eng:s.asr?(s.asr.engine||''):(s.asrEng||''),lrc:s.lrclib?1:0,sep:s.sepModel||'',rhy:(s.beatSrc==='ai'||(s.drumAI&&s.drumAI.length))?1:0,t:Date.now()}}
-function fixNeeds(i){i=i||{};const n={asr:i.v>=2?lyrNeed({noVoice:i.lsrc==='none',hasAsr:!!i.has,asrEng:i.eng||'',lrclib:i.lrc?1:null}):!['voce','none'].includes(i.lsrc),sep:i.sep!==PV_SEP,rhy:!i.rhy};n.any=n.asr||n.sep||n.rhy;return n}
+function infoOf(s){const ls=s.noVoice?'none':(s.lsrc&&!s.asr?s.lsrc:lyrSrcOf(s));const man=s.lyrMan||s.man?1:0;const has=s.asr?!!(s.asr.segments&&s.asr.segments.length):!!s.hasAsr;return{v:2,lsrc:ls,has:has?1:0,eng:s.asr?(s.asr.engine||''):(s.asrEng||''),lrc:s.lrclib?1:0,sep:s.sepModel||'',rhy:(s.beatSrc==='ai'||(s.drumAI&&s.drumAI.length))?1:0,man,t:Date.now()}}
+function fixNeeds(i){i=i||{};const n={asr:i.man?false:i.v>=2?lyrNeed({noVoice:i.lsrc==='none',hasAsr:!!i.has,asrEng:i.eng||'',lrclib:i.lrc?1:null}):!['voce','none'].includes(i.lsrc),sep:i.sep!==PV_SEP,rhy:!i.rhy};n.any=n.asr||n.sep||n.rhy;return n}
 function fixSummary(L){const a=L.filter(x=>x.need.asr).length,b=L.filter(x=>x.need.sep).length,c=L.filter(x=>x.need.rhy).length,p=[];
   if(a)p.push(a+' con il testo non ascoltato dalla voce');if(b)p.push(b+' con la separazione vecchia');if(c)p.push(c+' senza battiti e batteria nuovi');return p.join(', ')+'.'}
 function fixCost(L){const sep=L.filter(x=>x.need.sep).length,oth=L.length-sep;const lo=sep*0.02+oth*0.005,hi=sep*0.05+oth*0.015;return'circa '+lo.toFixed(2).replace('.',',')+'–'+hi.toFixed(2).replace('.',',')+' $'}
@@ -4534,7 +4566,8 @@ async function fixPoll(){const J=Object.entries(FIX.jobs);if(!J.length)return;le
   fixSave();if(old)toast('Per sistemare i brani del cloud il servizio RunPod va aggiornato: pubblica la nuova versione del worker (New Release)')}
 /* risultato di RunPod nel cloud → nel brano */
 async function fixApply(o,full,dir,sum){const info=await (await r2Req('GET',o.key)).json();let reget=false;
-  const L=info.lyrics;if(L&&L.segments&&L.segments.length){const old=songLrcText(full);if(old.trim()&&lyrSrcOf(full)!=='voce')full.lyricsPrev=old;
+  const L=info.lyrics;if(L&&L.segments&&L.segments.length&&full.lyrMan){full.asr=L;full.noVoice=false}
+    else if(L&&L.segments&&L.segments.length){const old=songLrcText(full);if(old.trim()&&lyrSrcOf(full)!=='voce')full.lyricsPrev=old;
     let ln=linesFromAsr(L),lr=null;if(lyrEng()==='lrclib'){const X=await lrcOnVoice(full,L,0);if(X){ln=X.lines;lr=X.lrclib}}
     full.asr=L;full.lrclib=lr;full.noVoice=false;full.lyr=lyrStore(ln);full.lyrics=ln.map(l=>ts(l.t)+' '+l.s).join('\n');full.lyrOff=0}
   else if(info.done&&info.done.asr)full.noVoice=true;
@@ -4599,14 +4632,24 @@ function sepFail(e){const m=String(e&&e.message||e);if(BATCH.on)BATCH.err=m;sepE
 /* controllo LRCLIB prima di separare: se c'è il testo sincronizzato con la stessa durata non serve trascriverlo */
 /* salvataggio a passi, ognuno con un tempo massimo: se un passo si blocca lo dico e vado avanti (o mi fermo con un messaggio chiaro) */
 const sepTO=(p,ms,lab)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('TIMEOUT:'+lab)),ms))]);
+let SEP_OK=null;
 async function sepFinish(meta,stemsRec,bufs,note,asr,sing,rhy){
   const RP0=SEP_REPLACE&&SEP_REPLACE.f===sepFileObj?SEP_REPLACE:null;SEP_REPLACE=null;
   const id=RP0?RP0.id:'s'+Date.now().toString(36);const rec={id,title:meta.title||cleanName(sepFileObj.name),artist:meta.artist||'',album:meta.album||'',year:meta.year||'',created:Date.now(),lyrics:meta.lyrics||'',tab:'',stems:stemsRec};if(meta.lrc)rec.lrclib=meta.lrc;if(asr&&asr.segments&&asr.segments.length)rec.asr=asr;if(sing&&!sing.error&&sing.k!=null)rec.singers=sing;if(RP0)Object.assign(rec,RP0.keep,{stems:stemsRec});if(sepInfo.ep==='runpod'&&sepInfo.model)rec.sepModel=sepInfo.model;if(sepInfo.ep==='runpod'&&sepInfo.dropped){rec.dropChk=1;rec.dropped=sepInfo.dropped}const CLOUD=sepInfo.ep==='runpod'&&sepInfo.cloudFiles&&sepInfo.cloudFiles.length?sepInfo.cloudFiles:null;sepInfo.cloudFiles=null;if(CLOUD){rec.stems={};rec.cloudOnly=true;rec.cloudFiles=CLOUD}try{rhyApply(rec,rhy)}catch(e){console.warn('ritmo',e)}
-  if(rec.asr&&!(RP0&&RP0.keep&&RP0.keep.lyr)){rec.lyrHow=/^qwen/.test(rec.asr.engine||'')?'qwen':'whisper';if(lyrEng()==='lrclib'||lyrEng()==='mix'){const dur=Math.max(sepInfo.dur||0,...Object.values(bufs||{}).map(b=>b&&b.duration||0));spShow('Metto a tempo il testo di LRCLIB…',null,'save');let L=null;try{L=await sepTO(lrcOnVoice(rec,rec.asr,dur),40000,'testo')}catch(e){errAdd('Testo LRCLIB: nessuna risposta in 40 secondi, tengo il testo ascoltato dalla voce');console.warn(e)}if(L&&L.ratio){rec.lyr=lyrStore(L.lines);rec.lyrics=L.lines.map(l=>ts(l.t)+' '+l.s).join('\n');rec.lrclib=L.lrclib;rec.lyrHow='lrclib-w'}}}
+  /* affinate solo alcune tracce: le altre tornano quelle di prima (sul dispositivo o nel cloud) */
+  if(RP0&&RP0.part){const only=new Set(RP0.only),old=RP0.oldStems||{};rec.sepModel=RP0.oldModel||rec.sepModel;delete rec.dropChk;delete rec.dropped;
+    if(CLOUD){const base=sepInfo.r2Base||(R2P+songDirs(rec).join('/')+'/'),have=new Set(CLOUD.map(f=>f.k));
+      for(const [k,f] of Object.entries(RP0.oldCloud||{}))if(!only.has(k)&&!have.has(k)){CLOUD.push({...f});have.add(k)}
+      for(const [k,v] of Object.entries(old)){if(only.has(k)||have.has(k)||k==='mix'||!v||!v.data)continue;const key=base+v.name;let ok2=false;
+        try{await r2Req('HEAD',key);ok2=true}catch(e){try{spShow('Metto nel cloud la traccia «'+(SL[k]||k)+'» di prima…',null,'save');await r2Req('PUT',key,{body:new Blob([v.data]),ctype:r2Type(v.name)});ok2=true}catch(e2){console.warn('traccia di prima',e2)}}
+        if(ok2){CLOUD.push({k,key,name:v.name,size:v.data.byteLength||0});have.add(k)}}
+      rec.cloudFiles=CLOUD}
+    else for(const [k,v] of Object.entries(old)){if(only.has(k)||stemsRec[k]||k==='mix'||!v||!v.data)continue;stemsRec[k]=v;if(!BATCH.on&&bufs){try{bufs[k]=await decode(v.data.slice(0))}catch(e){}}}}
+  if(rec.asr&&!(RP0&&RP0.keep&&(RP0.keep.lyr||RP0.keep.lyrics))){rec.lyrHow=/^qwen/.test(rec.asr.engine||'')?'qwen':'whisper';if(lyrEng()==='lrclib'||lyrEng()==='mix'){const dur=Math.max(sepInfo.dur||0,...Object.values(bufs||{}).map(b=>b&&b.duration||0));spShow('Metto a tempo il testo di LRCLIB…',null,'save');let L=null;try{L=await sepTO(lrcOnVoice(rec,rec.asr,dur),40000,'testo')}catch(e){errAdd('Testo LRCLIB: nessuna risposta in 40 secondi, tengo il testo ascoltato dalla voce');console.warn(e)}if(L&&L.ratio){rec.lyr=lyrStore(L.lines);rec.lyrics=L.lines.map(l=>ts(l.t)+' '+l.s).join('\n');rec.lrclib=L.lrclib;rec.lyrHow='lrclib-w'}}}
   if(!CLOUD&&Object.values(stemsRec).some(v=>!LIGHT_RX.test(v.name||'')))await slimStems(stemsRec,p=>spShow('Salvo le tracce in MP3, più leggere… '+Math.round(p*100)+'%',p,'save'));
   spShow('Salvo il brano nella Libreria…',null,'save');let ok=null;try{ok=await sepTO(dbPut(rec),90000,'archivio')}catch(e){errAdd('Salvataggio nella Libreria bloccato per più di 90 secondi');IDBERR='BLOCCATO'}
   if(!ok&&IDBERR==='BLOCCATO'){sepFail(new Error('il salvataggio nella Libreria non risponde. Chiudi le altre schede o finestre di rooMusic (e l\'app installata, se è aperta), poi riprova: la separazione va rifatta.'));return}
-  if(ok)tombClear(rec);let saved=false;if(!CLOUD&&window.showDirectoryPicker&&dirHandle)saved=await exportSong(rec,false);
+  if(ok){tombClear(rec);SEP_OK=rec.id}let saved=false;if(!CLOUD&&window.showDirectoryPicker&&dirHandle)saved=await exportSong(rec,false);
   if(BATCH.on){if(!ok){sepFail(new Error('non riesco a salvare: '+await saveFailMsg()));return}if(r2On()){spShow('☁️ Salvo «'+rec.title+'» anche nel cloud…',null,'save');await r2Auto(rec);if(CLOUD&&RP0&&RP0.oldFiles){const kp=new Set(CLOUD.map(f=>f.name).concat(songFiles(rec).map(x=>x[0]),['pv-info.json']));const base=R2P+songDirs(rec).join('/')+'/';for(const n of RP0.oldFiles.filter(n=>!kp.has(n)))await r2Req('DELETE',base+n).catch(()=>{})}}BATCH.res='ok';sepEnd();spShow(`«${rec.title}» pronto in Libreria`,1);return}
   if(CLOUD){spShow('Salvo testo e informazioni nel cloud…',null,'save');try{await sepTO(r2SaveSong(rec),60000,'cloud')}catch(e){errAdd('Testo del brano non salvato nel cloud: '+(r2Err(e)||e.message))}
     if(RP0&&RP0.oldFiles){const kp=new Set(CLOUD.map(f=>f.name).concat(songFiles(rec).map(x=>x[0]),['pv-info.json']));const base=R2P+songDirs(rec).join('/')+'/';for(const n of RP0.oldFiles.filter(n=>!kp.has(n)))await r2Req('DELETE',base+n).catch(()=>{})}
@@ -4941,18 +4984,26 @@ async function sepRunpod(canFallback){if(!rp.key||!rp.ep){openSet();toast('Inser
     const big=ab.byteLength>RP_MAX&&!r2Ok();
     const pU=big?shrinkForRp(ab,sepFileObj.name,p=>spShow('Comprimo il brano per RunPod… '+Math.round(p*100)+'%',p,'send'),dec):Promise.resolve({ab,name:sepFileObj.name});
     const up=await pU;dec=null;if(sepAbort)return;
-    const RPk=SEP_REPLACE&&SEP_REPLACE.f===sepFileObj&&SEP_REPLACE.keep;const needAsr=!(RPk&&RPk.asr&&!RPk.lrclib);
-    spShow(needAsr?'Invio il brano a RunPod (separo, trascrivo il testo e riconosco le voci)…':'Invio il brano a RunPod (il testo c\'è già: separo e riconosco le voci)…',null,'send');
+    const RPo=SEP_REPLACE&&SEP_REPLACE.f===sepFileObj?SEP_REPLACE:null,RPk=RPo&&RPo.keep;const needAsr=!(RPo&&RPo.part)&&!(RPk&&(RPk.lyrMan||(RPk.asr&&!RPk.lrclib)));
+    const PART=RPo&&RPo.part?{only:RPo.only,cori:RPo.cori||undefined,mode:RPo.mode||undefined}:{};
+    spShow(RPo&&RPo.mode==='cori'?'Invio la voce a RunPod (divido la voce principale dai cori)…':RPo&&RPo.part?'Invio il brano a RunPod (rifaccio solo: '+RPo.only.map(k=>SL[k]||k).join(', ')+')…':needAsr?'Invio il brano a RunPod (separo, trascrivo il testo e riconosco le voci)…':'Invio il brano a RunPod (il testo c\'è già: separo e riconosco le voci)…',null,'send');
     const AIN=await rpAudio(up.ab,up.name);if(sepAbort){rpAudioDone(AIN);return}
     const reqM=(SEP_REPLACE&&SEP_REPLACE.f===sepFileObj&&SEP_REPLACE.model)||rp.model;sepInfo.model=reqM;
     /* con il cloud collegato RunPod salva le tracce direttamente su R2: al telefono torna solo un elenco */
     let put=null;sepInfo.r2Base=null;sepInfo.dur=dur;if(r2On()&&navigator.onLine){try{const pre={title:meta.title||cleanName(sepFileObj.name),artist:meta.artist||'',album:meta.album||'',year:meta.year||''};if(RPk)Object.assign(pre,RPk);
-      const base=R2P+songDirs(pre).join('/')+'/';put={};for(const k of ['vocals','bass','drums','other','guitar','piano'])put[k]=await r2Presign('PUT',base+k+'.m4a',6*3600);sepInfo.r2Base=base}catch(e){console.warn('presign',e);put=null;sepInfo.r2Base=null}}
-    let out;try{out=await rpCall({...AIN.in,model:reqM,bitrate:put?192:128,put:put||undefined,voices:true,rhythm:RP_RITMO,transcribe:needAsr,asr:asrEng(),language:lyrLang(meta&&meta.artist,SEP_REPLACE&&SEP_REPLACE.f===sepFileObj&&SEP_REPLACE.id),prompt:''})}
+      const base=R2P+songDirs(pre).join('/')+'/';put={};for(const k of (RPo&&RPo.only)||['vocals','bass','drums','other','guitar','piano'])put[k]=await r2Presign('PUT',base+k+'.m4a',6*3600);sepInfo.r2Base=base}catch(e){console.warn('presign',e);put=null;sepInfo.r2Base=null}}
+    let out;try{out=await rpCall({...AIN.in,...PART,model:reqM,bitrate:put?192:128,put:put||undefined,voices:true,rhythm:RP_RITMO,transcribe:needAsr,asr:asrEng(),language:lyrLang(meta&&meta.artist,SEP_REPLACE&&SEP_REPLACE.f===sepFileObj&&SEP_REPLACE.id),prompt:''})}
     catch(e){rpAudioDone(AIN);const m=String(e&&e.message||e);if(canFallback&&['NET','AUTH','NOEP'].includes(m))return 'rpdown';throw e}
     rpAudioDone(AIN);
+    /* RunPod ancora con la versione vecchia (non sa scaricare dal cloud): rimando il brano dentro la richiesta, compresso se serve */
+    if(out&&out.error&&/manca il file audio/.test(out.error)&&AIN.tmp&&!sepAbort){spShow('RunPod ha la versione vecchia: rimando il brano in un altro modo…',null,'send');
+      const sm=up.ab.byteLength>RP_MAX?await shrinkForRp(up.ab,up.name,p=>spShow('Comprimo il brano per RunPod… '+Math.round(p*100)+'%',p,'send')):up;
+      out=await rpCall({audio_b64:await abToB64(sm.ab),filename:sm.name,...PART,model:reqM,bitrate:put?192:128,put:put||undefined,voices:true,rhythm:RP_RITMO,transcribe:needAsr,asr:asrEng(),language:lyrLang(meta&&meta.artist,SEP_REPLACE&&SEP_REPLACE.f===sepFileObj&&SEP_REPLACE.id),prompt:''});
+      try{toast('Aggiorna RunPod: Manage → New Release, così i brani grandi passano dal cloud')}catch(e){}}
+    if(RPo&&RPo.part&&out&&!out.error){if(PART.mode==='cori'&&out.model!=='cori')throw new Error('per dividere i cori RunPod va aggiornato: carica i file nuovi di fonica-runpod e poi Manage → New Release');
+      const on=new Set(RPo.only);for(const k of Object.keys(out.stems||{}))if(!on.has(k))delete out.stems[k];for(const k of Object.keys(out.r2||{}))if(!on.has(k))delete out.r2[k];out.dropped=null}
     if(out&&out.model)sepInfo.model=out.model;sepInfo.dropped=out&&Array.isArray(out.dropped)?out.dropped:null;
-    if(reqM==='mix6'&&out&&out.model&&out.model!=='mix6'&&out.model!=='bs_roformer_sw'){toast('RunPod ha ancora la versione vecchia: per la separazione affinata aggiorna fonica-runpod e fai New Release')}
+    if(reqM==='mix6'&&!PART.mode&&out&&out.model&&out.model!=='mix6'&&out.model!=='bs_roformer_sw'){toast('RunPod ha ancora la versione vecchia: per la separazione affinata aggiorna fonica-runpod e fai New Release')}
     if(sepAbort||!out)return;
     if(out.error)throw new Error(out.error);
     sepInfo.extra='';spShow('Ricevo le tracce…',null,'down');
@@ -4964,7 +5015,7 @@ async function sepRunpod(canFallback){if(!rp.key||!rp.ep){openSet();toast('Inser
     else{for(const k of ks){const ab2=b64ToAb(out.stems[k]);stemsRec[k]={name:k+'.m4a',data:ab2};if(!BATCH.on)bufs[k]=await decode(ab2);i++;spShow('Ricevo le tracce…',i/ks.length,'down')}
     if(!ks.length)throw new Error('RunPod non ha restituito le tracce')}
     spShow('Salvo le tracce…',1,'save');
-    await sepFinish(meta,stemsRec,bufs,(out.note&&/processore/.test(out.note)?'la scheda video non andava: fatto sul processore, ':'')+(out.model==='bs_roformer_sw'?'separatore nuovo, ':'')+(out.rhythm&&!out.rhythm.error&&out.rhythm.engines?'battiti e batteria precisi, ':'')+(out.seconds?'lavoro su RunPod: '+fmt(out.seconds):''),out.lyrics,out.singers,out.rhythm);try{langLearn(meta&&meta.artist,out.lyrics)}catch(e){}}
+    await sepFinish(meta,stemsRec,bufs,(out.note&&/processore/.test(out.note)?'la scheda video non andava: fatto sul processore, ':'')+(out.model==='bs_roformer_sw'?'separatore nuovo, ':'')+(out.note&&/cori/.test(out.note)?out.note.split('; ').filter(x=>/cori|coro/.test(x)).join(', ')+', ':'')+(out.rhythm&&!out.rhythm.error&&out.rhythm.engines?'battiti e batteria precisi, ':'')+(out.seconds?'lavoro su RunPod: '+fmt(out.seconds):''),out.lyrics,out.singers,out.rhythm);try{langLearn(meta&&meta.artist,out.lyrics)}catch(e){}}
   catch(e){if(!sepAbort)sepFail(e)}}
 
 /* ================= testo dalla voce (Whisper su RunPod) ================= */
@@ -4995,7 +5046,9 @@ function linesFromAsr(asr){const out=[];let prevEnd=-9;
   if(out.length)out[0].st=true;return out}
 const linesText=()=>K.lines.map((l,i)=>(l.st&&i?'\n':'')+l.s).join('\n');
 const folderName=s=>safeName(s.title||'Brano');
-let lrcT=null;function writeLrcSoon(){clearTimeout(lrcT);lrcT=setTimeout(writeLrc,800)}
+let lrcT=null;/* le informazioni del brano nel cloud (pv-info.json) dicono anche che il testo è stato corretto a mano: così gli altri dispositivi e «Affina tutti» non lo toccano */
+let infoT=0;function infoSoon(){clearTimeout(infoT);infoT=setTimeout(async()=>{try{if(!song||!song.stored||!r2On()||/^esempio-/.test(song.id))return;const s=await dbGet(song.id);if(!s)return;await r2Req('PUT',R2P+songDirs(s).join('/')+'/pv-info.json',{body:JSON.stringify(infoOf(s)),ctype:'application/json'})}catch(e){console.warn('info',e)}},1500)}
+function writeLrcSoon(){clearTimeout(lrcT);lrcT=setTimeout(writeLrc,800)}
 async function writeLrc(){if(!song||!song.stored||!K.lines.length)return;const s=await dbGet(song.id);if(s)await lrcCopies(s)}
 /* il testo e i dati del brano vanno anche nelle copie: cartella del PC e cloud R2 */
 async function lrcCopies(s){const l=songLrc(s);if(!l)return;
@@ -5048,25 +5101,29 @@ async function wordsOnWhisper(s,W,Q,dur,L0){const m=lyrEng();
   if(m==='mix'||m==='lrclib'){const L=L0!==undefined?L0:await lrcOnVoice(s,W,dur);if(L&&L.ratio)return{lines:L.lines,how:'lrclib-w',ratio:L.ratio,lrclib:L.lrclib}}
   if(m==='mix'&&Q&&Q.segments&&Q.segments.length){const copy=linesFromAsr(Q).map(l=>({...l,w:null}));const r=alignToAsr(copy,W);if(r>=.25)return{lines:copy,how:'qwen-w',ratio:r}}
   return null}
-async function asrRun(force){if(!song)return;
+/* mode: 'sync' = tengo le tue parole e rifaccio solo i tempi sulla voce; 'words' = riascolto le parole; vuoto = come sempre
+   (ma un testo corretto a mano non si cambia mai da solo: solo i tempi) */
+async function asrRun(force,mode){if(!song)return;mode=mode||(song.lyrMan?'sync':'');if(mode==='sync'&&!K.lines.length)mode='';
   if(sepBusy){toast('Aspetta che finisca il lavoro in corso');return}
   if(!rp.key||!rp.ep){toast('Per trascrivere serve RunPod: inserisci chiave ed endpoint in Impostazioni');setSepMode('rp');openSet();return}
   const src=stems.vocals||stems.mix||stems.other;if(!src){toast('Questo brano non ha audio da trascrivere');return}
   if(!stems.vocals)toast('Senza la voce separata la trascrizione è meno precisa');
   pause();sepStart([['send','Invio'],['queue','In coda'],['split','Trascrizione'],['save','Testo']],'Trascrivo il testo',song.title||'');sepInfo.ep='runpod';
   try{spShow('Preparo la traccia della voce…',null,'send');const {b64,wname}=await vocB64(src,m=>spShow(m,null,'send'));if(sepAbort)return;spShow('Invio la voce a RunPod…',null,'send');
-    const out=await rpCall({mode:'transcribe',audio_b64:b64,filename:wname,asr:asrEng(),language:lyrLang(song.artist,song.id),prompt:song.lrclib?'':K.lines.map(l=>l.s).join(' ').slice(0,700)});
+    const out=await rpCall({mode:'transcribe',audio_b64:b64,filename:wname,asr:asrEng(),language:lyrLang(song.artist,song.id),prompt:song.lrclib||mode==='words'?'':K.lines.map(l=>l.s).join(' ').slice(0,700)});
     if(sepAbort||!out)return;if(out.error)throw new Error(out.error);
     const asr=out.lyrics;try{langLearn(song.artist,asr)}catch(e){}if(!asr||!asr.segments||!asr.segments.length)throw new Error('Non ho riconosciuto parole in questa traccia');
-    let Q=null,L0;if((lyrEng()==='mix'||lyrEng()==='lrclib')&&song.id!=='demo'){spShow('Cerco le parole su LRCLIB…',null,'split');L0=await lrcOnVoice(song,asr,DUR);if(sepAbort)return}
-    if(lyrEng()==='mix'&&song.id!=='demo'&&!(L0&&L0.ratio)){spShow('Su LRCLIB non c\'è: ascolto le parole con Qwen3…',null,'split');try{const o2=await rpCall({mode:'transcribe',audio_b64:b64,filename:wname,asr:'qwen',language:lyrLang(song.artist,song.id)});if(sepAbort)return;Q=o2&&!o2.error&&o2.lyrics&&/^qwen/.test(o2.lyrics.engine||'')?o2.lyrics:null}catch(e){console.warn('qwen',e)}}
-    spShow('Metto a tempo il testo…',1,'save');const wasLrc=!!song.lrclib;const prev=wasLrc&&K.lines.length?linesText():'';song.asr=asr;song.lrclib=null;await saveCur(prev?{asr,lrclib:null,lyricsPrev:prev}:{asr,lrclib:null});
+    let Q=null,L0;if(mode!=='sync'&&(lyrEng()==='mix'||lyrEng()==='lrclib')&&song.id!=='demo'){spShow('Cerco le parole su LRCLIB…',null,'split');L0=await lrcOnVoice(song,asr,DUR);if(sepAbort)return}
+    if(mode!=='sync'&&lyrEng()==='mix'&&song.id!=='demo'&&!(L0&&L0.ratio)){spShow('Su LRCLIB non c\'è: ascolto le parole con Qwen3…',null,'split');try{const o2=await rpCall({mode:'transcribe',audio_b64:b64,filename:wname,asr:'qwen',language:lyrLang(song.artist,song.id)});if(sepAbort)return;Q=o2&&!o2.error&&o2.lyrics&&/^qwen/.test(o2.lyrics.engine||'')?o2.lyrics:null}catch(e){console.warn('qwen',e)}}
+    spShow('Metto a tempo il testo…',1,'save');const wasLrc=!!song.lrclib,before=K.lines.map(l=>({...l}));const prev=wasLrc&&K.lines.length?linesText():'';song.asr=asr;song.lrclib=null;await saveCur(prev?{asr,lrclib:null,lyricsPrev:prev}:{asr,lrclib:null});
     let msg,how=/^qwen/.test(asr.engine||'')?'qwen':'whisper';
-    if((lyrEng()==='mix'||lyrEng()==='lrclib')&&song.id!=='demo'){spShow('Metto le parole giuste sui tempi di Whisper…',1,'save');const X=await wordsOnWhisper(song,asr,Q,DUR,L0);
+    if(mode==='sync'){const r=applyLyricsText(linesText(),true);if(r>=.25)msg=`Le tue parole sono di nuovo a tempo sulla voce (${Math.round(r*100)}% di parole riconosciute).`;else{K.lines=before;lyrFix();msg='Ho riconosciuto troppe poche parole per rimettere a tempo il testo: è rimasto com\'era.'}}
+    else if((lyrEng()==='mix'||lyrEng()==='lrclib')&&song.id!=='demo'){spShow('Metto le parole giuste sui tempi di Whisper…',1,'save');const X=await wordsOnWhisper(song,asr,Q,DUR,L0);
       if(X){K.lines=X.lines;lyrFix();how=X.how;if(X.lrclib){song.lrclib=X.lrclib;await saveCur({lrclib:X.lrclib})}msg=(X.how==='lrclib-w'?'Parole da LRCLIB':'Parole di Qwen3')+` messe sui tempi di Whisper (${Math.round(X.ratio*100)}% di parole riconosciute).`}}
-    if(!msg&&K.lines.length&&song.id!=='demo'&&!wasLrc){const r=applyLyricsText(linesText(),true);msg=r>=.25?`Testo messo a tempo parola per parola (${Math.round(r*100)}% di parole riconosciute).`:null}
+    if(!msg&&mode!=='words'&&K.lines.length&&song.id!=='demo'&&!wasLrc){const r=applyLyricsText(linesText(),true);msg=r>=.25?`Testo messo a tempo parola per parola (${Math.round(r*100)}% di parole riconosciute).`:null}
     if(!msg){K.lines=linesFromAsr(asr);lyrFix();msg='Testo trascritto dalla voce. Controllalo con «Modifica»: i tempi restano.'}
-    song.lyrHow=how;await saveCur({lyrHow:how});kBuild();saveLyr();lySrc();sepEnd();spShow(msg+' Programma: '+({'lrclib-w':'LRCLIB + tempi di Whisper','qwen-w':'parole di Qwen3 + tempi di Whisper',qwen:'Qwen3',whisper:'Whisper'}[how]||how)+'.'+(lyrEng()==='mix'&&!Q?' (Qwen3 non ha risposto'+(asr.note?': '+asr.note:'')+')':'')+(out.seconds?' Scheda video: '+fmt(out.seconds)+'.':''),1);$$('#spSteps span').forEach(el=>el.className='ok')}
+    if(mode==='words'&&song.lyrMan){song.lyrMan=null;await saveCur({lyrMan:null})}if(mode==='sync')how=song.lyrHow||how;
+    song.lyrHow=how;await saveCur({lyrHow:how});kBuild();saveLyr();lySrc();sepEnd();spShow(msg+(mode==='sync'?'':' Programma: '+({'lrclib-w':'LRCLIB + tempi di Whisper','qwen-w':'parole di Qwen3 + tempi di Whisper',qwen:'Qwen3',whisper:'Whisper'}[how]||how)+'.'+(lyrEng()==='mix'&&!Q?' (Qwen3 non ha risposto'+(asr.note?': '+asr.note:'')+')':'')+(out.seconds?' Scheda video: '+fmt(out.seconds)+'.':'')),1);return true;$$('#spSteps span').forEach(el=>el.className='ok')}
   catch(e){if(!sepAbort)sepFail(e)}}
 
 /* ================= ricerca del testo ================= */
@@ -5129,7 +5186,7 @@ async function lrcFind(q,dur){const E=encodeURIComponent;const out=[];const seen
 /* solo le righe del testo, senza le righe di intestazione [ar:] [ti:] [al:] [year:] */
 function lrcBody(t){return String(t||'').replace(/\r/g,'').split('\n').filter(l=>!/^\s*\[(ar|ti|al|year|by|offset|length|re|ve|au|la):[^\]]*\]\s*$/i.test(l)).map(l=>l.trimEnd()).join('\n').trim()}
 function songLrcText(s){return (s.lyr&&s.lyr.length)?s.lyr.map(l=>ts(l.t)+' '+l.s).join('\n'):(s.lyrics||'')}
-function songLrc(s){const t=songLrcText(s);if(!t&&!s.artist&&!s.album)return null;return[folderName(s)+'.lrc',new Blob([(s.artist?'[ar:'+s.artist+']\n':'')+(s.title?'[ti:'+s.title+']\n':'')+(s.album?'[al:'+s.album+']\n':'')+(s.year?'[year:'+s.year+']\n':'')+t.replace(/^\[(ar|ti|al|year):.*\]\n?/gm,'')],{type:'text/plain'})]}
+function songLrc(s){const t=songLrcText(s);if(!t&&!s.artist&&!s.album)return null;return[folderName(s)+'.lrc',new Blob([(s.lyrMan?'[re:rooMusic testo corretto a mano]\n':'')+(s.artist?'[ar:'+s.artist+']\n':'')+(s.title?'[ti:'+s.title+']\n':'')+(s.album?'[al:'+s.album+']\n':'')+(s.year?'[year:'+s.year+']\n':'')+t.replace(/^\[(ar|ti|al|year|re):.*\]\n?/gm,'')],{type:'text/plain'})]}
 function songFiles(s){const files=Object.entries(s.stems||{}).map(([k,v])=>{const ext=(v.name&&v.name.match(/\.[a-z0-9]+$/i)||['.wav'])[0];return [k+ext,new Blob([v.data])]});
   const l=songLrc(s);if(l)files.push(l);return files}
 const r2Type=n=>/\.lrc$/i.test(n)?'text/plain; charset=utf-8':/\.m4a$/i.test(n)?'audio/mp4':/\.mp3$/i.test(n)?'audio/mpeg':/\.wav$/i.test(n)?'audio/wav':/\.flac$/i.test(n)?'audio/flac':'application/octet-stream';
@@ -5753,29 +5810,50 @@ async function refineAll(ids){if(RALL.on||sepBusy)return;RALL.arm=false;
       const r=await dbGet(id);if(r&&!songNeeds(r).sep&&!songNeeds(r).asr)ok++}}
   finally{RALL.on=false;wakeOff();try{renderLib(true)}catch(e){}}
   toast(stop?'Fermato: '+ok+(ok===1?' brano affinato':' brani affinati')+', gli altri restano come prima':'✨ Fatto: '+ok+' di '+ids.length+(ids.length===1?' brano affinato':' brani affinati'))}
+/* ===== «Cosa vuoi affinare?»: tracce da rifare (le altre restano) e cosa fare del testo ===== */
+const AFF_K=['vocals','backing','drums','bass','guitar','piano','other'];
+function affAsk(s){return new Promise(done=>{const have=new Set([...Object.keys(s.stems||{}),...(s.cloudFiles||[]).map(f=>f.k)]),hasB=have.has('backing');
+  const lab={vocals:hasB?'Voce principale':'Voce',backing:'Cori'},sub={backing:hasB?'rifà la divisione dalla voce':'divide i cori dalla voce'};
+  $('#afTracks').innerHTML=AFF_K.map(k=>`<label class="afck${k!=='backing'&&!have.has(k)?' off':''}"><input type="checkbox" value="${k}"><span>${lab[k]||SL[k]||k}${sub[k]?`<small>${sub[k]}</small>`:k!=='backing'&&!have.has(k)?'<small>ora non c\'è</small>':''}</span></label>`).join('');
+  $$('#ovAff input[name=afLyr]').forEach(x=>x.checked=x.value==='no');$('#afMan').hidden=!s.lyrMan;
+  const plan=()=>{const ch=$$('#afTracks input:checked').map(x=>x.value),lyr=($('#ovAff input[name=afLyr]:checked')||{}).value||'no';
+    let cori=ch.includes('backing');const tr=ch.filter(k=>k!=='backing');if(hasB&&tr.includes('vocals'))cori=true;
+    const only=[...new Set(cori?[...tr,'vocals','backing']:tr)],mode=cori&&!tr.length&&!hasB&&have.has('vocals')?'cori':'';return{only,cori,mode,lyr}};
+  const ui=()=>{const p=plan();$('#afGo').disabled=!p.only.length&&p.lyr==='no';
+    $('#afCost').textContent=p.mode==='cori'?'Lavoro solo sulla traccia della voce: è il modo più veloce.':p.only.length?'RunPod separa di nuovo il brano e tiene solo le tracce scelte: il tempo è quello di sempre, anche per una traccia sola.':p.lyr!=='no'?'Lavoro solo sulla traccia della voce, le tracce restano come sono.':'Spunta quello che vuoi rifare.';
+    const nCh=$$('#afTracks input:checked').length;$('#afGo').textContent=p.mode==='cori'?'Dividi voce e cori'+(p.lyr!=='no'?' e rifai il testo':''):p.only.length?'Affina '+nCh+(nCh===1?' traccia':' tracce')+(p.lyr!=='no'?' e il testo':''):p.lyr==='sync'?'Rimetti a tempo il testo':p.lyr==='words'?'Rifai il testo':'Affina'};
+  $('#ovAff').onchange=ui;ui();openOv('#ovAff');
+  const end=v=>{$('#ovAff').hidden=true;$('#afGo').onclick=null;$$('#ovAff [data-close]').forEach(b=>b.onclick=()=>closeOv(b));done(v)};
+  $('#afGo').onclick=()=>end(plan());$$('#ovAff [data-close]').forEach(b=>b.onclick=()=>end(null))})}
 async function sepFromLib(id,o={}){
   if(sepBusy){toast('C\'è già una separazione in corso: aspetta che finisca');const c=$('#sepCard');if(c&&!c.hidden)c.scrollIntoView({behavior:'smooth',block:'center'});return}
   let s=await dbGet(id);if(!s)return;const mixOnly=!!(s.stems&&s.stems.mix)||(s.cloudOnly&&(s.cloudFiles||[]).some(f=>f.k==='mix')),refine=!mixOnly;
-  if(refine&&!s.cloudOnly&&rp.key&&rp.ep){const nd=songNeeds(s);if(!nd.sep&&(nd.asr||nd.rhy))return lightFix(s,o)}
+  /* affinare un brano già separato: si sceglie cosa rifare, il resto non si tocca */
+  let plan=null;if(refine&&!o.batch&&rp.key&&rp.ep){plan=await affAsk(s);if(!plan)return;
+    if(!plan.only.length){if(plan.lyr==='no')return;await openStored(id);await new Promise(r=>setTimeout(r,600));if(song&&song.id===id)await asrRun(false,plan.lyr);return}}
+  if(refine&&!plan&&!s.cloudOnly&&rp.key&&rp.ep){const nd=songNeeds(s);if(!nd.sep&&(nd.asr||nd.rhy))return lightFix(s,o)}
   if(refine&&!(rp.key&&rp.ep)){toast('Per affinare la separazione serve RunPod');setupOpen(1);return}
   if(!(rp.key&&rp.ep)&&!mv.key){toast('Per separare serve RunPod (o MVSEP)');setupOpen(1);return}
   /* una cosa alla volta: prima la domanda sulle tonalità, poi il pannello con l'avanzamento, sempre visibile */
-  if(sepMode!=='pc'&&rp.key&&rp.ep&&!o.batch){$('#taGo').textContent=refine?'Affina la separazione':'Separa il brano';const go=await trAsk();$('#taGo').textContent='Separa il brano';if(!go)return}
+  if(sepMode!=='pc'&&rp.key&&rp.ep&&!o.batch&&!plan){$('#taGo').textContent=refine?'Affina la separazione':'Separa il brano';const go=await trAsk();$('#taGo').textContent='Separa il brano';if(!go)return}
   if(sepBusy)return;$('#ovLib').hidden=true;
   const nm=((s.artist?s.artist+' - ':'')+(s.title||'brano')).replace(/[\\/:*?"<>|]/g,' ');
   sepStart([['prep','Preparo il brano']],refine?'Affino la separazione':'Separo le tracce',nm);$('#sepCard').scrollIntoView({behavior:'smooth',block:'center'});
-  let f;
+  let f;const oldCloud=s.cloudOnly?Object.fromEntries((s.cloudFiles||[]).map(x=>[x.k,x])):null,oldModel=s.sepModel||null;
   try{if(s.cloudOnly){spShow('Scarico il brano dal cloud…',null,'prep');s=(await cloudFetch(s,true)).full;if(sepAbort)return}
-    if(s.stems.mix){const ext=(s.stems.mix.name.match(/\.[a-z0-9]+$/i)||['.mp3'])[0];f=new File([s.stems.mix.data],nm+ext,{type:r2Type('x'+ext)})}
+    if(plan&&plan.mode==='cori'){const v=s.stems.vocals;if(!v)throw new Error('questo brano non ha la traccia della voce');const ext=(v.name.match(/\.[a-z0-9]+$/i)||['.m4a'])[0];f=new File([v.data],nm+' - voce'+ext,{type:r2Type('x'+ext)})}
+    else if(s.stems.mix){const ext=(s.stems.mix.name.match(/\.[a-z0-9]+$/i)||['.mp3'])[0];f=new File([s.stems.mix.data],nm+ext,{type:r2Type('x'+ext)})}
     else{const L=Object.values(s.stems),bufs=[];for(const [i,v] of L.entries()){spShow('Rimetto insieme le tracce ('+(i+1)+' di '+L.length+')…',i/L.length*.5,'prep');try{bufs.push(await decode(v.data.slice(0)))}catch(e){}if(sepAbort)return}
       if(!bufs.length)throw new Error('non riesco a leggere le tracce di questo brano');
       spShow('Unisco le tracce…',.5,'prep');const sr=bufs[0].sampleRate,len=Math.max(...bufs.map(b=>b.length)),oc=new OfflineAudioContext(2,len,sr);bufs.forEach(b=>{const n=oc.createBufferSource();n.buffer=b;n.connect(oc.destination);n.start()});const mixd=await oc.startRendering();if(sepAbort)return;
       const kb=[192,160,128,112,96].find(k=>mixd.duration*k*125<RP_MAX*.95)||96;try{f=await toMp3(mixd,kb,p=>spShow('Comprimo il brano in MP3 ('+kb+' kbps)… '+Math.round(p*100)+'%',.55+p*.45,'prep'))}catch(e){f=wavOf(mixd)}f=new File([f],nm+(/wav/.test(f.type)?'.wav':'.mp3'),{type:f.type})}}
   catch(e){if(!sepAbort)sepFail(e);return}
   if(sepAbort)return;
-  const keep={};const lyrOk=lyrSrcOf(s)==='voce';['title','artist','album','year','lyrics','lyr','lyrOff','tab','created','lrclib','asr','singers','drumBase','drumSrc','drumAI'].forEach(k=>{if(!lyrOk&&['lyrics','lyr','lyrOff','lrclib','asr'].includes(k))return;if(s[k]!=null&&s[k]!=='')keep[k]=s[k]});
+  const keep={};const lyrOk=!!plan||['voce','mano'].includes(lyrSrcOf(s))||!!s.lyrMan||!!s.man;['title','artist','album','year','lyrics','lyr','lyrOff','tab','created','lrclib','asr','singers','drumBase','drumSrc','drumAI','lyrMan','lyrManBak'].forEach(k=>{if(!lyrOk&&['lyrics','lyr','lyrOff','lrclib','asr'].includes(k))return;if(s[k]!=null&&s[k]!=='')keep[k]=s[k]});
   SEP_REPLACE={id,f,keep,oldFiles:songFiles(s).map(x=>x[0]),model:refine?'mix6':rp.model};sepFiles=[f];sepFileObj=f;$('#sepFile').textContent=f.name;
+  if(plan)Object.assign(SEP_REPLACE,{part:true,only:plan.only,cori:plan.cori,mode:plan.mode,oldStems:{...s.stems},oldCloud,oldModel});
   /* affinare si fa solo con RunPod: se non risponde lo dico, senza passare al servizio gratuito (darebbe di nuovo le tracce vecchie) */
+  if(plan){SEP_OK=null;const r=await sepRunpod(false);if(plan.lyr!=='no'&&SEP_OK===id){await new Promise(r=>setTimeout(r,800));if(!song||song.id!==id){await openStored(id);await new Promise(r=>setTimeout(r,600))}if(song&&song.id===id&&!sepBusy)await asrRun(false,plan.lyr)}return r}
   if(refine||sepMode==='rp')return sepRunpod(false);
   return sepAuto()}
 /* ===================== PIÙ DISPOSITIVI SULLO STESSO CLOUD: UNO ALLA VOLTA =====================
@@ -5879,7 +5957,7 @@ async function syncSongs(all,sum){let tomb={};try{tomb=await tombLoad()}catch(e)
   for(const o of all){if(!/\.lrc$/i.test(o.key))continue;const rel=o.key.slice(R2P.length);if(/^[_.]/.test(rel))continue;if(o.date&&SY.at&&o.date<SY.at-120000)continue;const s=LK.get(dirKey.get(rel.slice(0,rel.lastIndexOf('/'))));if(!s)continue;
     try{const txt=await (await r2Req('GET',o.key)).text(),full=await dbGet(s.id);if(!full||!txt.trim())continue;const mine=songLrcText(full)||'';
       const hd=t=>{const m=txt.match(new RegExp('^\\['+t+':(.*)\\]$','m'));return m?m[1].trim():null},al=hd('al'),yr=hd('year');let ch=false;
-      if(al!=null&&al!==(full.album||'')){full.album=al;ch=true}if(yr!=null&&yr!==(full.year||'')){full.year=yr;ch=true}
+      if(/a mano/.test(hd('re')||'')&&!full.lyrMan){full.lyrMan=Date.now();ch=true}if(al!=null&&al!==(full.album||'')){full.album=al;ch=true}if(yr!=null&&yr!==(full.year||'')){full.year=yr;ch=true}
       const body=lrcBody(txt);if(body&&body!==lrcBody(mine)&&body!==lrcBody(full.lyrics||'')){full.lyrics=body;full.lyr=null;ch=true;sum.lyr++;if(song&&song.id===full.id){song.lyrics=body;song.lyr=null;applyLyricsText(body,true)}}else if(ch)sum.tag=(sum.tag||0)+1;
       if(ch)await dbPut(full)}catch(e){}}
   /* brani «solo nel cloud» di questo elenco: le tracce sono nella cartella giusta? se il brano non c'è più, è stato eliminato */
@@ -7769,7 +7847,7 @@ function lyrSrcOf(s){if(!s)return '';if(s.lrclib)return 'lrclib';if(s.noVoice)re
 function lyrTok(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
 function lyrSim(a,b){const A=lyrTok(a),B=lyrTok(b);if(!A.length||!B.length)return 0;const m=new Map();for(const w of B)m.set(w,(m.get(w)||0)+1);let c=0;for(const w of A){const k=m.get(w);if(k){c++;m.set(w,k-1)}}return c/Math.max(A.length,B.length)}
 function asrHasWords(a){return !!(a&&a.segments&&a.segments.some(x=>x.words&&x.words.length))}
-function lyrRepair(s){K.canRestore=false;if(!s||!asrHasWords(s.asr)||s.lrclib)return;if(K.lines.some(l=>l.w&&l.w.length))return;
+function lyrRepair(s){K.canRestore=false;if(!s||!asrHasWords(s.asr)||s.lrclib||s.lyrMan)return;if(K.lines.some(l=>l.w&&l.w.length))return;
   const heard=linesFromAsr(s.asr);if(!heard.length)return;const now=K.lines.map(l=>l.s).join(' '),hv=heard.map(l=>l.s).join(' ');
   if(!K.lines.length||lyrSim(now,hv)>=.85){K.lines=heard;lyrFix();setTimeout(saveLyr,0)}else K.canRestore=true}
 function lyrRestore(){if(!song||!asrHasWords(song.asr))return;const prev=K.lines.map(l=>ts(l.t)+' '+l.s).join('\n');K.lines=linesFromAsr(song.asr);lyrFix();kBuild();saveLyr();if(prev.trim())saveCur({lyricsPrev:prev});K.canRestore=false;lySrc();toast('Rimesso il testo ascoltato dalla voce, con le parole a tempo. Quello di prima è in «Testo di prima» nella scheda Tag')}
@@ -7791,7 +7869,12 @@ $('#lyLang').onchange=e=>{if(!song)return;const M=lgMap('lyrLang');if(e.target.v
 
 function lySrc(txt){try{lyLangUI()}catch(e){}const el=$('#lySrc');if(!el)return;if(txt!=null){el.textContent=txt;return}const l=song&&song.lrclib;
   el.textContent=l?'Testo preso da LRCLIB: va rifatto dalla voce con «Trascrivi dalla voce»':(song&&song.asr&&K.lines.length?(K.canRestore?'Il testo non è più quello ascoltato dalla voce e ha perso le parole a tempo. ':'Testo ascoltato dalla voce'+(/^qwen/.test(song.asr.engine||'')?' (Qwen3)':/^whisper/.test(song.asr.engine||'')?' (Whisper, meno preciso: puoi rifarlo con «Trascrivi dalla voce»)':'')):'');
-  if(K.canRestore&&!l){const b=document.createElement('button');b.className='mini';b.textContent='↩ Rimetti il testo ascoltato';b.onclick=lyrRestore;el.append(' ',b)}}
+  if(song&&song.lyrMan&&K.lines.length)el.textContent='Testo corretto a mano: lo tengo così anche se riaffini il brano.';
+  if(K.canRestore&&!l&&!(song&&song.lyrMan)){const b=document.createElement('button');b.className='mini';b.textContent='↩ Rimetti il testo ascoltato';b.onclick=lyrRestore;el.append(' ',b)}
+  const bk=song&&song.lyrManBak;if(bk&&(bk.lyrics||'').trim()!==K.lines.map(x=>ts(x.t)+' '+x.s).join('\n').trim()){const b=document.createElement('button');b.className='mini';b.textContent='↩ Rimetti la mia versione corretta a mano';b.onclick=lyrManRestore;el.append(' ',b)}}
+function lyrManUI(){try{lySrc()}catch(e){}}
+/* rimette l'ultima versione del testo corretta a mano (parole e tempi) */
+function lyrManRestore(){const bk=song&&song.lyrManBak;if(!bk)return;if(bk.lyr&&bk.lyr.length){K.lines=bk.lyr.map(x=>({...x}));lyrFix()}else applyLyricsText(bk.lyrics||'',true);K.off=bk.lyrOff||0;try{updOff()}catch(e){}kBuild();saveLyr(1);lySrc();toast('Rimessa la tua versione corretta a mano')}
 
 $('#bAsr').onclick=()=>asrRun();
 
@@ -7802,7 +7885,7 @@ function openEdit(m){edMode=m;$('#edTitle').textContent=m==='ly'?'Testo':'Tablat
   $('#edText').value=m==='ly'?K.lines.map((l,i)=>(l.st&&i?'\n':'')+ts(l.t)+' '+l.s).join('\n'):tabText();$('#edStatus').textContent='';openOv('#ovEdit')}
 $('#bEditLy').onclick=()=>openEdit('ly');$('#bEditTab').onclick=()=>openEdit('tab');
 $('#edClearTs').onclick=()=>{const v=$('#edText').value;$('#edText').value=edMode==='ly'?v.split('\n').map(l=>l.replace(/\[\d{1,2}:\d{1,2}(?:[.:]\d{1,3})?\]/g,'').trim()).join('\n'):v.split('\n').filter(l=>!/^\s*\[\d{1,2}:\d{1,2}(?:\.\d{1,3})?\]\s*$/.test(l)).join('\n')};
-$('#edSave').onclick=()=>{const v=$('#edText').value;if(edMode==='ly'){applyLyricsText(v);kBuild();saveLyr();lySrc('Testo modificato a mano')}else{song.tab=v;parseTab();renderTab();saveCur({tab:v});setTabView('written')}closeOv($('#edSave'))};
+$('#edSave').onclick=()=>{const v=$('#edText').value;if(edMode==='ly'){applyLyricsText(v);kBuild();saveLyr(1);lySrc('Testo modificato a mano')}else{song.tab=v;parseTab();renderTab();saveCur({tab:v});setTabView('written')}closeOv($('#edSave'))};
 
 /* ================= brano dimostrativo (sintetizzato) ================= */
 /* brano dimostrativo rock (sintetizzato dall'app, 100 bpm in Mi): batteria piena, basso a ottavi, chitarra distorta con i power chord, voce e organo */
@@ -8165,7 +8248,7 @@ async function sBaseBufs(){const src=await sourcesFor(tr);const out=[];
     const guide=k==='vocals'&&vocGuide()&&stemMuted('vocals');out.push({k,buf:src[k],g,guide})}return out}
 function sClickAt(c,when,acc){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='square';o.frequency.value=acc?2000:1300;f.type='bandpass';f.frequency.value=o.frequency.value;g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(acc?.4:.26,when+.002);g.gain.exponentialRampToValueAtTime(.001,when+.05);o.connect(f);f.connect(g);g.connect(c===SBL.ctx?SBL.out:SA.out);o.start(when);o.stop(when+.06)}
 /* ---------- base con i volumi del mixer (si aggiornano anche mentre suona) ---------- */
-const STEM_N={vocals:'Voce',drums:'Batteria',bass:'Basso',guitar:'Chitarra',piano:'Piano',other:'Altro'};
+const STEM_N={vocals:'Voce',backing:'Cori',drums:'Batteria',bass:'Basso',guitar:'Chitarra',piano:'Piano',other:'Altro'};
 function vocGuide(){return SA.tracks.some(t=>t.role==='voce'&&origEff(t)==='guide')}
 function stemVol(k,b){let g=effGain(k);if(k==='vocals'&&vocGuide()&&!SA.tracks.some(t=>t.role==='voce'&&origEff(t)===false))g=g*.35;else if(stemMuted(k))g=0;return g*+$('#sBaseVol').value}
 async function sBaseStart(c,at,from){const src=await sourcesFor(tr);SA.stemG={};const srcs=[];for(const k of order){if(!src[k])continue;const s=c.createBufferSource();s.buffer=src[k];const g=c.createGain();g.gain.value=stemVol(k);s.connect(g);g.connect(c===SBL.ctx?SBL.out:SA.out);s.start(at,Math.min(from,src[k].duration-.01));SA.stemG[k]=g;srcs.push(s)}return srcs}
@@ -8174,6 +8257,8 @@ function sStemsUI(){$('#sStems').innerHTML=order.filter(k=>stems[k]).map(k=>{con
   $$('#sStems [data-st]').forEach(el=>{const k=el.dataset.st;el.querySelector('input').oninput=e=>{gains[k].vol=+e.target.value;sStemApply();try{syncChanUI()}catch(x){}};el.querySelector('[data-mute]').onclick=()=>{gains[k].mute=!gains[k].mute;sStemsUI();sStemApply();try{syncChanUI()}catch(x){}}})}
 /* orologio della Sala: ascolto, conteggio e registrazione */
 const SP={on:false,at:0,from:0,srcs:[]};
+/* salta a un punto del brano nella Sala prove; se «play» è vero fa anche partire l'ascolto */
+async function salaSeekTo(t,play){if(SA.on)return;t=Math.max(0,Math.min(sDur()-.5,t));if(SP.on){sListenStop(true);SP.from=t;await sListen()}else{SP.from=t;const d=sDur();if(d){$('#sPos').value=Math.round(t/d*1000);$('#sPosT').textContent=fmt(t)}if(play)await sListen()}}
 function sNow(){const c=SBL.ctx;if(!c)return SP.from;if(SA.on)return Math.max(0,SA.recFrom+(c.currentTime-SA.t0)-(c.outputLatency||0));if(SP.on)return Math.max(0,SP.from+(c.currentTime-SP.at)-(c.outputLatency||0));return SP.from}
 const sDur=()=>Math.max(1,...Object.values(stems).filter(Boolean).map(b=>b.duration||0));
 async function sListen(){if(SA.on||SP.busy)return;if(SP.on){sListenStop();return}SP.busy=true;try{const c=bCtx();await c.resume();skLink();const at=c.currentTime+.08;SP.srcs=await sBaseStart(c,at,SP.from);
@@ -8929,10 +9014,10 @@ async function tagSave(){const s=await dbGet(TG.id);if(!s)return;const oldDirs=s
         if(moved){await r2MoveSong(oldDirs,s2,(i,n)=>{$('#tgMsg').textContent='Sposto le tracce nel cloud: '+(i+1)+' di '+n+'…'});await renAdd(s,s2)}
         const l=songLrc(s2);if(l)await r2Req('PUT',R2P+songDirs(s2).join('/')+'/'+l[0],{body:l[1],ctype:r2Type(l[0])})})}
     catch(e){btn.disabled=false;$('#tgMsg').textContent=e.message==='LOCKBUSY'?'Un altro dispositivo sta salvando da troppo tempo: riprova tra qualche minuto. Non ho cambiato niente.':'Non sono riuscito a salvare nel cloud ('+(r2Err(e)||e.message)+'). Non ho cambiato niente: riprova.';return}}
-  Object.assign(s,nu);if(lyrCh){s.lyricsPrev=TG.lyr0;s.lyrics=ly;s.lyr=null}if(s.cloudOnly&&moved){try{s.cloudFiles=(await cloudFiles(s)).map(f=>({...f}))}catch(e){}}
+  Object.assign(s,nu);if(lyrCh){s.lyricsPrev=TG.lyr0;s.lyrics=ly;s.lyr=null;s.lyrMan=Date.now();s.lyrManBak={lyr:null,lyrOff:0,lyrics:ly,t:s.lyrMan}}if(s.cloudOnly&&moved){try{s.cloudFiles=(await cloudFiles(s)).map(f=>({...f}))}catch(e){}}
   const ok=await dbPut(s);btn.disabled=false;if(!ok){$('#tgMsg').textContent='Non riesco a salvare su questo dispositivo: '+await saveFailMsg();return}
   const cur=song&&song.id===s.id;if(cur){Object.assign(song,nu);$('#sTitle').textContent=t;$('#sArtist').textContent=a;$('#palName').textContent=t+(a?' · '+a:'');
-    if(lyrCh){song.lyrics=ly;song.lyr=null;applyLyricsText(ly,true);kBuild();saveLyr()}}
+    if(lyrCh){song.lyrics=ly;song.lyr=null;applyLyricsText(ly,true);kBuild();saveLyr(1)}}
   try{await tagCopies(s,oldDirs,moved)}catch(e){console.warn(e)}
   /* copertina e foto trovate con la ricerca: le uso se non ne hai già una */
   try{const W=TG.web;if(W&&a){const g=W.albums.find(x=>grpK(x.al)===grpK(al));if(g&&g.cover){const v=await covGet(a,al);if(!(v&&(v.url||v.data)))await covPut(a,al,{url:g.cover,src:'internet'})}
