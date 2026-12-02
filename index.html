@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="02/12 · 19:58"><meta name="pv-notes" content="Affina: scegli solo le tracce da rifare (le altre restano), dividi voce e cori, e decidi tu se toccare il testo. Il testo corretto a mano non si perde più e si può sempre rimettere. Sala prove: la riga del testo usa il lettore della Sala."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="02/12 · 21:48"><meta name="pv-notes" content="Sala prove: la base suona come sul Palco, senza gracchiare; sul PC si usa solo la scheda audio, mai il microfono del PC. All'apertura: prima le chiavi, poi una sola volta i permessi del PC. Affina: scegli le tracce e dividi voce e cori."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -445,6 +445,13 @@ a#bLic{display:inline-block;padding:10px 2px}
 .sheet>*{flex-shrink:0}
 .slsheet{height:min(860px,calc(100% - 20px));overflow:hidden;gap:10px}
 #ovTrAsk .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
+#ovPc .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
+.pcrow{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--raise);margin:8px 0}
+.pcrow .pcd{width:14px;height:14px;border-radius:50%;flex:none;background:#e0a100}
+.pcrow.ok .pcd{background:var(--ok)}.pcrow.no .pcd{background:var(--mute)}
+.pcrow .pct{flex:1;min-width:0;font-size:16px;line-height:1.3;color:var(--fg)}.pcrow .pct small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.pcrow .chip{flex:none}
+.kylink{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;font-size:15px;cursor:pointer}
 #ovAff .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
 .afgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .afck{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--raise);color:var(--fg);cursor:pointer;font-size:16px;line-height:1.2}
@@ -1589,7 +1596,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Affina: scegli solo le tracce da rifare (le altre restano), dividi voce e cori, e decidi tu se toccare il testo. Il testo corretto a mano non si perde più e si può sempre rimettere. Sala prove: la riga del testo usa il lettore della Sala.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Sala prove: la base suona come sul Palco, senza gracchiare; sul PC si usa solo la scheda audio, mai il microfono del PC. All'apertura: prima le chiavi, poi una sola volta i permessi del PC. Affina: scegli le tracce e dividi voce e cori.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -2180,7 +2187,7 @@ themeApply();</script>
   </div>
   <div class="box">
     <h4>Archivio di questo dispositivo</h4>
-    <p class="snote" id="spaceInfo"></p><div class="row"><button class="mini" id="spaceTest">🧪 Prova il salvataggio</button><button class="mini" id="spaceFix">🛠 Ripara l'archivio</button><button class="mini" id="migOpen" hidden>Recupera dal vecchio indirizzo</button><button class="mini" id="spaceDrafts">🗑 Elimina tutte le bozze video</button></div>
+    <p class="snote" id="spaceInfo"></p><div class="row"><button class="mini" id="spaceTest">🧪 Prova il salvataggio</button><button class="mini" id="spaceFix">🛠 Ripara l'archivio</button><button class="mini" id="migOpen" hidden>Recupera dal vecchio indirizzo</button><button class="mini" id="pcOpen" hidden>Controlla il PC e i permessi</button><button class="mini" id="spaceDrafts">🗑 Elimina tutte le bozze video</button></div>
   </div>
   </details>
 
@@ -2804,6 +2811,19 @@ themeApply();</script>
   <div class="row"><label class="field grow"><span>Più basse, fino a</span><select class="sel" id="taDown"><option value="0">No</option><option value="1">½ tono</option><option value="2">1 tono</option><option value="3">1 tono e ½</option><option value="4">2 toni</option><option value="5">2 toni e ½</option><option value="6">3 toni</option></select></label><label class="field grow"><span>Più alte, fino a</span><select class="sel" id="taUp"><option value="0">No</option><option value="1">½ tono</option><option value="2">1 tono</option><option value="3">1 tono e ½</option><option value="4">2 toni</option><option value="5">2 toni e ½</option><option value="6">3 toni</option></select></label></div>
   <p class="snote" id="taSpace"></p>
   <div class="row"><button class="chip" id="taNone">Solo originale</button><button class="chip pri grow" id="taGo">Separa il brano</button></div>
+</div></div>
+<div class="ov" id="ovKeys" hidden><div class="sheet shsheet">
+  <div class="row"><h3 class="grow">Hai le chiavi salvate in un file?</h3></div>
+  <p>Le chiavi collegano rooMusic al tuo cloud (R2) e a RunPod: appena le carico, i tuoi brani tornano da soli. Di solito il file si chiama «roomusic-chiavi-…json».</p>
+  <div class="row"><button class="chip pri grow" id="kyYes">Sì, carico il file</button><button class="chip grow" id="kyNo">No, non le ho</button></div>
+  <p class="snote">Se non le hai, ti guido a crearle e inserirle, un passo alla volta.</p>
+  <button class="kylink" id="kyOld" hidden>Usavo rooMusic al vecchio indirizzo: recupero i brani da lì</button>
+</div></div>
+<div class="ov" id="ovPc" hidden><div class="sheet slsheet">
+  <div class="slhead"><h3>Prepariamo il PC</h3><button class="mini" data-close>Chiudi</button></div>
+  <p class="snote">Lo chiedo una volta sola. Quello che consenti resta salvato anche quando chiudi il browser o spegni il PC, e non te lo richiedo più. Le chiavi già salvate non vengono toccate.</p>
+  <div id="pcList"></div>
+  <div class="row"><button class="chip" data-close>Più tardi</button><button class="chip pri grow" id="pcAll">Consenti tutto</button></div>
 </div></div>
 <div class="ov" id="ovAff" hidden><div class="sheet slsheet">
   <div class="slhead"><h3>Cosa vuoi affinare?</h3><button class="mini" data-close>Chiudi</button></div>
@@ -3468,11 +3488,12 @@ const NOTIF=/webcam|camera|cam\b|hdmi|display|nvidia|realtek|intel|amd|smart sou
 /* qualsiasi scheda: oltre ai nomi noti, riconosco i nomi tipici delle schede ("IN 1-2", "OUT 3-4", "Input 1", "Line", "Main", "USB") */
 const IFACE2=/\b(in|out|input|output|line|main|analog|playback)\s*\d+(\s*[-–\/+]\s*\d+)?\b|\busb\b|\b\d+\s*[-–\/+]\s*\d+\b/i;
 const NOTIF2=/bluetooth|hands-?free|headset|airpods|buds|wh-\d|virtual|cable output|voicemeeter|teams|zoom audio device|discord|nvidia broadcast/i;
+const RAW_IN={audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}};
 const isIface=l=>!!l&&(IFACE.test(l)||IFACE2.test(l))&&!NOTIF.test(l)&&!NOTIF2.test(l);
 const AE={id:'',label:'',ch:AUD.ch,iface:false,outId:''};/* dispositivo effettivo */
 async function audResolve(ask){if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return AE;
   let ds=await navigator.mediaDevices.enumerateDevices();
-  if(ask&&ds.some(d=>d.kind==='audioinput'&&!d.label)){try{const t=await navigator.mediaDevices.getUserMedia({audio:true});t.getTracks().forEach(x=>x.stop());ds=await navigator.mediaDevices.enumerateDevices()}catch(e){}}
+  if(ask&&ds.some(d=>d.kind==='audioinput'&&!d.label)){try{const t=await navigator.mediaDevices.getUserMedia(RAW_IN);t.getTracks().forEach(x=>x.stop());ds=await navigator.mediaDevices.enumerateDevices()}catch(e){}}
   const ins=ds.filter(d=>d.kind==='audioinput'),outs=ds.filter(d=>d.kind==='audiooutput');
   let d=null;
   if(AUD.inId==='sys')d=null;
@@ -4022,17 +4043,18 @@ async function lvOpenDev(id){return navigator.mediaDevices.getUserMedia({audio:O
 async function lvStart(){const c=ctx();try{await c.resume()}catch(e){}lvStop();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Questo browser non può usare il microfono');return}
   $('#lvGo').disabled=true;$('#lvGo').textContent='Accendo…';const ins=[];
   try{if(isMobile){const st=await audOpen({echoCancellation:false,noiseSuppression:false,autoGainControl:false});LV.streams.push(st);ins.push({st,ch:0,name:'Microfono',key:'mob'})}
-    else{const t0=await navigator.mediaDevices.getUserMedia({audio:true});t0.getTracks().forEach(t=>t.stop());
+    else{const t0=await navigator.mediaDevices.getUserMedia(RAW_IN);t0.getTracks().forEach(t=>t.stop());
       const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId!=='default'&&d.deviceId!=='communications');
       const ifs=ds.filter(d=>isIface(d.label)),range=l=>/\bIN\s*\d+\s*[-–]\s*\d+/i.test(l),single=ifs.filter(d=>/\bIN\s*\d+/i.test(d.label)&&!range(d.label));
       const use=single.length?single:ifs;
-      if(!use.length){const st=await lvOpenDev(AE.id||'');LV.streams.push(st);ins.push({st,ch:0,name:'Microfono',key:'def'})}
+      if(!use.length){if(!(AUD.inId&&AUD.inId!=='sys')){toast('Sul PC si suona con la scheda audio: collegala e riprova. Il microfono del PC non lo apro.');throw new Error('noiface')}
+        const st=await lvOpenDev(AE.id||AUD.inId);LV.streams.push(st);ins.push({st,ch:0,name:devShort(AE.label||'Ingresso scelto'),key:'def'})}
       for(const d of use){try{const st=await lvOpenDev(d.deviceId);LV.streams.push(st);const tr=st.getAudioTracks()[0],se=tr.getSettings?tr.getSettings():{};const n=Math.max(1,Math.min(2,se.channelCount||1));
           if(single.length){const m=d.label.match(/\bIN\s*(\d+)/i);ins.push({st,ch:0,name:'In '+(m?m[1]:ins.length+1),key:d.label+'#0',lat:se.latency})}
           else for(let i=0;i<n;i++)ins.push({st,ch:i,name:'In '+(ins.length+1),key:d.label+'#'+i,lat:se.latency})}
         catch(e){console.warn('ingresso non apribile',d.label,e)}}
       if(!ins.length)throw new Error('nessun ingresso si è aperto: forse la scheda è usata da un altro programma')}}
-  catch(e){console.error(e);$('#lvGo').disabled=false;lvRender();toast(e&&e.name==='NotAllowedError'?'Serve il permesso per il microfono: consentilo dal lucchetto vicino all\'indirizzo':'Microfono non acceso: '+(e.message||e));return}
+  catch(e){console.error(e);$('#lvGo').disabled=false;lvRender();if(e&&e.message==='noiface')return;toast(e&&e.name==='NotAllowedError'?'Serve il permesso per il microfono: consentilo dal lucchetto vicino all\'indirizzo':'Microfono non acceso: '+(e.message||e));return}
   const bus=c.createGain();bus.gain.value=(MD.vol==null?1:MD.vol)**2;bus.connect(c.destination);LV.bus=bus;const rv=c.createConvolver();rv.buffer=stIR(c,1.6);const rg=c.createGain();rg.gain.value=LV.rev;rv.connect(rg);rg.connect(bus);LV.rg=rg;LV.nodes.push(bus,rv,rg);
   const boards=[];for(let i=0;i<ins.length;i++)boards.push(await fxBoard(c,fxDefaults(null)));
   const srcs=new Map();ins.forEach((x,i)=>{let sp=srcs.get(x.st);if(!sp){const src=c.createMediaStreamSource(x.st);sp=c.createChannelSplitter(2);src.connect(sp);srcs.set(x.st,sp);LV.nodes.push(src,sp)}
@@ -4162,7 +4184,7 @@ $$('[data-close]').forEach(b=>b.onclick=()=>closeOv(b));
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&!(o.id==='ovLegal'&&prefGet('legal2')!=='1'))o.hidden=true}));
 function legalOpen(){const ok=prefGet('legal2')==='1';$('#legalX').hidden=!ok;$('#legalRow').hidden=ok;$('#legalChk').checked=false;$('#legalOk').disabled=true;openOv('#ovLegal')}
 $('#legalChk').onchange=()=>{$('#legalOk').disabled=!$('#legalChk').checked};
-$('#legalOk').onclick=()=>{if(!$('#legalChk').checked)return;prefSet('legal2','1');$('#ovLegal').hidden=true;setTimeout(()=>{if(migHere&&!prefGet('migDone')&&!prefGet('migNo')&&Date.now()<Date.parse('2027-07-01')){migOpen();return}if(prefGet('setupDone')!=='1')setupOpen();else if(isMobile&&!SALA_OK&&prefGet('salaInfo1')!=='1')salaInfo(true)},250)};
+$('#legalOk').onclick=()=>{if(!$('#legalChk').checked)return;prefSet('legal2','1');$('#ovLegal').hidden=true;setTimeout(()=>{if(startFlow())return;if(isMobile&&!SALA_OK&&prefGet('salaInfo1')!=='1')salaInfo(true)},250)};
 /* primo accesso: dopo le note legali porta a collegare RunPod */
 [$('#bLegal'),...$$('.legalLink')].forEach(a=>a.onclick=e=>{e.preventDefault();legalOpen()});
 if(prefGet('legal2')!=='1'&&!TVMODE)setTimeout(legalOpen,300);
@@ -8099,10 +8121,21 @@ let tid=0;function newTrack(role){return{id:'t'+Date.now().toString(36)+(tid++),
      se la linea ingressi ha un momento di affanno la base non si sporca e non si ferma */
 const SBL={ctx:null,out:null};
 /* ogni linea: tutto si somma in L.out; L.vol = volume cuffie; L.msd = copia per le casse */
-function lineMake(L,hint){L.ctx=new AudioContext({sampleRate:48000,latencyHint:hint});L.out=L.ctx.createGain();L.vol=L.ctx.createGain();L.vol.gain.value=volCuf();L.out.connect(L.vol);outWire(L.ctx,L.vol,null);
-  try{L.msd=L.ctx.createMediaStreamDestination();L.out.connect(L.msd)}catch(e){L.msd=null}outApply(L)}
+/* stessa frequenza del Palco (quella della scheda): niente conversioni continue che fanno gracchiare */
+function palRate(){try{return ctx().sampleRate||0}catch(e){return 0}}
+/* margine della base: parte come il Palco; se il PC ha degli scatti lo alzo io alla partenza successiva */
+const BASE_LAT=['playback',.2,.35];function baseHint(){const i=Math.max(0,Math.min(2,+(prefGet('salaBaseLat')||0)));return BASE_LAT[i]}
+function lineMake(L,hint){const o={latencyHint:hint},pr=palRate();if(pr)o.sampleRate=pr;L.ctx=new AudioContext(o);L.u0=0;L.out=L.ctx.createGain();L.vol=L.ctx.createGain();L.vol.gain.value=volCuf();L.out.connect(L.vol);outWire(L.ctx,L.vol,null);
+  try{L.msd=L.ctx.createMediaStreamDestination();L.out.connect(L.msd)}catch(e){L.msd=null}L.ready=outApply(L).catch(()=>{})}
 function sCtx(){if(!SA.ctx||SA.ctx.state==='closed')lineMake(SA,latHint());return SA.ctx}
-function bCtx(){if(!SBL.ctx||SBL.ctx.state==='closed')lineMake(SBL,'playback');return SBL.ctx}
+function bCtx(){if(!SBL.ctx||SBL.ctx.state==='closed')lineMake(SBL,baseHint());return SBL.ctx}
+/* prima di suonare aspetto che l'uscita sia scelta: cambiarla mentre suona fa un buco di un secondo */
+async function linesReady(){await Promise.all([SA.ready,SBL.ready].filter(Boolean))}
+/* contatore dei buchi (Chrome ed Edge 146 e successivi): se la base scatta, alla prossima partenza le do più margine */
+const und=c=>{try{const st=c&&(c.playbackStats||c.playoutStats);return st?st.underrunEvents|0:-1}catch(e){return -1}};
+let undT=0;function undWatch(on){clearInterval(undT);if(!on)return;const c=SBL.ctx,u0=und(c);if(u0<0)return;SBL.u0=u0;
+  undT=setInterval(()=>{if(!SBL.ctx||SBL.ctx!==c){clearInterval(undT);return}const n=und(c)-SBL.u0;if(n>=3&&!SBL.bump){SBL.bump=true;toast('Il PC ha avuto qualche scatto: alla prossima partenza do più margine alla base')}},1500)}
+function undBump(){if(!SBL.bump||SA.on||SP.on)return;SBL.bump=false;const i=+(prefGet('salaBaseLat')||0);if(i<2){prefSet('salaBaseLat',String(i+1));try{SBL.ctx.close()}catch(e){}SBL.ctx=null;SBL.ready=null}}
 /* uscite: cuffie e casse ricevono tutte e due le linee, ognuna col suo volume.
    Scheda a 4 uscite: casse su OUT 1-2 e cuffie su OUT 3-4 (si possono scambiare in «Uscite») */
 const OUTS={cuf:null,cas:null,mode:'one'},SK={ctx:null,p:null};
@@ -8124,7 +8157,7 @@ async function outApply(L){if(!L.ctx||L.ctx.state==='closed')return;const O=awai
 function skClose(){if(SK.ctx)try{SK.ctx.close()}catch(e){}SK.ctx=null;SK.key=SK.bFor=SK.iFor=null}
 function skLink(){SK.p=(SK.p||Promise.resolve()).then(skLink0).catch(e=>console.warn('casse',e));return SK.p}
 async function skLink0(){const O=OUTS;if(!O.cas||!(SA.msd||SBL.msd)){skClose();return}const key=O.cas.id+'|'+O.cas.pair;if(SK.ctx&&SK.key!==key)skClose();
-  if(!SK.ctx){const c=SK.ctx=new AudioContext({sampleRate:48000,latencyHint:'playback'});SK.key=key;SK.out=c.createGain();SK.out.gain.value=volCas();SK.dl=c.createDelay(1);SK.dl.connect(SK.out);try{if(c.setSinkId)await c.setSinkId(O.cas.id||'')}catch(e){console.warn('casse',e)}outWire(c,SK.out,O.cas)}
+  if(!SK.ctx){const pr=palRate(),c=SK.ctx=new AudioContext(pr?{sampleRate:pr,latencyHint:'playback'}:{latencyHint:'playback'});SK.key=key;SK.out=c.createGain();SK.out.gain.value=volCas();SK.dl=c.createDelay(1);SK.dl.connect(SK.out);try{if(c.setSinkId)await c.setSinkId(O.cas.id||'')}catch(e){console.warn('casse',e)}outWire(c,SK.out,O.cas)}
   if(SBL.msd&&SK.bFor!==SBL.msd){try{SK.bSrc&&SK.bSrc.disconnect()}catch(e){}SK.bSrc=SK.ctx.createMediaStreamSource(SBL.msd.stream);SK.bSrc.connect(SK.dl);SK.bFor=SBL.msd}
   if(SA.msd&&SK.iFor!==SA.msd){try{SK.iSrc&&SK.iSrc.disconnect()}catch(e){}SK.iSrc=SK.ctx.createMediaStreamSource(SA.msd.stream);SK.iSrc.connect(SK.out);SK.iFor=SA.msd}
   skDelay();try{await SK.ctx.resume()}catch(e){}}
@@ -8146,7 +8179,7 @@ function mapCtx(a,T,b){try{const x=a.getOutputTimestamp(),y=b.getOutputTimestamp
   return b.currentTime+(T-a.currentTime)+(((a.outputLatency||0)+(a.baseLatency||0))-((b.outputLatency||0)+(b.baseLatency||0)))}
 /* ---------- dispositivi e canali ---------- */
 async function sOpenDevices(){const c=sCtx();await c.resume();
-  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}catch(e){throw new Error(e&&e.name==='NotAllowedError'?'Serve il permesso per il microfono: consentilo dal lucchetto vicino all\'indirizzo.':'Nessun ingresso audio trovato.')}
+  try{const s=await navigator.mediaDevices.getUserMedia(RAW_IN);s.getTracks().forEach(t=>t.stop())}catch(e){throw new Error(e&&e.name==='NotAllowedError'?'Serve il permesso per il microfono: consentilo dal lucchetto vicino all\'indirizzo.':'Nessun ingresso audio trovato.')}
   const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId!=='default'&&d.deviceId!=='communications');
   const seen=new Set(),all=[];for(const d of ds){const k=d.groupId+'|'+d.label;if(seen.has(k))continue;seen.add(k);all.push(d)}
   /* apro solo quello che serve: con la scheda audio solo i suoi ingressi; senza scheda solo il microfono del PC.
@@ -8154,8 +8187,9 @@ async function sOpenDevices(){const c=sCtx();await c.resume();
   await audResolve(false);const NOPC=/webcam|camera|\bcam\b|hdmi|display|virtual|stereo mix|missaggio|cable output|voicemeeter/i;let list;
   if(AE.iface&&AE.id){SA.mode='card';list=all.filter(d=>d.deviceId===AE.id||(AE.group&&d.groupId===AE.group&&isIface(d.label)))}
   else{SA.mode='pc';const ok=all.filter(d=>!NOTIF2.test(d.label||'')&&!NOPC.test(d.label||''));const chosen=AE.id&&ok.find(d=>d.deviceId===AE.id);
-    list=chosen?[chosen]:ok.filter(d=>/microfono|microphone|mic\b|array|interno|integrat|internal|built-?in/i.test(d.label||'')).slice(0,1);if(!list.length)list=ok.slice(0,1)}
-  if(!list.length)list.push({deviceId:'',label:'Ingresso del sistema',groupId:''});
+    /* PC senza scheda: niente microfono del PC (solo se l'hai scelto tu nelle impostazioni).
+       Telefono e tablet: l'ingresso del sistema, che passa da solo al microfono delle cuffie col filo quando le colleghi */
+    list=chosen?[chosen]:isMobile?[{deviceId:'',label:'Microfono del telefono',groupId:''}]:[]}
   for(const d of SA.devs)try{d.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   SA.devs=[];SA.chans=[];
   for(const d of list){try{const base={...(d.deviceId?{deviceId:{exact:d.deviceId}}:{}),echoCancellation:false,noiseSuppression:false,autoGainControl:false,latency:0};
@@ -8166,7 +8200,8 @@ async function sOpenDevices(){const c=sCtx();await c.resume();
       const src=c.createMediaStreamSource(stream),sp=c.createChannelSplitter(2);src.connect(sp);const dev={id:d.deviceId,label:d.label||('Ingresso '+(SA.devs.length+1)),stream,n,lat:st.latency||0,cc:st.channelCount||0,sr:st.sampleRate||0};SA.devs.push(dev);
       for(let i=0;i<n;i++){const g=c.createGain();sp.connect(g,i);const an=c.createAnalyser();an.fftSize=2048;g.connect(an);SA.chans.push({dev,i,node:g,an,key:dev.label+'#'+i,name:(n>1?dev.label+' – In '+(i+1):dev.label)})}}
     catch(e){console.warn('dispositivo non apribile',d.label,e)}}
-  $('#sDevInfo').textContent=!SA.chans.length?'Nessun ingresso trovato: collega la scheda audio (o usa il microfono del PC) e riapri la Sala prove. Le cuffie Bluetooth non si usano: hanno troppo ritardo.'
+  if(!SA.chans.length&&!isMobile)try{c.suspend()}catch(e){}
+  $('#sDevInfo').textContent=!SA.chans.length?(isMobile?'Nessun microfono trovato: controlla il permesso del microfono e riapri la Sala prove.':'Nessuna scheda audio collegata: puoi ascoltare la base e provare. Per suonare e registrare collega la scheda audio e riapri la Sala prove. Il microfono del PC non lo apro.')
     :SA.mode==='card'?`Uso solo la scheda audio «${devShort(SA.devs[0].label)}» (${SA.chans.length} ingress${SA.chans.length>1?'i':'o'}). Microfono del PC, webcam e Bluetooth esclusi: Windows non abbassa la musica. Consiglio: attiva «Non disturbare» di Windows.`
     :'Nessuna scheda audio: uso il microfono e le cuffie del PC. Bluetooth escluso (troppo ritardo). Con una scheda audio USB il suono è molto migliore.';
   for(const t of SA.tracks)if(!SA.chans.some(ch=>ch.key===t.dev))t.dev=(SA.chans[0]||{}).key||'';sBuildAll();sRender();
@@ -8261,10 +8296,10 @@ const SP={on:false,at:0,from:0,srcs:[]};
 async function salaSeekTo(t,play){if(SA.on)return;t=Math.max(0,Math.min(sDur()-.5,t));if(SP.on){sListenStop(true);SP.from=t;await sListen()}else{SP.from=t;const d=sDur();if(d){$('#sPos').value=Math.round(t/d*1000);$('#sPosT').textContent=fmt(t)}if(play)await sListen()}}
 function sNow(){const c=SBL.ctx;if(!c)return SP.from;if(SA.on)return Math.max(0,SA.recFrom+(c.currentTime-SA.t0)-(c.outputLatency||0));if(SP.on)return Math.max(0,SP.from+(c.currentTime-SP.at)-(c.outputLatency||0));return SP.from}
 const sDur=()=>Math.max(1,...Object.values(stems).filter(Boolean).map(b=>b.duration||0));
-async function sListen(){if(SA.on||SP.busy)return;if(SP.on){sListenStop();return}SP.busy=true;try{const c=bCtx();await c.resume();skLink();const at=c.currentTime+.08;SP.srcs=await sBaseStart(c,at,SP.from);
+async function sListen(){if(SA.on||SP.busy)return;if(SP.on){sListenStop();return}SP.busy=true;try{const c=bCtx();await linesReady();await c.resume();skLink();undWatch(true);const at=c.currentTime+.08;SP.srcs=await sBaseStart(c,at,SP.from);
   if($('#sClick').checked&&CLK2.beats){const m=CLK2.meter;CLK2.beats.forEach((b,i)=>{if(b>=SP.from&&b<SP.from+900)sClickAt(c,at+(b-SP.from),m>0&&((i-CLK2.down)%m+m)%m===0)})}
   SP.at=at;SP.on=true;$('#sListen').setAttribute('aria-label','Ferma');$('#sListen').classList.add('on');const s0=SP.srcs[0];if(s0)s0.onended=()=>{if(SP.on&&SP.srcs[0]===s0)sListenStop()}}finally{SP.busy=false}}
-function sListenStop(keep){if(!SP.on)return;SP.from=keep?sNow():0;SP.srcs.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}});SP.srcs=[];SP.on=false;$('#sListen').setAttribute('aria-label','Ascolta e prova');$('#sListen').classList.remove('on')}
+function sListenStop(keep){if(!SP.on)return;SP.from=keep?sNow():0;SP.srcs.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}});SP.srcs=[];SP.on=false;$('#sListen').setAttribute('aria-label','Ascolta e prova');$('#sListen').classList.remove('on');undWatch(false);setTimeout(undBump,50)}
 $('#sListen').onclick=sListen;/* cursore del tempo: mentre trascini mostro solo il punto; quando lasci riparto da lì */
 $('#sPos').oninput=e=>{const t=+e.target.value/1000*sDur();$('#sPosT').textContent=fmt(t);if(!SP.on)SP.from=t};
 $('#sPos').onchange=async e=>{const t=+e.target.value/1000*sDur();if(SP.on){sListenStop(true);SP.from=t;await sListen()}else SP.from=t;e.target.blur()};
@@ -8277,7 +8312,7 @@ let sFr=0;function sFrame(){if($('#salaOv').hidden)return;const t=sNow();if(SA.v
   sFr=requestAnimationFrame(sFrame)}
 /* ---------- registrazione ---------- */
 async function sRecStart(){if(SA.on){sRecStop();return}if(!song){toast('Apri prima un brano');return}if(!SA.chans.length){toast('Nessun ingresso: collega la scheda audio');return}
-  const c=sCtx(),bc=bCtx();await c.resume();await bc.resume();await tsReady(c);await tsReady(bc);skLink();const over=$('#sOver').checked&&SA.takes[SA.cur];await sTapBuild();if(!SA.tap){toast('Spunta «Registra» su almeno un musicista');return}
+  const c=sCtx(),bc=bCtx();await linesReady();await c.resume();await bc.resume();await tsReady(c);await tsReady(bc);skLink();undWatch(true);const over=$('#sOver').checked&&SA.takes[SA.cur];await sTapBuild();if(!SA.tap){toast('Spunta «Registra» su almeno un musicista');return}
   if(SP.on)sListenStop(true);const from=$('#sFromStart').checked?0:SP.from,bpm=BPM||100,cnt=$('#sCount').checked?4:0,beat=60/bpm,startB=bc.currentTime+.35+cnt*beat;
   pause();SA.srcs=[];for(let i=0;i<cnt;i++)sClickAt(bc,startB-(cnt-i)*beat,i===0);
   const base=await sBaseBufs();SA.srcs.push(...await sBaseStart(bc,startB,from));SA.recFrom=from;
@@ -8289,7 +8324,7 @@ async function sRecStart(){if(SA.on){sRecStop();return}if(!song){toast('Apri pri
   SA.tap.port.postMessage({cmd:'start',at:startAt});SA.on=true;$('#sRecGoL').textContent='Stop e tieni';$('#sRecGo').setAttribute('aria-label','Ferma e tieni');$('#sRecGo').classList.add('stop');$('#sRecX').hidden=false;$('#salaOv').classList.add('recording');
   const dur=Math.max(...base.map(b=>b.buf.duration),1)-from;SA.t0=startB;clearInterval(SA.timer);SA.timer=setInterval(()=>{const el=bc.currentTime-SA.t0;$('#sTime').textContent=el<0?'…'+Math.ceil(-el/beat):fmt(el);if(el>dur+1.5)sRecStop()},200);
   $('#sMsg').textContent=cnt?'Conteggio… poi suonate!':'Registrazione in corso'}
-function sRecStop(){if(!SA.on)return;SA.on=false;clearInterval(SA.timer);SA.srcs.forEach(s=>{try{s.stop()}catch(e){}});SA.tap.port.postMessage({cmd:'stop'});$('#sRecGoL').textContent='Registra';$('#sRecGo').setAttribute('aria-label','Registra');$('#sRecGo').classList.remove('stop');$('#sRecX').hidden=true;$('#salaOv').classList.remove('recording');$('#sMsg').textContent=SA.recInfo&&SA.recInfo.cancel?'Registrazione annullata: premi «Registra» per riprovare.':'Preparo la ripresa…';if(SA.recInfo&&SA.recInfo.cancel)$('#sTime').textContent='0:00'}
+function sRecStop(){if(!SA.on)return;SA.on=false;clearInterval(SA.timer);undWatch(false);setTimeout(undBump,50);SA.srcs.forEach(s=>{try{s.stop()}catch(e){}});SA.tap.port.postMessage({cmd:'stop'});$('#sRecGoL').textContent='Registra';$('#sRecGo').setAttribute('aria-label','Registra');$('#sRecGo').classList.remove('stop');$('#sRecX').hidden=true;$('#salaOv').classList.remove('recording');$('#sMsg').textContent=SA.recInfo&&SA.recInfo.cancel?'Registrazione annullata: premi «Registra» per riprovare.':'Preparo la ripresa…';if(SA.recInfo&&SA.recInfo.cancel)$('#sTime').textContent='0:00'}
 function sRecCancel(){if(!SA.on)return;if(SA.recInfo)SA.recInfo.cancel=true;sRecStop();toast('Registrazione annullata')}
 function joinF(arr){let n=0;for(const a of arr)n+=a.length;const o=new Float32Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o}
 async function sRecFinish(){const I=SA.recInfo,c=sCtx(),sr=c.sampleRate;const prev=I.over>=0?SA.takes[I.over]:null;let lat=null,how='stimato';
@@ -8301,7 +8336,7 @@ async function sRecFinish(){const I=SA.recInfo,c=sCtx(),sr=c.sampleRate;const pr
   sAutoSave(tk);sView('mix')}
 function sTakesUI(){$('#sTakes').innerHTML=SA.takes.map((t,i)=>`<button class="mini ${i===SA.cur?'hot':''}" data-tk="${i}">Ripresa ${t.n} · ${t.tracks.length} tracce</button>`).join('');$$('#sTakes [data-tk]').forEach(b=>b.onclick=()=>{SA.cur=+b.dataset.tk;sTakesUI();sView('mix')})}
 /* ---------- taratura del ritardo: bip in uscita, ascolto in ingresso ---------- */
-async function sCalibrate(){const c=sCtx(),bc=bCtx();await c.resume();await bc.resume();await tsReady(c);await tsReady(bc);if(!SA.chans.length){toast('Nessun ingresso');return}
+async function sCalibrate(){const c=sCtx(),bc=bCtx();await linesReady();await c.resume();await bc.resume();await tsReady(c);await tsReady(bc);if(!SA.chans.length){toast('Nessun ingresso');return}
   $('#sMsg').textContent='Taratura: avvicina un microfono alle casse (o collega un cavo dall\'uscita a un ingresso). Tra 2 secondi suona un bip…';await new Promise(r=>setTimeout(r,2000));
   if(!tapReady)tapReady=c.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP_SRC],{type:'text/javascript'})));await tapReady;
   const n=SA.chans.length,tp=new AudioWorkletNode(c,'fonica-tap',{numberOfInputs:n,numberOfOutputs:1,channelCount:1,channelCountMode:'explicit',processorOptions:{n}});SA.chans.forEach((ch,i)=>ch.node.connect(tp,0,i));const z=c.createGain();z.gain.value=0;tp.connect(z);z.connect(c.destination);
@@ -8822,7 +8857,7 @@ async function mixGraph(c,tk,live){const base=await sBaseBufs();const master=c.c
     if(t.role==='voce'){const ch=stChain(c,Object.assign({},ST,{mus:0,voc:t.vol}));nd.connect(ch.vin);srcs.push({s,off:tk.from+((tk.lat||0)+t.off)/1000,voice:true});continue}
     const g=c.createGain();g.gain.value=t.vol;const p=c.createStereoPanner();p.pan.value=t.pan;nd.connect(g);g.connect(p);p.connect(master);srcs.push({s,off:tk.from+((tk.lat||0)+t.off)/1000,rel:((tk.lat||0)+t.off)/1000})}
   return srcs}
-async function wvPlay(){const tk=SA.takes[SA.cur];if(!tk)return;const c=bCtx();await c.resume();const srcs=await mixGraph(c,tk,true);const at=c.currentTime+.08;
+async function wvPlay(){const tk=SA.takes[SA.cur];if(!tk)return;const c=bCtx();await linesReady();await c.resume();const srcs=await mixGraph(c,tk,true);const at=c.currentTime+.08;
   for(const q of srcs){const o=q.off+WV.pos;if(o>=0)q.s.start(at,o);else q.s.start(at-o,0)}WV.play={srcs,at,pos0:WV.pos};$('#sPlay').textContent='■ Ferma';
   const tick=()=>{if(!WV.play)return;WV.pos=WV.play.pos0+(c.currentTime-WV.play.at);const pps=$('#sWave').clientWidth/WV.span;if((WV.pos-WV.t0)*pps>$('#sWave').clientWidth*.9)WV.t0=WV.pos-WV.span*.1;wvDraw();requestAnimationFrame(tick)};tick()}
 function wvStop(){if(!WV.play)return;WV.play.srcs.forEach(q=>{try{q.s.stop()}catch(e){}});WV.play=null;$('#sPlay').textContent='▶ Ascolta'}
@@ -9449,7 +9484,6 @@ const MIG={fresh:false,url:'https://dinopegaso77-sys.github.io/roomusic-trasloco
 const migHere=/(^|\.)roomusic\.it$/.test(location.hostname);
 function migMsg(t,c){const m=$('#migMsg');m.className='rpmsg'+(c?' '+c:'');m.textContent=t}
 function migOpen(){migMsg('');$('#migGo').disabled=false;openOv('#ovMig')}
-function migMaybe(){if(!migHere||TVMODE||prefGet('legal2')!=='1'||prefGet('migDone')||prefGet('migNo')||Date.now()>Date.parse('2027-07-01'))return;setTimeout(()=>{if($$('.ov').some(o=>!o.hidden))return;migOpen()},1800)}
 async function migOnMsg(e){if(e.origin!==MIG.origin||!MIG.w||e.source!==MIG.w)return;const d=e.data||{},ack=x=>MIG.w.postMessage(Object.assign({t:'ok'},x||{}),MIG.origin);
   try{if(d.t==='pronto'){MIG.ok=true;MIG.w.postMessage({t:'via'},MIG.origin);migMsg('Collegato al vecchio indirizzo…')}
   else if(d.t==='vuoto'){prefSet('migDone','1');MIG.busy=false;migMsg('Al vecchio indirizzo non ci sono dati salvati: non c\'è niente da spostare.','ok');$('#migGo').disabled=false}
@@ -9468,9 +9502,58 @@ $('#migGo').onclick=()=>{if(MIG.busy)return;
   MIG.w=w;MIG.busy=true;MIG.ok=false;$('#migGo').disabled=true;migMsg('Apro il vecchio indirizzo…');
   setTimeout(()=>{if(MIG.busy&&!MIG.ok){MIG.busy=false;$('#migGo').disabled=false;try{w.close()}catch(e){}migMsg('Il vecchio indirizzo non risponde. Controlla la connessione e premi di nuovo «Recupera i brani».','err')}},20000);
   const chk=setInterval(()=>{if(!MIG.busy){clearInterval(chk);return}if(w.closed){clearInterval(chk);MIG.busy=false;$('#migGo').disabled=false;migMsg('La finestra si è chiusa prima della fine: premi di nuovo «Recupera i brani».','err')}},1000)};
-const migAfter=()=>{if(!MIG.busy&&prefGet('setupDone')!=='1')setTimeout(()=>{try{setupOpen()}catch(e){}},250)};
+const migAfter=()=>{if(!MIG.busy)setTimeout(()=>{try{startFlow()}catch(e){}},250)};
 $('#migNo').onclick=()=>{prefSet('migNo','1');$('#ovMig').hidden=true;migAfter()};$('#ovMig [data-close]').addEventListener('click',migAfter);
 $('#migOpen').hidden=!migHere;$('#migOpen').onclick=migOpen;
+/* ===== APERTURA: prima le chiavi (senza chiavi non si recupera niente), poi i permessi del PC =====
+   se le chiavi ci sono già non chiedo nulla */
+const hasKeys=()=>{try{return r2Ok()||!!(rp&&rp.key)||!!(mv&&mv.key)||!!prefGet('t3key')||['keyRp','keyMv','keyR2'].some(k=>{try{const o=JSON.parse(prefGet(k)||'null');return !!(o&&o.key)}catch(e){return false}})}catch(e){return false}};
+function keysOpen(){$('#kyOld').hidden=!(migHere&&!prefGet('migDone')&&Date.now()<Date.parse('2027-07-01'));openOv('#ovKeys')}
+$('#kyYes').onclick=()=>{$('#ovKeys').hidden=true;$('#bkLoad').click()};
+$('#kyNo').onclick=()=>{prefSet('kyNo','1');$('#ovKeys').hidden=true;setupOpen()};
+$('#kyOld').onclick=()=>{$('#ovKeys').hidden=true;migOpen()};
+function startFlow(){if(TVMODE||prefGet('legal2')!=='1')return false;
+  if(!hasKeys()){if(prefGet('kyNo')!=='1'){keysOpen();return true}if(prefGet('setupDone')!=='1'){setupOpen();return true}}
+  return pcMaybe()}
+/* aspetto che finisca l'animazione d'apertura e che non ci siano altre finestre */
+function migMaybe(n){n=n||0;setTimeout(()=>{const sp=document.getElementById('splash');if(sp&&sp.isConnected&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&n<40){migMaybe(n+1);return}if($$('.ov').some(o=>!o.hidden))return;startFlow()},n?700:1800)}
+
+/* ===== PREPARIAMO IL PC: browser, permessi e dati che restano (solo PC, non telefono e tablet) ===== */
+let PC_INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PC_INST=e;if(!$('#ovPc').hidden)pcDraw()});
+addEventListener('appinstalled',()=>{PC_INST=null;try{navigator.storage.persist()}catch(e){}if(!$('#ovPc').hidden)pcDraw()});
+function pcBrowser(){const u=navigator.userAgent,b=(navigator.userAgentData&&navigator.userAgentData.brands)||[];const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'un browser sconosciuto';
+  const v=+((u.match(/(?:Edg|Chrome)\/(\d+)/)||[])[1]||0),ok=(br==='Chrome'||br==='Edge')&&v>=120&&!b.some(x=>/brave/i.test(x.brand||''));return{br,v,ok}}
+const pcPerm=async n=>{try{return(await navigator.permissions.query({name:n})).state}catch(e){return'?'}};
+const pcInstalled=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;
+async function pcState(){const B=pcBrowser(),mic=await pcPerm('microphone'),midi=await pcPerm('midi');let per=false;try{per=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false}catch(e){}
+  let dir='none';if(window.showDirectoryPicker){dir=!dirHandle?'none':(await dirReady(false))?'ok':'ask'}else dir='na';
+  return{B,mic,midi,per,dir,inst:pcInstalled(),keys:hasKeys()}}
+async function pcDraw(){const S=await pcState(),L=[];const row=(k,ok,t,d,btn)=>L.push(`<div class="pcrow ${ok===true?'ok':ok===false?'no':''}" data-k="${k}"><i class="pcd"></i><div class="pct">${t}<small>${d}</small></div>${btn&&ok!==true?`<button class="chip" data-pc="${k}">${btn}</button>`:''}</div>`);
+  row('br',S.B.ok,'Browser: '+S.B.br+(S.B.v?' '+S.B.v:''),S.B.ok?'Va benissimo per rooMusic.':'Per la scheda audio, le uscite separate, la cartella del PC e il MIDI serve <b>Chrome</b> o <b>Edge</b> aggiornato. Apri roomusic.it con uno dei due.',S.B.ok?'':'Copia l\'indirizzo');
+  row('mic',S.mic==='granted'?true:S.mic==='denied'?false:null,'Scheda audio e ingressi',S.mic==='granted'?'Permesso dato: resta salvato.':S.mic==='denied'?'Bloccato: tocca il lucchetto vicino all\'indirizzo e scegli «Consenti» per il microfono.':'Serve per sentire voce e strumenti dalla scheda audio. Il microfono del PC non lo uso.','Consenti');
+  if(navigator.requestMIDIAccess)row('midi',S.midi==='granted'?true:S.midi==='denied'?false:null,'Pedaliera e tastiere MIDI',S.midi==='granted'?'Permesso dato: resta salvato.':'Serve se usi una pedaliera o una tastiera MIDI.','Consenti');
+  if(S.dir!=='na')row('dir',S.dir==='ok'?true:null,'Cartella del PC per le tracce',S.dir==='ok'?'Cartella pronta: «'+(dirHandle&&dirHandle.name||'')+'».':S.dir==='ask'?'La cartella c\'è: serve solo riconfermarla. Scegli «Consenti sempre» se il browser te lo propone.':'Facoltativa: le tracce si salvano anche in una cartella del PC.',S.dir==='ask'?'Riconferma':'Scegli');
+  row('per',S.per?true:null,'Dati che non si cancellano',S.per?'Brani, chiavi e impostazioni sono protetti: il browser non li cancella da solo.':'Chiedo al browser di non cancellare mai i dati. Se dice di no, installa rooMusic come programma e riprova.','Proteggi');
+  row('inst',S.inst?true:null,'rooMusic come programma',S.inst?'Già installata: si apre come un programma.':PC_INST?'Si apre come un programma, con la sua icona, e i permessi restano più stabili.':'Dal menu del browser (i tre puntini) scegli «Installa rooMusic» o «App → Installa questo sito come app».',PC_INST?'Installa':'');
+  row('keys',S.keys?true:null,'Le tue chiavi',S.keys?'Salvate su questo PC: non le tocco.':'Nessuna chiave: caricale dal file o inseriscile con la guida.','Carica');
+  $('#pcList').innerHTML=L.join('');return S}
+async function pcDo(k){try{
+  if(k==='br'){try{await navigator.clipboard.writeText('https://roomusic.it/')}catch(e){}toast('Indirizzo copiato: incollalo in Chrome o Edge')}
+  else if(k==='mic'){const st=await navigator.mediaDevices.getUserMedia(RAW_IN);st.getTracks().forEach(t=>t.stop())}
+  else if(k==='midi'){await navigator.requestMIDIAccess({sysex:false})}
+  else if(k==='dir'){if(dirHandle)await dirReady(true);else $('#bPickDir').click()}
+  else if(k==='per'){const ok=await navigator.storage.persist();if(!ok)toast(PC_INST?'Il browser non lo concede ancora: installa rooMusic e poi riprova':'Il browser non lo concede ancora: installa rooMusic come programma e riprova')}
+  else if(k==='inst'&&PC_INST){PC_INST.prompt();const r=await PC_INST.userChoice;PC_INST=null;if(r&&r.outcome==='accepted')try{await navigator.storage.persist()}catch(e){}}
+  else if(k==='keys'){$('#ovPc').hidden=true;keysOpen();return}}
+  catch(e){console.warn('permesso',k,e)}setTimeout(pcDraw,300)}
+$('#pcList').onclick=e=>{const b=e.target.closest('[data-pc]');if(b)pcDo(b.dataset.pc)};
+/* «Consenti tutto»: un permesso alla volta, ognuno con la sua finestra del browser */
+$('#pcAll').onclick=async()=>{const S=await pcState();if(S.mic!=='granted')await pcDo('mic');if(navigator.requestMIDIAccess&&S.midi!=='granted')await pcDo('midi');if(!S.per)await pcDo('per');if(S.dir==='ask')await pcDo('dir');
+  const T=await pcDraw();if(T.mic==='granted'&&(T.per||T.inst))toast('Fatto: resta tutto salvato')};
+function pcOpen(){pcDraw();openOv('#ovPc')}
+/* una volta sola, e solo se manca qualcosa di importante; se è già tutto a posto non chiedo niente */
+function pcMaybe(){if(isMobile||TVMODE||prefGet('pcDone')==='1')return false;pcState().then(S=>{if(S.B.ok&&S.mic==='granted'&&S.per){prefSet('pcDone','1');return}if($$('.ov').some(o=>!o.hidden))return;prefSet('pcDone','1');pcOpen()});return true}
+$('#pcOpen').hidden=isMobile;$('#pcOpen').onclick=pcOpen;
 migMaybe();
 $('#t3Key').value=prefGet('t3key')||'';$('#t3Save').onclick=()=>{const v=$('#t3Key').value.trim();if(v&&!/^t3k_pub_/.test(v)){$('#t3St').textContent='Questa non sembra la chiave pubblica: deve iniziare con t3k_pub_ (mai la chiave segreta t3k_cs_).';return}prefSet('t3key',v);$('#t3St').textContent=v?'Chiave salvata. Ora nella Sala prove usa «Scegli su TONE3000».':'Chiave tolta.'};
 /* ===================== PRIMA CONFIGURAZIONE GUIDATA: R2 → RunPod → TONE3000 → MVSEP ===================== */
@@ -9490,7 +9573,7 @@ function supUI(){const d=supDone(),s=SUP.s;$$('#supNav li').forEach(li=>{const i
 function setupOpen(step){const d=supDone();SUP.s=step!=null?step:Math.max(0,d.findIndex(x=>!x));if(SUP.s<0)SUP.s=4;
   $('#supRpKey').value=rp.key||'';$('#supRpEp').value=rp.ep||'';$('#supT3Key').value=prefGet('t3key')||'';$('#supMvKey').value=mv.key||'';$('#supT3Redir').textContent=T3.redirect;
   ['#supRpMsg','#supT3Msg','#supMvMsg'].forEach(i=>$(i).textContent='');supUI();openOv('#ovSetup');clearInterval(SUP.t);SUP.t=setInterval(()=>{if($('#ovSetup').hidden){clearInterval(SUP.t);return}supUI()},1200)}
-function supClose(){prefSet('setupDone','1');$('#ovSetup').hidden=true;clearInterval(SUP.t);try{linkUI()}catch(e){}if(isMobile&&!SALA_OK&&prefGet('salaInfo1')!=='1')setTimeout(()=>salaInfo(true),300)}
+function supClose(){prefSet('setupDone','1');$('#ovSetup').hidden=true;setTimeout(()=>{try{if(hasKeys())pcMaybe()}catch(e){}},400);clearInterval(SUP.t);try{linkUI()}catch(e){}if(isMobile&&!SALA_OK&&prefGet('salaInfo1')!=='1')setTimeout(()=>salaInfo(true),300)}
 $('#supX').onclick=supClose;
 $('#supBack').onclick=()=>{SUP.s=Math.max(0,SUP.s-1);supUI()};
 $('#supSkip').onclick=()=>{SUP.s=Math.min(4,SUP.s+1);supUI()};
