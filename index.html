@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="02/12 · 21:48"><meta name="pv-notes" content="Sala prove: la base suona come sul Palco, senza gracchiare; sul PC si usa solo la scheda audio, mai il microfono del PC. All'apertura: prima le chiavi, poi una sola volta i permessi del PC. Affina: scegli le tracce e dividi voce e cori."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="02/12 · 23:11"><meta name="pv-notes" content="Prepariamo il PC: riconosce Edge, protegge meglio i dati su Chrome e spiega come evitare che Chrome li cancelli alla chiusura. Sala prove: la base suona come sul Palco; sul PC solo la scheda audio. Affina: scegli le tracce e dividi voce e cori."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1596,7 +1596,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Sala prove: la base suona come sul Palco, senza gracchiare; sul PC si usa solo la scheda audio, mai il microfono del PC. All'apertura: prima le chiavi, poi una sola volta i permessi del PC. Affina: scegli le tracce e dividi voce e cori.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Prepariamo il PC: riconosce Edge, protegge meglio i dati su Chrome e spiega come evitare che Chrome li cancelli alla chiusura. Sala prove: la base suona come sul Palco; sul PC solo la scheda audio. Affina: scegli le tracce e dividi voce e cori.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -9512,7 +9512,11 @@ function keysOpen(){$('#kyOld').hidden=!(migHere&&!prefGet('migDone')&&Date.now(
 $('#kyYes').onclick=()=>{$('#ovKeys').hidden=true;$('#bkLoad').click()};
 $('#kyNo').onclick=()=>{prefSet('kyNo','1');$('#ovKeys').hidden=true;setupOpen()};
 $('#kyOld').onclick=()=>{$('#ovKeys').hidden=true;migOpen()};
+/* se i permessi ci sono ma i dati no, quasi sempre è Chrome che cancella i dati dei siti quando lo chiudi */
+async function wipeCheck(){if(isMobile||TVMODE||prefGet('legal2')==='1')return;try{if(localStorage.length>4)return;const m=await pcPerm('microphone');if(m==='granted'){prefSet('wipeSeen',String(Date.now()));setTimeout(()=>toast('Chrome ha cancellato i dati di rooMusic alla chiusura: dopo aver caricato le chiavi apri «Controlla il PC e i permessi» per evitarlo'),4000)}}catch(e){}}
+wipeCheck();
 function startFlow(){if(TVMODE||prefGet('legal2')!=='1')return false;
+  if(prefGet('wipeSeen')&&hasKeys()&&!prefGet('wipeShown')){prefSet('wipeShown','1');pcOpen();return true}
   if(!hasKeys()){if(prefGet('kyNo')!=='1'){keysOpen();return true}if(prefGet('setupDone')!=='1'){setupOpen();return true}}
   return pcMaybe()}
 /* aspetto che finisca l'animazione d'apertura e che non ci siano altre finestre */
@@ -9521,8 +9525,8 @@ function migMaybe(n){n=n||0;setTimeout(()=>{const sp=document.getElementById('sp
 /* ===== PREPARIAMO IL PC: browser, permessi e dati che restano (solo PC, non telefono e tablet) ===== */
 let PC_INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PC_INST=e;if(!$('#ovPc').hidden)pcDraw()});
 addEventListener('appinstalled',()=>{PC_INST=null;try{navigator.storage.persist()}catch(e){}if(!$('#ovPc').hidden)pcDraw()});
-function pcBrowser(){const u=navigator.userAgent,b=(navigator.userAgentData&&navigator.userAgentData.brands)||[];const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'un browser sconosciuto';
-  const v=+((u.match(/(?:Edg|Chrome)\/(\d+)/)||[])[1]||0),ok=(br==='Chrome'||br==='Edge')&&v>=120&&!b.some(x=>/brave/i.test(x.brand||''));return{br,v,ok}}
+function pcBrowser(){const u=navigator.userAgent,b=(navigator.userAgentData&&navigator.userAgentData.brands)||[],bn=b.map(x=>x.brand||'').join('|');const br=/Microsoft Edge/i.test(bn)||/Edg\//.test(u)?'Edge':/Opera/i.test(bn)?'Opera':/Brave/i.test(bn)?'Brave':/Google Chrome/i.test(bn)?'Chrome':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'un browser sconosciuto';
+  const bv=b.find(x=>/Microsoft Edge|Google Chrome/i.test(x.brand||'')),v=+((bv&&bv.version)||(u.match(/(?:Edg|Chrome)\/(\d+)/)||[])[1]||0),ok=(br==='Chrome'||br==='Edge')&&v>=120&&!b.some(x=>/brave/i.test(x.brand||''));return{br,v,ok}}
 const pcPerm=async n=>{try{return(await navigator.permissions.query({name:n})).state}catch(e){return'?'}};
 const pcInstalled=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;
 async function pcState(){const B=pcBrowser(),mic=await pcPerm('microphone'),midi=await pcPerm('midi');let per=false;try{per=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false}catch(e){}
@@ -9533,16 +9537,20 @@ async function pcDraw(){const S=await pcState(),L=[];const row=(k,ok,t,d,btn)=>L
   row('mic',S.mic==='granted'?true:S.mic==='denied'?false:null,'Scheda audio e ingressi',S.mic==='granted'?'Permesso dato: resta salvato.':S.mic==='denied'?'Bloccato: tocca il lucchetto vicino all\'indirizzo e scegli «Consenti» per il microfono.':'Serve per sentire voce e strumenti dalla scheda audio. Il microfono del PC non lo uso.','Consenti');
   if(navigator.requestMIDIAccess)row('midi',S.midi==='granted'?true:S.midi==='denied'?false:null,'Pedaliera e tastiere MIDI',S.midi==='granted'?'Permesso dato: resta salvato.':'Serve se usi una pedaliera o una tastiera MIDI.','Consenti');
   if(S.dir!=='na')row('dir',S.dir==='ok'?true:null,'Cartella del PC per le tracce',S.dir==='ok'?'Cartella pronta: «'+(dirHandle&&dirHandle.name||'')+'».':S.dir==='ask'?'La cartella c\'è: serve solo riconfermarla. Scegli «Consenti sempre» se il browser te lo propone.':'Facoltativa: le tracce si salvano anche in una cartella del PC.',S.dir==='ask'?'Riconferma':'Scegli');
-  row('per',S.per?true:null,'Dati che non si cancellano',S.per?'Brani, chiavi e impostazioni sono protetti: il browser non li cancella da solo.':'Chiedo al browser di non cancellare mai i dati. Se dice di no, installa rooMusic come programma e riprova.','Proteggi');
+  row('per',S.per?true:null,'Dati che non si cancellano',S.per?'Brani, chiavi e impostazioni sono protetti: il browser non li cancella da solo.':prefGet('perNo')?'Chrome decide da solo e per ora non l\'ha concesso. I dati restano lo stesso: li perdi solo se il disco è quasi pieno o se Chrome li cancella alla chiusura (vedi sotto). Aiuta mettere roomusic.it nei preferiti.':'Chiedo al browser di non cancellare mai i dati.','Proteggi');
+  if(S.B.br!=='Edge'&&(prefGet('wipeSeen')||!S.per))row('wipe',null,'Chrome non deve cancellare i dati alla chiusura','Se a ogni apertura rooMusic ti richiede le chiavi, Chrome cancella i dati quando lo chiudi. Premi «Copia il percorso», incollalo nella barra degli indirizzi di Chrome: spegni «Elimina i dati dei siti alla chiusura» oppure aggiungi <b>roomusic.it</b> a «Siti che possono sempre salvare dati».','Copia il percorso');
   row('inst',S.inst?true:null,'rooMusic come programma',S.inst?'Già installata: si apre come un programma.':PC_INST?'Si apre come un programma, con la sua icona, e i permessi restano più stabili.':'Dal menu del browser (i tre puntini) scegli «Installa rooMusic» o «App → Installa questo sito come app».',PC_INST?'Installa':'');
   row('keys',S.keys?true:null,'Le tue chiavi',S.keys?'Salvate su questo PC: non le tocco.':'Nessuna chiave: caricale dal file o inseriscile con la guida.','Carica');
   $('#pcList').innerHTML=L.join('');return S}
 async function pcDo(k){try{
+  if(k==='wipe'){try{await navigator.clipboard.writeText('chrome://settings/content/siteData')}catch(e){}toast('Copiato: incollalo nella barra degli indirizzi di Chrome e aggiungi roomusic.it a «Consentito salvare i dati»');return}
   if(k==='br'){try{await navigator.clipboard.writeText('https://roomusic.it/')}catch(e){}toast('Indirizzo copiato: incollalo in Chrome o Edge')}
   else if(k==='mic'){const st=await navigator.mediaDevices.getUserMedia(RAW_IN);st.getTracks().forEach(t=>t.stop())}
   else if(k==='midi'){await navigator.requestMIDIAccess({sysex:false})}
   else if(k==='dir'){if(dirHandle)await dirReady(true);else $('#bPickDir').click()}
-  else if(k==='per'){const ok=await navigator.storage.persist();if(!ok)toast(PC_INST?'Il browser non lo concede ancora: installa rooMusic e poi riprova':'Il browser non lo concede ancora: installa rooMusic come programma e riprova')}
+  else if(k==='per'){let ok=await navigator.storage.persist();
+    if(!ok&&window.Notification&&Notification.permission==='default'){toast('Chrome protegge i dati dei siti a cui dai le notifiche: rooMusic non te ne manderà');await new Promise(r=>setTimeout(r,1200));try{await Notification.requestPermission()}catch(e){}ok=await navigator.storage.persist()}
+    if(!ok){prefSet('perNo','1');toast('Chrome non l\'ha ancora concesso: aggiungi roomusic.it ai preferiti (stellina nell\'indirizzo) e riprova tra qualche giorno')}}
   else if(k==='inst'&&PC_INST){PC_INST.prompt();const r=await PC_INST.userChoice;PC_INST=null;if(r&&r.outcome==='accepted')try{await navigator.storage.persist()}catch(e){}}
   else if(k==='keys'){$('#ovPc').hidden=true;keysOpen();return}}
   catch(e){console.warn('permesso',k,e)}setTimeout(pcDraw,300)}
