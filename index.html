@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="02/12 · 23:11"><meta name="pv-notes" content="Prepariamo il PC: riconosce Edge, protegge meglio i dati su Chrome e spiega come evitare che Chrome li cancelli alla chiusura. Sala prove: la base suona come sul Palco; sul PC solo la scheda audio. Affina: scegli le tracce e dividi voce e cori."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="03/12 · 12:21"><meta name="pv-notes" content="Spiegato in parole semplici cosa sono RunPod (le schede video che separano i brani) e R2 (il tuo archivio su internet). RunPod: regalo di 5 $ per i nuovi account e circa 500 brani con 15 $."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -452,6 +452,13 @@ a#bLic{display:inline-block;padding:10px 2px}
 .pcrow .pct{flex:1;min-width:0;font-size:16px;line-height:1.3;color:var(--fg)}.pcrow .pct small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .pcrow .chip{flex:none}
 .kylink{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;font-size:15px;cursor:pointer}
+#ovLab .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:680px}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.labgrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
+.labgrid select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--raise);color:var(--fg);padding:0 8px}
+.labres{white-space:pre-line;font-size:15px;line-height:1.45;padding:12px;border-radius:12px;background:var(--raise);border:1.5px solid var(--line);margin:8px 0}
+.whatis{display:flex;flex-direction:column;gap:4px;margin:8px 0 10px;padding:12px 14px;border-radius:12px;background:var(--raise);border-left:5px solid var(--accent);font-size:15.5px;line-height:1.45;color:var(--fg)}
+.whatis b{font-size:16px}
 #ovAff .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
 .afgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .afck{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--raise);color:var(--fg);cursor:pointer;font-size:16px;line-height:1.2}
@@ -1596,7 +1603,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Prepariamo il PC: riconosce Edge, protegge meglio i dati su Chrome e spiega come evitare che Chrome li cancelli alla chiusura. Sala prove: la base suona come sul Palco; sul PC solo la scheda audio. Affina: scegli le tracce e dividi voce e cori.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Spiegato in parole semplici cosa sono RunPod (le schede video che separano i brani) e R2 (il tuo archivio su internet). RunPod: regalo di 5 $ per i nuovi account e circa 500 brani con 15 $.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -2151,10 +2158,10 @@ themeApply();</script>
     </div>
     <div id="rpBox" hidden class="rpwiz">
       <p>Il brano viene lavorato su una scheda video potente di RunPod, con il <b>tuo</b> account e il <b>tuo</b> credito. Si paga solo il tempo di lavoro: di solito pochi centesimi a brano.</p>
-      <div class="rpguide"><div><b>Prima volta con RunPod?</b><span>Una guida passo passo, schermata per schermata, con i valori da scegliere. Circa 30 minuti, una volta sola.</span></div><button class="chip pri" id="rpGuideOpen">Apri la guida</button></div>
+      <div class="rpguide"><div><b>Prima volta con RunPod?</b><span>Una guida passo passo, schermata per schermata, con i valori da scegliere. La preparazione (creare il tuo account e collegarlo a rooMusic) richiede circa 30 minuti e si fa una volta sola.</span></div><button class="chip pri" id="rpGuideOpen">Apri la guida</button></div>
       <div class="rpok" id="rpOk" hidden><b>RunPod è collegato.</b> <span id="rpOkTxt"></span> <button class="mini" id="rpChange">Cambia chiave o ID</button></div>
       <ol class="wiz" id="rpSteps">
-        <li><div><b>Crea il tuo account RunPod e ricarica il credito</b><span>Tocca il pulsante e registrati con <b>«Accedi con Google»</b>, nello stesso browser e subito dopo. Poi ricarica <b>almeno 10 $</b>: bastano per qualche centinaio di brani e fanno scattare il bonus. Hai già un account? Usa «Ricarica RunPod» in alto.</span><span class="refnote">È un link di invito: tu ricevi 5 $ di bonus e rooMusic riceve crediti che la aiutano a crescere.</span></div><a class="chip pri" href="https://runpod.io?ref=71bp02hn" target="_blank" rel="noopener">Crea l'account RunPod (bonus&nbsp;5&nbsp;$)</a></li>
+        <li><div><b>Crea il tuo account RunPod e ricarica il credito</b><span>Tocca il pulsante e registrati con <b>«Accedi con Google»</b>, nello stesso browser e subito dopo. Poi ricarica <b>almeno 10 $</b>: fanno scattare il regalo di 5 $ e con 15 $ fai in media circa 500 brani. Hai già un account? Usa «Ricarica RunPod» in alto.</span><span class="refnote">Ricarichi 10 $ e RunPod te ne regala almeno 5 in crediti: con 15 $ fai in media circa 500 brani. Vale solo per chi apre un account RunPod nuovo. È un link di invito: rooMusic riceve crediti che la aiutano a crescere.</span></div><a class="chip pri" href="https://runpod.io?ref=71bp02hn" target="_blank" rel="noopener">Crea l'account RunPod (bonus&nbsp;5&nbsp;$)</a></li>
         <li><div><b>Crea la chiave</b><span>Settings → API Keys → <b>Create API Key</b>, nome a piacere (per esempio «rooMusic PC»), permessi «Read/Write». Copiala subito: è un codice lungo che inizia con <code>rpa_</code>. Le chiavi già nell'elenco non si possono più rivedere: se non hai salvato il codice, creane una nuova. Puoi anche usare la stessa chiave su telefono e PC.</span></div><a class="mini" href="https://console.runpod.io/user/settings" target="_blank" rel="noopener">Apri Settings</a></li>
         <li><div><b>Crea il servizio (endpoint)</b><span>Prima prova «Collega da solo» qui sotto: il servizio lo crea l'app. Solo se non ci riesce, crealo a mano: Serverless → Get started, con il programma <code id="rpImgShow"></code> e i valori della guida.</span></div><div class="row"><button class="mini" id="rpCopyImg">Copia il nome</button><a class="mini" href="https://console.runpod.io/serverless" target="_blank" rel="noopener">Apri Serverless</a></div></li>
         <li><div><b>Incolla la chiave e premi «Collega da solo»</b><span>La <b>chiave</b> è il codice <code>rpa_…</code> del passaggio 2 (non il suo nome). L'app cerca il servizio sul tuo account e, se non c'è, lo crea con le impostazioni giuste. Se non ci riesce, crea il servizio a mano (passaggio 3), incolla anche l'<b>ID</b> (la sigla di lettere e numeri sotto il nome del servizio, in Serverless) e premi «Salva».</span>
@@ -2187,7 +2194,7 @@ themeApply();</script>
   </div>
   <div class="box">
     <h4>Archivio di questo dispositivo</h4>
-    <p class="snote" id="spaceInfo"></p><div class="row"><button class="mini" id="spaceTest">🧪 Prova il salvataggio</button><button class="mini" id="spaceFix">🛠 Ripara l'archivio</button><button class="mini" id="migOpen" hidden>Recupera dal vecchio indirizzo</button><button class="mini" id="pcOpen" hidden>Controlla il PC e i permessi</button><button class="mini" id="spaceDrafts">🗑 Elimina tutte le bozze video</button></div>
+    <p class="snote" id="spaceInfo"></p><div class="row"><button class="mini" id="spaceTest">🧪 Prova il salvataggio</button><button class="mini" id="spaceFix">🛠 Ripara l'archivio</button><button class="mini" id="migOpen" hidden>Recupera dal vecchio indirizzo</button><button class="mini" id="pcOpen" hidden>Controlla il PC e i permessi</button><button class="mini" id="labOpen" hidden>Laboratorio</button><button class="mini" id="spaceDrafts">🗑 Elimina tutte le bozze video</button></div>
   </div>
   </details>
 
@@ -2201,14 +2208,16 @@ themeApply();</script>
   </ol>
   <section class="supstep" data-s="0">
     <h4>Passo 1 · Cloud R2: il tuo archivio</h4>
-    <p>Qui si salvano brani, testi, bozze e video: li ritrovi su telefono, tablet e PC e non li perdi se cambi dispositivo. <b>Gratis fino a 10 GB.</b> Circa 10 minuti, una volta sola.</p>
+    <div class="whatis"><b>Cos'è R2, in parole semplici?</b><span>R2 è un «armadio» su internet di Cloudflare, una grande azienda che tiene in piedi milioni di siti nel mondo. Dentro ci vanno i tuoi brani già separati, i testi e i video: li ritrovi su telefono, tablet e PC, e non li perdi se il dispositivo si rompe o lo cambi. L'armadio è <b>tuo</b>: le chiavi le hai solo tu, nemmeno rooMusic può guardarci dentro. Fino a 10 GB è gratis: bastano per alcune centinaia di brani separati.</span></div>
+    <p>Qui si salvano brani, testi, bozze e video: li ritrovi su telefono, tablet e PC e non li perdi se cambi dispositivo. <b>Gratis fino a 10 GB.</b> La preparazione (creare il tuo account e collegarlo a rooMusic) richiede circa 10 minuti e si fa una volta sola.</p>
     <div class="supst" id="supSt0"></div>
     <div class="row"><button class="chip pri" id="supR2">☁️ Collega R2 passo passo</button></div>
     <p class="snote">Si apre la finestra con i quattro campi da compilare e, sotto, la guida schermata per schermata. Quando compare ✅ chiudila: qui troverai la spunta.</p>
   </section>
   <section class="supstep" data-s="1" hidden>
     <h4>Passo 2 · RunPod: separazione, testi e video</h4>
-    <p>Separa i brani in voce, basso, batteria e chitarra, trascrive i testi, migliora i video e copia il suono del brano. Funziona con il <b>tuo</b> account e il <b>tuo</b> credito: di solito pochi centesimi a brano. Circa 30 minuti, una volta sola.</p>
+    <div class="whatis"><b>Cos'è RunPod, in parole semplici?</b><span>RunPod è un'azienda che affitta, a minuti, computer molto potenti con le <b>schede video</b> (le stesse dei videogiochi e dell'intelligenza artificiale). Dividere un brano in voce, basso, batteria e chitarra richiede tantissimi calcoli: il telefono o il PC di casa ci metterebbero ore, o non ci riuscirebbero. rooMusic manda il brano a una di queste schede video, che lo separa in 1–3 minuti e poi si spegne da sola. Paghi solo quei minuti, dal tuo credito: pochi centesimi a brano.</span></div>
+    <p>Separa i brani in voce, basso, batteria e chitarra, trascrive i testi, migliora i video e copia il suono del brano. Funziona con il <b>tuo</b> account e il <b>tuo</b> credito: di solito pochi centesimi a brano. Ricarichi 10 $ e, se l'account è nuovo, RunPod te ne regala almeno 5: con 15 $ fai in media circa 500 brani. La preparazione (creare il tuo account e collegarlo a rooMusic) richiede circa 30 minuti e si fa una volta sola.</p>
     <div class="supst" id="supSt1"></div>
     <div class="row"><button class="chip pri" id="supRpGuide">📖 Apri la guida passo passo</button><a class="chip" href="https://runpod.io?ref=71bp02hn" target="_blank" rel="noopener">Crea l'account RunPod</a></div>
     <label class="field"><span>Chiave RunPod (inizia con <code>rpa_</code>)</span><input class="inp" id="supRpKey" type="text" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-secret spellcheck="false" placeholder="rpa_…"></label>
@@ -2375,10 +2384,11 @@ themeApply();</script>
 </div></div>
 <div class="ov" id="ovRpGuide" hidden><div class="sheet guide">
   <div class="row"><h3 class="grow">Collegare RunPod: guida passo passo</h3><button class="mini" data-close>Chiudi</button></div>
+  <div class="whatis"><b>Cos'è RunPod, in parole semplici?</b><span>RunPod è un'azienda che affitta, a minuti, computer molto potenti con le <b>schede video</b> (le stesse dei videogiochi e dell'intelligenza artificiale). Dividere un brano in voce, basso, batteria e chitarra richiede tantissimi calcoli: il telefono o il PC di casa ci metterebbero ore, o non ci riuscirebbero. rooMusic manda il brano a una di queste schede video, che lo separa in 1–3 minuti e poi si spegne da sola. Paghi solo quei minuti, dal tuo credito: pochi centesimi a brano.</span></div>
   <p>Con RunPod la separazione richiede 1–3 minuti, su una scheda video potente del <b>tuo</b> account. Si fa una volta sola; poi si paga solo quando separi un brano (circa 1–3 centesimi). Quando l'app è ferma il costo è zero.</p>
   <p class="privline">Privacy tutelata: RunPod lavora sul <b>tuo</b> account, i brani si cancellano a lavoro finito e niente resta negli archivi di rooMusic. L'autore dell'app non vede né i file né il tuo account.</p>
   <h4>1. Account e credito</h4>
-  <div class="rpguide"><div><b>Non hai ancora RunPod?</b><span>Crealo con l'invito di rooMusic: ricevi <b>5 $ di bonus</b> dopo la prima ricarica da 10 $.</span><span class="refnote">È un link di invito: tu ricevi 5 $ di bonus e rooMusic riceve crediti che la aiutano a crescere.</span></div><a class="chip pri" href="https://runpod.io?ref=71bp02hn" target="_blank" rel="noopener">Crea l'account RunPod (bonus&nbsp;5&nbsp;$)</a></div>
+  <div class="rpguide"><div><b>Non hai ancora RunPod?</b><span>Crealo con l'invito di rooMusic: ricevi <b>5 $ di bonus</b> dopo la prima ricarica da 10 $.</span><span class="refnote">Ricarichi 10 $ e RunPod te ne regala almeno 5 in crediti: con 15 $ fai in media circa 500 brani. Vale solo per chi apre un account RunPod nuovo. È un link di invito: rooMusic riceve crediti che la aiutano a crescere.</span></div><a class="chip pri" href="https://runpod.io?ref=71bp02hn" target="_blank" rel="noopener">Crea l'account RunPod (bonus&nbsp;5&nbsp;$)</a></div>
   <ol class="steps"><li>Tocca <b>«Crea l'account RunPod»</b> qui sopra e, nella pagina che si apre, premi <b>Sign up</b> e scegli <b>«Accedi con Google»</b>. Fallo subito e nello stesso browser: solo così il bonus viene riconosciuto.</li><li>In alto tocca il pulsante verde <b>+</b> accanto al credito e ricarica <b>almeno 10 $</b>.</li><li>Non serve collegare GitHub o Discord.</li><li>Hai già un account? Salta questo passaggio: il bonus vale solo per i nuovi iscritti.</li></ol>
   <h4>2. La chiave</h4>
   <ol class="steps"><li>Menu <b>☰</b> → <b>Account</b> → <b>Settings</b> → <b>API Keys</b> → <b>Create API Key</b>.</li><li>Nome <code>rooMusic</code>, permessi <b>Read/Write</b>, poi <b>Create</b>.</li><li><b>Copia subito la chiave</b> e salvala in una nota: RunPod la mostra una volta sola. Non mandarla a nessuno.</li></ol>
@@ -2555,10 +2565,12 @@ themeApply();</script>
   </div>
   <details class="asall"><summary>Tutte le domande e risposte</summary>
   <div class="faq">
+    <details><summary>Cos'è RunPod e a cosa serve?</summary><p>RunPod è un'azienda che affitta, a minuti, computer molto potenti con le <b>schede video</b> (le stesse dei videogiochi e dell'intelligenza artificiale). Dividere un brano in voce, basso, batteria e chitarra richiede tantissimi calcoli: il telefono o il PC di casa ci metterebbero ore, o non ci riuscirebbero. rooMusic manda il brano a una di queste schede video, che lo separa in 1–3 minuti e poi si spegne da sola. Paghi solo quei minuti, dal tuo credito: pochi centesimi a brano.</p></details>
+    <details><summary>Cos'è R2 e a cosa serve?</summary><p>R2 è un «armadio» su internet di Cloudflare, una grande azienda che tiene in piedi milioni di siti nel mondo. Dentro ci vanno i tuoi brani già separati, i testi e i video: li ritrovi su telefono, tablet e PC, e non li perdi se il dispositivo si rompe o lo cambi. L'armadio è <b>tuo</b>: le chiavi le hai solo tu, nemmeno rooMusic può guardarci dentro. Fino a 10 GB è gratis: bastano per alcune centinaia di brani separati.</p></details>
     <details><summary>Il primo brano su RunPod resta «in coda» a lungo</summary><p>È la <b>prima installazione</b>: RunPod installa il programma di rooMusic sul tuo account. Succede una volta sola e richiede 10–20 minuti. Lascia l'app aperta: poi ogni brano parte in pochi minuti.</p></details>
     <details><summary>Non riesco a collegare RunPod</summary><p>In <b>Impostazioni</b> incolla la chiave e premi <b>«Collega da solo»</b>: il servizio lo crea l'app. Se non ci riesce, apri <b>«Apri la guida»</b> e crealo a mano. Se ti blocchi, premi <b>«Cosa non va?»</b>: l'app controlla da sola internet, chiave, servizio, credito e schede video, e ti dice cosa fare.</p></details>
     <details><summary>RunPod non accetta la chiave</summary><p>Copiala tutta: inizia con <code>rpa_</code>. Quando la crei scegli il permesso <b>Read/Write</b>. RunPod la mostra una volta sola: se non l'hai salvata, creane una nuova in Settings → API Keys.</p></details>
-    <details><summary>La separazione si ferma per il credito</summary><p>Il credito RunPod è finito: nel <b>Menu</b> premi <b>«Ricarica RunPod»</b>. Di solito un brano costa pochi centesimi.</p></details>
+    <details><summary>La separazione si ferma per il credito</summary><p>Il credito RunPod è finito: nel <b>Menu</b> premi <b>«Ricarica RunPod»</b>. Di solito un brano costa pochi centesimi: con 10 $ fai in media più di 300 brani.</p></details>
     <details><summary>Il suono gracchia o va a scatti</summary><p>Apri <b>Latenza</b> e scegli la modalità <b>Normale</b> o <b>Sicura</b>, poi <b>«Applica»</b>. Chiudi le altre app, tieni il tablet in carica e, se serve, spegni gli amplificatori più pesanti.</p></details>
     <details><summary>Mi sento in ritardo in cuffia</summary><p>Usa cuffie con il filo nella presa <b>Phones</b> della scheda audio: le cuffie Bluetooth aggiungono 0,2–0,3 secondi. Sul computer, in <b>Latenza</b>, prova la modalità <b>Minima</b>.</p></details>
     <details><summary>Posso usare la Sala prove dal tablet o dal telefono?</summary><p>No. L\'abbiamo provata con la scheda audio: su telefono e tablet il suono torna in cuffia con troppo ritardo, anche per la voce, e suonare o cantare diventa impossibile. La <b>Sala prove si usa solo sul computer</b>. Su telefono e tablet restano Palco, Video, Libreria e tablature. Anche la <b>pedaliera MIDI</b> si usa solo sul computer.</p></details>
@@ -2765,6 +2777,7 @@ themeApply();</script>
 
 <div class="ov" id="ovR2" hidden><div class="sheet">
   <div class="row"><h3 class="grow">☁️ Collega Cloudflare R2</h3><button class="mini" data-close>Chiudi</button></div>
+  <div class="whatis"><b>Cos'è R2, in parole semplici?</b><span>R2 è un «armadio» su internet di Cloudflare, una grande azienda che tiene in piedi milioni di siti nel mondo. Dentro ci vanno i tuoi brani già separati, i testi e i video: li ritrovi su telefono, tablet e PC, e non li perdi se il dispositivo si rompe o lo cambi. L'armadio è <b>tuo</b>: le chiavi le hai solo tu, nemmeno rooMusic può guardarci dentro. Fino a 10 GB è gratis: bastano per alcune centinaia di brani separati.</span></div>
   <p>Inserisci i dati del tuo spazio R2. Restano solo su questo dispositivo (e nel file «Salva le chiavi in un file»).</p>
   <p class="privline">Privacy tutelata: lo spazio R2 è tuo, a tuo nome. rooMusic non conserva copie dei tuoi brani e nessuno, nemmeno l'autore dell'app, può aprirlo senza le tue chiavi.</p>
   <div class="row"><label class="field grow"><span>ID account</span><input class="inp" id="r2Acc" autocomplete="off" spellcheck="false" placeholder="32 caratteri, o l'indirizzo S3"></label><label class="field grow"><span>Nome del bucket</span><input class="inp" id="r2Bucket" autocomplete="off" spellcheck="false" placeholder="es. roomusic"></label></div>
@@ -2824,6 +2837,26 @@ themeApply();</script>
   <p class="snote">Lo chiedo una volta sola. Quello che consenti resta salvato anche quando chiudi il browser o spegni il PC, e non te lo richiedo più. Le chiavi già salvate non vengono toccate.</p>
   <div id="pcList"></div>
   <div class="row"><button class="chip" data-close>Più tardi</button><button class="chip pri grow" id="pcAll">Consenti tutto</button></div>
+</div></div>
+<div class="ov" id="ovLab" hidden><div class="sheet slsheet">
+  <div class="slhead"><h3>Laboratorio</h3><button class="mini" data-close>Chiudi</button></div>
+  <p class="snote">Solo per l'amministratore: gli altri utenti non vedono niente di tutto questo.</p>
+  <div class="pcrow" id="labRow"><i class="pcd"></i><div class="pct" id="labSt">Ponte per la scheda audio (Windows)<small>Non ancora cercato.</small></div><button class="chip" id="labConn">Cerca il Ponte</button></div>
+  <div id="labHow" class="snote" hidden>Il Ponte non risponde. Scaricalo dal tuo repository privato <b>roomusic-ponte</b> su GitHub: Actions → ultima riga verde → Artifacts → rooMusic-Ponte. Avvia rooMusic-Ponte.exe (alla schermata blu: «Ulteriori informazioni» → «Esegui comunque»), poi premi di nuovo «Cerca il Ponte». Se Chrome chiede di collegarsi alla rete locale, premi «Consenti».</div>
+  <div id="labBox" hidden>
+    <p class="afh">Driver ASIO installati</p><p class="snote" id="labAsio"></p>
+    <div class="labgrid">
+      <label>Scheda<select id="labDev"></select></label>
+      <label>Frequenza<select id="labSr"><option>44100</option><option selected>48000</option></select></label>
+      <label>Blocco (campioni)<select id="labBl"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
+      <label>Uscita<select id="labOut"></select></label>
+      <label>Ingresso<select id="labIn"></select></label>
+    </div>
+    <p class="snote">Per misurare il ritardo collega con un cavo l'uscita scelta all'ingresso scelto (o avvicina un microfono alla cassa, volume basso). Chiudi prima la Sala prove e gli altri programmi audio.</p>
+    <div class="row"><button class="chip" id="labBeep">Prova suono</button><button class="chip pri grow" id="labLat">Misura ritardo</button></div>
+    <div class="labres" id="labRes" hidden></div>
+  </div>
+  <div class="row"><button class="chip" id="labAdmOut">Esci da amministratore</button></div>
 </div></div>
 <div class="ov" id="ovAff" hidden><div class="sheet slsheet">
   <div class="slhead"><h3>Cosa vuoi affinare?</h3><button class="mini" data-close>Chiudi</button></div>
@@ -4221,10 +4254,10 @@ function fbPass(){return sessionStorage.getItem('f8_fbPass')||prefGet('fbPass')|
 async function fbCall(path,d){const r=await fetch(FB_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,pass:fbPass()})});if(r.status===401)throw new Error('pw');if(!r.ok)throw new Error('net');return r.json()}
 function fbAdmOpen(){$('#navMenu').hidden=true;openOv('#ovFbAdm');fbRes('#fbAres','');if(!FB_URL){fbRes('#fbAres','Manca l\'indirizzo del programma su Cloudflare');return}if(fbPass())fbLoad();else{$('#fbLog').hidden=false;$('#fbaBox').hidden=true}}
 $('#fbIn').onclick=()=>{const p=$('#fbPass').value;if(!p)return;sessionStorage.setItem('f8_fbPass',p);if($('#fbRem').checked)prefSet('fbPass',p);fbAdmBtn();$('#fbPass').value='';fbLoad()};
-$('#fbOut').onclick=()=>{sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true};
+$('#fbOut').onclick=()=>{sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true};
 $('#fbReload').onclick=()=>fbLoad();$('#fbNew').onchange=()=>fbList();
-async function fbLoad(){fbRes('#fbAres','Carico…');try{const d=await fbCall('/elenco',{});FB.items=d.items||[];$('#fbLog').hidden=true;$('#fbaBox').hidden=false;fbRes('#fbAres','');fbList()}
-  catch(e){if(e.message==='pw'){sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true;fbRes('#fbAres','Password sbagliata')}else fbRes('#fbAres','Non riesco a collegarmi, riprova')}}
+async function fbLoad(){fbRes('#fbAres','Carico…');try{const d=await fbCall('/elenco',{});FB.items=d.items||[];prefSet('adm','1');try{labBtn()}catch(e){}$('#fbLog').hidden=true;$('#fbaBox').hidden=false;fbRes('#fbAres','');fbList()}
+  catch(e){if(e.message==='pw'){sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true;fbRes('#fbAres','Password sbagliata')}else fbRes('#fbAres','Non riesco a collegarmi, riprova')}}
 const FBK={bello:'Mi piace',problema:'Qualcosa non va',idea:'Idea'};
 function fbList(){const all=FB.items,nl=all.filter(x=>!x.letto).length,st=all.filter(x=>x.stelle),avg=st.length?(st.reduce((a,x)=>a+x.stelle,0)/st.length).toFixed(1).replace('.',','):'';
   $('#fbSum').textContent=all.length+' messaggi · '+nl+' da leggere'+(avg?' · media '+avg+' stelle':'');
@@ -9562,6 +9595,40 @@ function pcOpen(){pcDraw();openOv('#ovPc')}
 /* una volta sola, e solo se manca qualcosa di importante; se è già tutto a posto non chiedo niente */
 function pcMaybe(){if(isMobile||TVMODE||prefGet('pcDone')==='1')return false;pcState().then(S=>{if(S.B.ok&&S.mic==='granted'&&S.per){prefSet('pcDone','1');return}if($$('.ov').some(o=>!o.hidden))return;prefSet('pcDone','1');pcOpen()});return true}
 $('#pcOpen').hidden=isMobile;$('#pcOpen').onclick=pcOpen;
+/* ===== LABORATORIO (solo amministratore, solo PC): prove del Ponte per i driver ASIO ===== */
+function labBtn(){$('#labOpen').hidden=isMobile||prefGet('adm')!=='1'}labBtn();
+const LAB={ws:null,n:0,wait:{},info:null};
+function labSay(t,ok){const r=$('#labRow');r.classList.toggle('ok',ok===true);r.classList.toggle('no',ok===false);$('#labSt').innerHTML='Ponte per la scheda audio (Windows)<small>'+t+'</small>'}
+function labCall(cmd,o={},ms=8000){return new Promise((res,rej)=>{if(!LAB.ws||LAB.ws.readyState!==1)return rej(new Error('Ponte non collegato'));const id=++LAB.n;
+  const t=setTimeout(()=>{delete LAB.wait[id];rej(new Error('il Ponte non ha risposto'))},ms);LAB.wait[id]=d=>{clearTimeout(t);d.ok===false?rej(new Error(d.errore||'errore')):res(d)};LAB.ws.send(JSON.stringify({...o,cmd,id}))})}
+function labConnect(){return new Promise(res=>{try{if(LAB.ws)LAB.ws.close()}catch(e){}labSay('Cerco il Ponte…',null);let done=false;const end=v=>{if(!done){done=true;res(v)}};
+  let w;try{w=new WebSocket('ws://127.0.0.1:47810')}catch(e){end(false);return}LAB.ws=w;const to=setTimeout(()=>{try{w.close()}catch(e){}end(false)},5000);
+  w.onopen=()=>{clearTimeout(to);end(true)};w.onerror=()=>{clearTimeout(to);end(false)};w.onclose=()=>{if(LAB.ws===w){LAB.ws=null;if(!$('#ovLab').hidden&&done)labSay('Collegamento chiuso: il Ponte è stato spento?',false)}};
+  w.onmessage=e=>{try{const d=JSON.parse(e.data),f=LAB.wait[d.id];if(f){delete LAB.wait[d.id];f(d)}}catch(x){}}})}
+function labChans(){const d=(LAB.info&&LAB.info.schede||[]).find(x=>String(x.i)===$('#labDev').value);const opt=n=>Array.from({length:Math.max(1,n)},(_,i)=>`<option value="${i}">${i+1}</option>`).join('');
+  $('#labOut').innerHTML=opt(d?d.uscite:2);$('#labIn').innerHTML=opt(d?d.ingressi:2);if(d)$('#labSr').value=String(d.sr===44100?44100:48000)}
+async function labFind(){$('#labHow').hidden=true;$('#labBox').hidden=true;const ok=await labConnect();if(!ok){labSay('Non trovato.',false);$('#labHow').hidden=false;return}
+  try{const d=LAB.info=await labCall('info',{},15000);const sc=d.schede||[],asio=sc.filter(x=>x.api==='ASIO');
+    labSay('Collegato · versione '+d.ver+' · '+(asio.length?asio.length+' schede ASIO':'nessuna scheda ASIO attiva'),true);
+    $('#labAsio').textContent=(d.asio_installati||[]).length?d.asio_installati.join(' · '):'Nessun driver ASIO installato: scaricalo dal sito del produttore della scheda.';
+    $('#labDev').innerHTML=[...asio,...sc.filter(x=>x.api!=='ASIO')].map(x=>`<option value="${x.i}">${x.api} · ${x.nome.replace(/[<>&]/g,'')} (${x.ingressi} in, ${x.uscite} out)</option>`).join('')||'<option value="">Nessuna scheda</option>';
+    labChans();$('#labBox').hidden=false}
+  catch(e){labSay('Il Ponte risponde male: '+e.message,false)}}
+/* ritardo del browser, per confronto: quanto dichiara Chrome per un'uscita a bassa latenza */
+async function labBrowserMs(){try{const c=new AudioContext({latencyHint:'interactive'});await new Promise(r=>setTimeout(r,300));const ms=((c.baseLatency||0)+(c.outputLatency||0))*1000;c.close();return Math.round(ms)}catch(e){return 0}}
+$('#labOpen').onclick=()=>{openOv('#ovLab');if(!LAB.ws)labFind()};
+$('#labConn').onclick=labFind;$('#labDev').onchange=labChans;
+$('#labBeep').onclick=async()=>{const r=$('#labRes');r.hidden=false;r.textContent='Suono sull\'uscita '+(+$('#labOut').value+1)+'…';
+  try{const o=+$('#labOut').value,d=await labCall('suono',{dev:+$('#labDev').value,sr:+$('#labSr').value,blocco:+$('#labBl').value,uscite:[o,o+1]},10000);r.textContent='Hai sentito il La? Ritardo dichiarato dal driver: '+d.rit_dichiarato_ms+' ms'+(d.scatti?' · scatti: '+d.scatti:' · nessuno scatto')}
+  catch(e){r.textContent='Prova non riuscita: '+e.message}};
+$('#labLat').onclick=async()=>{const r=$('#labRes'),b=$('#labLat');r.hidden=false;r.textContent='Misuro per 4 secondi: senti dei piccoli colpi…';b.disabled=true;
+  try{const d=await labCall('ritardo',{dev:+$('#labDev').value,sr:+$('#labSr').value,blocco:+$('#labBl').value,uscita:+$('#labOut').value,ingresso:+$('#labIn').value},20000),br=await labBrowserMs();
+    r.textContent=(d.affidabile?'Ritardo vero andata e ritorno: '+d.rit_misurato_ms+' ms':'Non ho sentito i colpi sull\'ingresso (livello '+d.livello_ingresso+'): controlla il cavo, l\'ingresso scelto e il volume.')
+      +'\nDichiarato dal driver: '+d.rit_dichiarato_ms+' ms · blocco '+d.blocco+' a '+d.sr+' Hz'
+      +'\nScatti durante la prova: '+(d.scatti||0)+(d.pieni?' · ingressi persi: '+d.pieni:'')
+      +(br?'\nPer confronto, Chrome dichiara circa '+br+' ms solo per l\'uscita (più quelli dell\'ingresso).':'')}
+  catch(e){r.textContent='Misura non riuscita: '+e.message}finally{b.disabled=false}};
+$('#labAdmOut').onclick=()=>{prefSet('adm','');try{LAB.ws&&LAB.ws.close()}catch(e){}$('#ovLab').hidden=true;labBtn();toast('Sei uscito da amministratore su questo dispositivo')};
 migMaybe();
 $('#t3Key').value=prefGet('t3key')||'';$('#t3Save').onclick=()=>{const v=$('#t3Key').value.trim();if(v&&!/^t3k_pub_/.test(v)){$('#t3St').textContent='Questa non sembra la chiave pubblica: deve iniziare con t3k_pub_ (mai la chiave segreta t3k_cs_).';return}prefSet('t3key',v);$('#t3St').textContent=v?'Chiave salvata. Ora nella Sala prove usa «Scegli su TONE3000».':'Chiave tolta.'};
 /* ===================== PRIMA CONFIGURAZIONE GUIDATA: R2 → RunPod → TONE3000 → MVSEP ===================== */
@@ -10207,7 +10274,7 @@ const TUT_SECTIONS=[
    {s:'#r2Key',t:'Access Key ID',d:'Il primo codice del token che crei su R2.'},
    {s:'#r2Secret',t:'Secret Access Key',d:'Il secondo codice, quello segreto. Cloudflare lo mostra una volta sola: copialo subito.'},
    {s:'#r2Test',t:'Salva e prova',d:'Salva i dati e prova il collegamento. Se compare la spunta verde è tutto pronto.'},
-   {s:'#ovR2 details>summary',run:()=>{const d=$('#ovR2 details');if(d)d.open=true},t:'Come si crea lo spazio',d:'La guida passo passo, con le parole esatte delle pagine di Cloudflare. Circa 10 minuti, una volta sola.'},
+   {s:'#ovR2 details>summary',run:()=>{const d=$('#ovR2 details');if(d)d.open=true},t:'Come si crea lo spazio',d:'La guida passo passo, con le parole esatte delle pagine di Cloudflare. La preparazione (creare il tuo account e collegarlo a rooMusic) richiede circa 10 minuti e si fa una volta sola.'},
    {s:'#r2CorsCopy',t:'Copia la regola',d:'Copia la regola che permette all\'app di usare il tuo spazio. Va incollata nelle impostazioni del bucket, alla voce CORS Policy.'},
    {s:'#r2Off',t:'Scollega',d:'Toglie il collegamento al cloud da questo dispositivo. I brani nel cloud restano.'},
   ]},
