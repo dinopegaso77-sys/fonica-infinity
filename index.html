@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="04/12 · 13:35"><meta name="pv-notes" content="Mixer: nuovo pulsante «Scambia Voce e Cori», solo per il brano aperto, se escono al contrario. Spiegati in parole semplici RunPod e R2."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="04/12 · 17:55"><meta name="pv-notes" content="Se RunPod sta installando un aggiornamento, rooMusic lo dice chiaramente, non manda il brano e avvisa quando è pronto. Mixer: pulsante «Scambia Voce e Cori» per il brano aperto."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1604,7 +1604,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Mixer: nuovo pulsante «Scambia Voce e Cori», solo per il brano aperto, se escono al contrario. Spiegati in parole semplici RunPod e R2.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Se RunPod sta installando un aggiornamento, rooMusic lo dice chiaramente, non manda il brano e avvisa quando è pronto. Mixer: pulsante «Scambia Voce e Cori» per il brano aperto.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -4697,6 +4697,8 @@ function sepFail(e){const m=String(e&&e.message||e);if(BATCH.on)BATCH.err=m;sepE
     NET:'Non riesco a contattare RunPod. Controlla la connessione a internet e riprova.',
     AUTH:'RunPod rifiuta la chiave API: controlla di averla copiata tutta in Impostazioni → RunPod.',
     NOEP:'RunPod non trova l\'endpoint: controlla l\'ID in Impostazioni → RunPod.',
+    RPUPD:'RunPod sta installando l\'aggiornamento di rooMusic sul tuo account. rooMusic funziona: la separazione si potrà fare appena l\'aggiornamento è finito, di solito 10–20 minuti (a volte di più). Mentre aspetti non paghi niente. Lascia l\'app aperta: ti avviso io quando è pronto.',
+    RPINST:'RunPod sta preparando rooMusic sul tuo account per la prima volta. rooMusic funziona: la separazione si potrà fare appena la preparazione è finita, di solito 10–20 minuti. Mentre aspetti non paghi niente. Lascia l\'app aperta: ti avviso io quando è pronto.',
     LONG:'La traccia è troppo lunga per una sola richiesta.',
     BIG:'Il brano è troppo lungo per RunPod (massimo circa 9 minuti).',MP3:'Non riesco a comprimere il brano (serve internet per lo strumento di compressione): controlla la connessione e riprova.'}[m]
     ||(/^RunPod: /.test(m)?'RunPod ha dato un errore: '+m.slice(8,320)+'. Riprova; se si ripete, mandami una foto di questo messaggio.':/^MVERR:/.test(m)?'Il servizio gratuito ha dato un errore: '+m.slice(6,200):/import|module|Failed to fetch dynamically/i.test(m)?'Non riesco ad avviare il motore di calcolo. Usa Chrome o Edge sul PC, con internet attivo.'
@@ -5014,7 +5016,13 @@ async function rpDiag(show,keyEl,epEl){const L=[],add=(ok,t,fix)=>{L.push(`<li c
   if(h)add(null,'L\'ultimo problema dell\'app',h);
   if(!L.some(x=>x.includes('dg-no')))add(true,'Tutto a posto','Se un brano non parte, riprova: RunPod a volte ha bisogno di un secondo tentativo.')}
 /* prima installazione: il servizio non ha mai lavorato e RunPod sta ancora preparando la scheda video */
-async function rpFirstInstall(tQ){if(rp.okEp===rp.ep||Date.now()-tQ<30000)return false;const now=Date.now();if(rpFirstInstall.at&&now-rpFirstInstall.at<15000)return rpFirstInstall.v;rpFirstInstall.at=now;
+/* RunPod sta installando la versione nuova (prima volta o dopo un aggiornamento): i worker si preparano e nessuno è pronto.
+   In quel caso non mando il brano: avviso l'utente che rooMusic funziona e lo avviso io quando RunPod è pronto */
+async function rpUpdating(){if(!rp.key||!rp.ep)return false;try{const r=await fetch(`https://api.runpod.ai/v2/${encodeURIComponent(rp.ep)}/health`,{headers:rpH()});if(!r.ok)return false;
+  const w=(await r.json()).workers||{};return (w.initializing||0)>0&&!((w.idle||0)+(w.ready||0)+(w.running||0))}catch(e){return false}}
+let RPW=0;function rpWatchReady(){if(RPW)return;let n=0;RPW=setInterval(async()=>{if(++n>120){clearInterval(RPW);RPW=0;return}
+  if(!(await rpUpdating())){clearInterval(RPW);RPW=0;toast('RunPod è pronto: ora puoi separare i brani',7000);if(!sepBusy&&/RunPod sta (installando|preparando)/.test($('#spPhase').textContent||''))spShow('RunPod è pronto: puoi ripartire con il brano.',null)}},30000)}
+async function rpFirstInstall(tQ){if(Date.now()-tQ<30000)return false;const now=Date.now();if(rpFirstInstall.at&&now-rpFirstInstall.at<15000)return rpFirstInstall.v;rpFirstInstall.at=now;
   try{const r=await fetch(`https://api.runpod.ai/v2/${encodeURIComponent(rp.ep)}/health`,{headers:rpH()});const w=(await r.json()).workers||{};
     rpFirstInstall.v=(w.initializing||0)>0&&!((w.idle||0)+(w.ready||0)+(w.running||0))}catch(e){rpFirstInstall.v=false}return rpFirstInstall.v}
 function rpInstalled(){if(rp.okEp===rp.ep)return;rp.okEp=rp.ep;setPut('runpod',rp).catch(()=>{})}
@@ -5156,12 +5164,12 @@ async function rhyRun(){if(!song||!song.stored||!stems.drums){toast('Serve un br
     toast('Fatto con RunPod: '+got+' più precisi. Puoi tornare al metodo di prima dal menu dei colpi.')}
   catch(e){console.error(e);const m=String(e&&e.message||e);tabMsg('');toast('Non riesco a migliorare la batteria: '+({NET:'controlla internet',AUTH:'chiave RunPod non valida',NOEP:'endpoint RunPod non trovato'}[m]||m))}
   finally{rhyRun.on=false;b.disabled=false}}
-async function rpCall(input,say){const show=say||spShow;let r;try{r=await fetch(`https://api.runpod.ai/v2/${encodeURIComponent(rp.ep)}/run`,{method:'POST',headers:rpH(),body:JSON.stringify({input})})}catch(e){throw new Error('NET')}
+async function rpCall(input,say){const show=say||spShow;if(await rpUpdating()){rpWatchReady();throw new Error(rp.okEp===rp.ep?'RPUPD':'RPINST')}let r;try{r=await fetch(`https://api.runpod.ai/v2/${encodeURIComponent(rp.ep)}/run`,{method:'POST',headers:rpH(),body:JSON.stringify({input})})}catch(e){throw new Error('NET')}
   if(r.status===401||r.status===403)throw new Error('AUTH');if(r.status===404)throw new Error('NOEP');if(!r.ok)throw new Error('RunPod ha risposto '+r.status);
   const job=await r.json();const jid=job.id;rpJob=jid;RP_JOBS.add(jid);const tQ=Date.now();let tRun=0,fails=0;
   try{while(!sepAbort){await new Promise(z=>setTimeout(z,2000));if(sepAbort)return null;
     let s;try{const q=await fetch(`https://api.runpod.ai/v2/${encodeURIComponent(rp.ep)}/status/${jid}`,{headers:rpH()});s=await q.json();fails=0}catch(e){if(++fails>5)throw new Error('NET');continue}
-    if(s.status==='IN_QUEUE'){sepInfo.extra='in coda da '+fmt((Date.now()-tQ)/1000);const first=await rpFirstInstall(tQ);show(first?'Installazione: RunPod sta preparando il programma di rooMusic sul tuo account. Succede la prima volta e dopo ogni aggiornamento, e richiede 10–20 minuti: poi ogni brano parte in pochi minuti. Puoi lasciare l\'app aperta e aspettare.':'In coda: accendo la scheda video (dopo un periodo di pausa può volerci qualche minuto)…',null,'queue')}
+    if(s.status==='IN_QUEUE'){sepInfo.extra='in coda da '+fmt((Date.now()-tQ)/1000);const first=await rpFirstInstall(tQ);show(first?'RunPod sta installando la versione nuova di rooMusic sul tuo account (succede la prima volta e dopo ogni aggiornamento, di solito 10–20 minuti). rooMusic funziona: il brano parte da solo appena l\'installazione è finita, e mentre aspetti non paghi niente. Puoi lasciare l\'app aperta.':'In coda: accendo la scheda video (dopo un periodo di pausa può volerci qualche minuto)…',null,'queue')}
     else if(s.status==='IN_PROGRESS'){if(!tRun){tRun=Date.now();rpInstalled()}sepInfo.extra='sulla scheda video da '+fmt((Date.now()-tRun)/1000);const msg=typeof s.output==='string'?s.output:(s.output&&s.output.message)||'Lavoro sulla scheda video';show(msg+'…',null,'split')}
     else if(s.status==='COMPLETED'){sepInfo.extra='';return s.output}
     else if(['FAILED','CANCELLED','TIMED_OUT'].includes(s.status)){throw new Error('RunPod: '+(s.error?rpFailTxt(s.error):s.status))}}
