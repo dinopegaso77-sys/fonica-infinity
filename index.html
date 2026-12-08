@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="05/12 · 11:50"><meta name="pv-notes" content="RunPod: tempi d'attesa realistici per installazioni e aggiornamenti (fino a 4 ore), guida aggiornata con disco da 40 GB e schede da 16 e 24 GB, aiuto se le schede sono esaurite."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="08/12 · 16:40"><meta name="pv-notes" content="Voce: nuovo riverbero da studio con 5 tipi (Piastra voce, Sala grande, Stanza, Camera, Piastra + eco), nel microfono dal vivo e nel video finale."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -468,6 +468,12 @@ a#bLic{display:inline-block;padding:10px 2px}
 .afck:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .afck.off{opacity:.45}
 .afh{margin:6px 0 0;font-size:15px;font-weight:700}
+#ovTv .slsheet,#ovTvCode .slsheet{height:auto;max-height:calc(100% - 20px);overflow:auto;max-width:640px}
+#lvRt,#stRt{flex-wrap:wrap;row-gap:6px}#lvRt .seg,#stRt .seg{flex:1 1 100%;flex-wrap:wrap}#lvRt .seg button,#stRt .seg button{flex:1 1 auto;white-space:nowrap}
+.tvchk{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}.tvchk li{padding:8px 12px;border-radius:10px;background:var(--raise);border:1px solid var(--line)}.tvchk li.ok b{color:var(--ok,#1d8a4f)}.tvchk li.no b{color:#c0392b}
+.tvcode,.tvlink{font:800 34px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;padding:12px;border-radius:14px;background:var(--raise);border:2px solid var(--accent);color:var(--fg);margin:6px 0}
+.tvlink{font-size:clamp(15px,3.6vw,24px);letter-spacing:0;overflow-wrap:anywhere}
+.tvpin{display:block;width:100%;max-width:320px;margin:10px auto;font:800 40px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--accent);background:var(--raise);color:var(--fg)}
 .aflyr{display:flex;flex-direction:column;gap:8px}
 .slhead{display:flex;align-items:center;gap:10px}.slhead h3{flex:1;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slmore{border:1px solid var(--line);border-radius:12px;padding:0 10px}.slmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.slmore[open]{padding-bottom:10px}
@@ -1604,7 +1610,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: RunPod: tempi d'attesa realistici per installazioni e aggiornamenti (fino a 4 ore), guida aggiornata con disco da 40 GB e schede da 16 e 24 GB, aiuto se le schede sono esaurite.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Voce: nuovo riverbero da studio con 5 tipi (Piastra voce, Sala grande, Stanza, Camera, Piastra + eco), nel microfono dal vivo e nel video finale.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -1720,7 +1726,8 @@ themeApply();</script>
       <button class="mini" id="lvSwap" title="Scambia le uscite: casse e cuffie">Scambia casse e cuffie</button>
     </div>
     <div id="lvRows"></div>
-    <div class="pseg" id="lvRev"><span>Eco sulla voce</span><div class="seg"><button data-v="0">No</button><button data-v="0.2">Poco</button><button data-v="0.45">Tanto</button></div></div>
+    <div class="pseg" id="lvRev"><span>Riverbero sulla voce</span><div class="seg"><button data-v="0">No</button><button data-v="0.2">Poco</button><button data-v="0.45">Tanto</button></div></div>
+    <div class="pseg" id="lvRt"><span>Tipo</span><div class="seg"><button data-v="plate">Piastra voce</button><button data-v="hall">Sala grande</button><button data-v="room">Stanza</button><button data-v="chamber">Camera</button><button data-v="plateEco">Piastra + eco</button></div></div>
     <div class="lvhint" id="lvInfo"></div>
   </div>
   <div class="pvol pvmini" id="pVolMini" role="group" aria-label="Volume in cuffia e alle casse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><button class="pvb" data-pv="-1" aria-label="Volume più basso">−</button><span class="pvwrap"><input type="range" class="pvr" min="0" max="100" step="1" aria-label="Volume in cuffia e alle casse"><span class="pvbar" aria-hidden="true"><i class="pvlv"></i></span></span><button class="pvb" data-pv="1" aria-label="Volume più alto">+</button><small class="pvtxt">100%</small></div>
@@ -2102,6 +2109,7 @@ themeApply();</script>
     <div class="row"><button class="chip pri" id="bkSave">💾 Salva le chiavi in un file</button><button class="chip" id="bkLoad">📂 Ricarica dal file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <p class="snote" id="bkInfo"></p>
     <p class="snote">⚠️ Il file contiene le tue chiavi personali: tienilo solo sul tuo PC o telefono e non mandarlo a nessuno.</p>
+    <div class="row" id="tvRow" hidden><button class="chip" id="tvMake"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Crea l'app per Fire TV</button></div>
     <div class="row"><button class="chip danger" id="kDel">🗑 Cancella le chiavi da questo dispositivo</button></div>
     <div class="kdel" id="kDelBox" hidden><p><b>Sei sicuro?</b> Tolgo da questo dispositivo le chiavi di R2, RunPod, TONE3000 e MVSEP. Brani e bozze restano. Se vorrai riaverle, prima salvale in un file.</p>
       <label class="rowchk"><input type="checkbox" id="kDelChk"> Ho capito: cancella le chiavi</label>
@@ -2678,6 +2686,7 @@ themeApply();</script>
     <div class="stsec stp" data-step="2" hidden><h5>2 · Effetti sulla voce</h5>
       <div class="row" style="justify-content:center"><button class="chip pri" id="stAuto">✨ Scegli tu per me</button></div>
       <div class="seg stpre" id="stPreset"><button data-p="nat">Naturale</button><button data-p="studio">Studio</button><button data-p="pop">Pop</button><button data-p="ballata">Ballata</button><button data-p="rock">Rock</button><button data-p="radio">Radio</button><button data-p="eco80">Eco anni '80</button></div>
+      <div class="pseg" id="stRt"><span>Tipo di riverbero</span><div class="seg"><button data-v="plate">Piastra voce</button><button data-v="hall">Sala grande</button><button data-v="room">Stanza</button><button data-v="chamber">Camera</button><button data-v="plateEco">Piastra + eco</button></div></div>
       <div class="recrow"><label class="recsl"><span>Riverbero <i id="stRevV"></i></span><input type="range" id="stRev" min="0" max="1" step="0.01" value="0.25"></label><label class="recsl"><span>Eco <i id="stEchoV"></i></span><input type="range" id="stEcho" min="0" max="1" step="0.01" value="0.1"></label><label class="recsl"><span>Presenza <i id="stPresV"></i></span><input type="range" id="stPres" min="0" max="1" step="0.01" value="0.5"></label></div>
       <div class="recrow"><label class="recsl"><span>Compressione <i id="stCompV"></i></span><input type="range" id="stComp" min="0" max="1" step="0.01" value="0.5"></label><label class="recsl"><span>Raddoppio (coro) <i id="stDblV"></i></span><input type="range" id="stDbl" min="0" max="1" step="0.01" value="0.15"></label></div>
       <div class="recrow">
@@ -2858,6 +2867,37 @@ themeApply();</script>
     <div class="labres" id="labRes" hidden></div>
   </div>
   <div class="row"><button class="chip" id="labAdmOut">Esci da amministratore</button></div>
+</div></div>
+<div class="ov" id="ovTv" hidden><div class="sheet slsheet">
+  <div class="slhead"><h3>App per Fire TV</h3><button class="mini" data-close>Chiudi</button></div>
+  <p class="snote">Crea un'app per la tua Fire TV Stick con dentro le tue chiavi, protette da un codice di 6 cifre. Sulla TV rooMusic si apre a schermo intero e si usa con il telecomando: frecce per spostarti, tasto centrale per premere, Indietro per chiudere.</p>
+  <ul class="tvchk" id="tvChk"></ul>
+  <div id="tvStep1">
+    <p class="afh">Il tuo codice</p>
+    <div class="tvcode" id="tvCode"></div>
+    <p class="snote">Scrivilo su un foglio: sulla TV lo chiede una volta sola. Senza il codice, chi trovasse il file non può leggere le chiavi.</p>
+    <div class="row"><button class="chip" id="tvNew">Cambia codice</button><button class="chip pri grow" id="tvGo">Crea l'app</button></div>
+  </div>
+  <p class="labres" id="tvSt" hidden></p>
+  <div id="tvDone" hidden>
+    <p class="afh">Indirizzo da scrivere sulla Fire TV</p>
+    <div class="tvlink" id="tvLink"></div>
+    <p class="snote" id="tvExp"></p>
+    <ol class="steps">
+      <li>Sulla Fire TV cerca e installa l'app gratuita <b>Downloader</b>.</li>
+      <li>Vai in <b>Impostazioni</b> → <b>La mia Fire TV</b> → <b>Opzioni sviluppatore</b> → <b>Installa app sconosciute</b> e attiva <b>Downloader</b>. Se «Opzioni sviluppatore» non c'è: <b>La mia Fire TV</b> → <b>Informazioni</b> e premi 7 volte sul nome della Fire TV.</li>
+      <li>Apri <b>Downloader</b>, scrivi l'indirizzo qui sopra e premi <b>Go</b>; poi <b>Installa</b>. Alla fine premi <b>Elimina</b> per togliere il file scaricato.</li>
+      <li>Apri <b>rooMusic</b> dalle app della Fire TV e scrivi il codice di 6 cifre.</li>
+    </ol>
+    <div class="row"><button class="chip" id="tvFile">Scarica il file su questo dispositivo</button></div>
+  </div>
+</div></div>
+<div class="ov" id="ovTvCode" hidden><div class="sheet slsheet">
+  <div class="slhead"><h3>rooMusic sulla TV</h3><button class="mini" data-close>Più tardi</button></div>
+  <p class="snote">Scrivi il codice di 6 cifre che hai scelto quando hai creato questa app. Serve una volta sola: poi le tue chiavi restano sulla TV.</p>
+  <input class="tvpin" id="tvPin" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Codice di 6 cifre">
+  <div class="row"><button class="chip pri grow" id="tvPinGo">Conferma</button></div>
+  <p class="snote" id="tvPinSt"></p>
 </div></div>
 <div class="ov" id="ovAff" hidden><div class="sheet slsheet">
   <div class="slhead"><h3>Cosa vuoi affinare?</h3><button class="mini" data-close>Chiudi</button></div>
@@ -4085,7 +4125,7 @@ $('#pMixB').onclick=()=>pmShow($('#palMix').hidden);$('#pmX').onclick=()=>pmShow
 $('#pmAll').onclick=()=>{order.forEach(k=>{gains[k].mute=false;gains[k].solo=false;if(!gains[k].vol)gains[k].vol=1});syncChanUI();mixSoon()};
 $('#pSong').onclick=()=>{if(slActive()){slqOpen('palco');return}const ov=$('#bpOv');if(ov.parentNode!==$('#palco'))$('#palco').appendChild(ov);pkOpen('palco')};
 /* ===== PALCO: microfono e strumenti dal vivo in cuffia (PC: scheda audio; telefono e tablet: solo microfono) ===== */
-const LV={on:false,rows:[],streams:[],nodes:[],rev:+(prefGet('lvRev')||0.2),cfg:(()=>{try{return JSON.parse(prefGet('lvCfg')||'{}')}catch(e){return{}}})()};
+const LV={on:false,rows:[],streams:[],nodes:[],rev:+(prefGet('lvRev')||0.2),rt:['plate','hall','room','chamber','plateEco'].includes(prefGet('lvRt'))?prefGet('lvRt'):'plate',cfg:(()=>{try{return JSON.parse(prefGet('lvCfg')||'{}')}catch(e){return{}}})()};
 const LV_ROLE={voce:'🎤 Voce',chitarra:'🎸 Chitarra',basso:'🎸 Basso',tastiere:'🎹 Piano e tastiere',altro:'🎶 Strumento'};
 function lvSave(){for(const r of LV.rows)LV.cfg[r.key]={role:r.role,hear:r.hear,vol:r.vol,fx:r.fx};try{prefSet('lvCfg',JSON.stringify(LV.cfg));prefSet('lvRev',String(LV.rev))}catch(e){}}
 function lvApply(r){const c=ctx(),t=c.currentTime;r.mon.gain.setTargetAtTime(r.hear?r.vol:0,t,.02);r.send.gain.setTargetAtTime(r.hear&&r.role==='voce'?r.vol:0,t,.02)}
@@ -4106,7 +4146,9 @@ async function lvStart(){const c=ctx();try{await c.resume()}catch(e){}lvStop();i
         catch(e){console.warn('ingresso non apribile',d.label,e)}}
       if(!ins.length)throw new Error('nessun ingresso si è aperto: forse la scheda è usata da un altro programma')}}
   catch(e){console.error(e);$('#lvGo').disabled=false;lvRender();if(e&&e.message==='noiface')return;toast(e&&e.name==='NotAllowedError'?'Serve il permesso per il microfono: consentilo dal lucchetto vicino all\'indirizzo':'Microfono non acceso: '+(e.message||e));return}
-  const bus=c.createGain();bus.gain.value=(MD.vol==null?1:MD.vol)**2;bus.connect(c.destination);LV.bus=bus;const rv=c.createConvolver();rv.buffer=stIR(c,1.6);const rg=c.createGain();rg.gain.value=LV.rev;rv.connect(rg);rg.connect(bus);LV.rg=rg;LV.nodes.push(bus,rv,rg);
+  const bus=c.createGain();bus.gain.value=(MD.vol==null?1:MD.vol)**2;bus.connect(c.destination);LV.bus=bus;const lx=lexRev(c,LV.rt),rv=c.createGain(),rg=c.createGain();rg.gain.value=LV.rev;rv.connect(lx.inp);lx.out.connect(rg);rg.connect(bus);LV.rg=rg;LV.lx=lx;LV.nodes.push(bus,rv,rg,...lx.nodes);
+  /* eco a tempo per «Piastra + eco» */const ed=c.createDelay(1),efb=c.createGain(),elp=c.createBiquadFilter(),eg=c.createGain();ed.delayTime.value=lexEcoT();efb.gain.value=.32;elp.type='lowpass';elp.frequency.value=3200;eg.gain.value=LV.rt==='plateEco'?.55:0;
+  rv.connect(eg);eg.connect(ed);ed.connect(elp);elp.connect(efb);efb.connect(ed);elp.connect(rg);LV.eco={ed,eg};LV.nodes.push(ed,efb,elp,eg);
   const boards=[];for(let i=0;i<ins.length;i++)boards.push(await fxBoard(c,fxDefaults(null)));
   const srcs=new Map();ins.forEach((x,i)=>{let sp=srcs.get(x.st);if(!sp){const src=c.createMediaStreamSource(x.st);sp=c.createChannelSplitter(2);src.connect(sp);srcs.set(x.st,sp);LV.nodes.push(src,sp)}
     const g=c.createGain(),an=c.createAnalyser(),hp=c.createBiquadFilter(),mon=c.createGain(),send=c.createGain();an.fftSize=1024;sp.connect(g,x.ch);g.connect(an);hp.type='highpass';g.connect(hp);LV.nodes.push(g,an,hp,mon,send);
@@ -4120,7 +4162,7 @@ async function lvStart(){const c=ctx();try{await c.resume()}catch(e){}lvStop();i
       if(o){AE.outId=o.deviceId;AE.outLabel=o.label;try{if(A.setSinkId)await A.setSinkId(o.deviceId)}catch(e){}try{if(c.setSinkId)await c.setSinkId(o.deviceId)}catch(e){}audSink.cur=o.deviceId;toast('🎧 Cuffie sulla scheda: '+o.label.replace(/^(Predefinito|Default) - /,''))}}}catch(e){console.error(e)}lvOutFill();
   LV.on=true;$('#lvGo').disabled=false;lvRender();lvMeter();pcsRoute();if(isMobile&&!LV.rows[0].hear)toast('Microfono acceso. Metti le cuffie e tocca 🎧 per sentirti')}
 function lvRender(){const box=$('#lvRows');if(!box)return;const g=$('#lvGo');g.classList.toggle('on',LV.on);if(!g.disabled)g.textContent=LV.on?'■ Spegni il microfono':'🎤 Accendi '+(isMobile?'il microfono':'microfono e strumenti');
-  $('#lvTitle').textContent=isMobile?'Microfono':'Microfono e strumenti';$('#pMic').classList.toggle('live',LV.on);$('#pMic span').textContent=LV.on?'Acceso':'Microfono';$('#lvRev').hidden=!LV.rows.some(r=>r.role==='voce');
+  $('#lvTitle').textContent=isMobile?'Microfono':'Microfono e strumenti';$('#pMic').classList.toggle('live',LV.on);$('#pMic span').textContent=LV.on?'Acceso':'Microfono';$('#lvRev').hidden=$('#lvRt').hidden=!LV.rows.some(r=>r.role==='voce');$$('#lvRt button').forEach(b=>b.classList.toggle('on',b.dataset.v===LV.rt));
   $$('#lvRev button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-LV.rev)<.01));
   box.innerHTML=LV.rows.map((r,i)=>`<div class="lvrow" data-lv="${i}"><div class="lvhead"><b>${esc(r.name)}</b>${isMobile?'':`<select data-lvrole aria-label="Cosa c'è su ${esc(r.name)}">${Object.entries(LV_ROLE).map(([k,v])=>`<option value="${k}" ${k===r.role?'selected':''}>${v}</option>`).join('')}</select>`}</div>
     <div class="lvvu"><i></i></div><button class="hp ${r.hear?'on':''}" data-lvhp aria-pressed="${r.hear}" title="${r.hear?'Ti senti in cuffia: tocca per spegnere':'In cuffia spento: tocca per sentirti'}"><span>🎧</span><b>${r.hear?'Sì':'No'}</b></button>
@@ -4136,7 +4178,7 @@ function lvInfo(){const el=$('#lvInfo');if(!el)return;const c=actx;let t='';
   t+=isMobile?'Su telefono e tablet c\'è solo il microfono, e ti senti in cuffia con un po\' di ritardo: per cantare meglio lascia la 🎧 su «No». Strumenti ed effetti dal vivo si suonano solo sul computer.':'Su PC si accendono il microfono e gli strumenti della scheda audio (es. Behringer: In 1 voce, In 2 basso). Se ti senti due volte, spegni il Direct Monitor della scheda oppure metti la 🎧 su «No». Se in cuffia non senti niente: scegli la scheda (🎛) in «Le cuffie suonano da», premi «🔊 Prova» e sulla Behringer gira la manopola MIX verso PLAYBACK.';
   el.innerHTML=t}
 function lvMeter(){if(!LV.on)return;const b=new Float32Array(1024);LV.rows.forEach((r,i)=>{r.an.getFloatTimeDomainData(b);let m=0;for(const v of b){const a=v<0?-v:v;if(a>m)m=a}r.pk=Math.max(m,(r.pk||0)*.9);const db=r.pk>1e-5?20*Math.log10(r.pk):-99,lv=Math.max(0,Math.min(100,(db+60)/60*100));const i2=document.querySelector(`#lvRows [data-lv="${i}"] .lvvu i`);if(i2)i2.style.width=(100-lv)+'%'});
-  if((LV._f=(LV._f||0)+1)%60===0)lvInfo();requestAnimationFrame(lvMeter)}
+  if((LV._f=(LV._f||0)+1)%60===0){lvInfo();if(LV.eco&&LV.rt==='plateEco'){const e=lexEcoT();if(Math.abs(LV.eco.ed.delayTime.value-e)>.005)LV.eco.ed.delayTime.setTargetAtTime(e,ctx().currentTime,.1)}}requestAnimationFrame(lvMeter)}
 
 /* uscita delle cuffie nel microfono del Palco: si sceglie qui e vale per tutta l'app */
 async function lvOutFill(){const row=$('#lvOutRow'),sel=$('#lvOut');const c=ctx();if(!(c.setSinkId||A.setSinkId)||!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){row.hidden=true;return}
@@ -4193,6 +4235,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lvpd][data
   const bb=e.target.closest('[data-lvboard]');if(bb){const r=LV.rows[+bb.dataset.lvboard];if(!r)return;PEDB=r;$('#pedTitle').textContent='🎛 Pedali · '+r.name;const re=async()=>{draw();await lvRewire(r);lvSave();lvRender()};const draw=()=>{const box=$('#pedBoard');box.innerHTML=pedHTML(r.fx,{bpm:true,noAmp:true});pedBind(box,r.fx,k=>lvPedSet(r,k),re)};draw();prBar('pedPre',()=>r.fx,re,r.role);openOv('#ovPed')}});
 let PEDB=null;
 $$('#lvRev button').forEach(b=>b.onclick=()=>{LV.rev=+b.dataset.v;if(LV.rg)LV.rg.gain.setTargetAtTime(LV.rev,ctx().currentTime,.03);lvSave();lvRender()});
+$$('#lvRt button').forEach(b=>b.onclick=()=>{LV.rt=b.dataset.v;prefSet('lvRt',LV.rt);if(LV.rev<.05){LV.rev=.2;if(LV.rg)LV.rg.gain.setTargetAtTime(LV.rev,ctx().currentTime,.03);lvSave()}
+  if(LV.lx)LV.lx.set(LV.rt);if(LV.eco){const t=ctx().currentTime;LV.eco.ed.delayTime.setTargetAtTime(lexEcoT(),t,.05);LV.eco.eg.gain.setTargetAtTime(LV.rt==='plateEco'?.55:0,t,.03)}lvRender()});
 
 $('#pInst').onclick=()=>{setInst(inst==='bass'?'guitar':inst==='guitar'?'drums':inst==='drums'?'piano':'bass');$$('.kpanel').forEach(P=>delete P.dataset.ci)};
 $('#pTab').onclick=()=>{palTabOn=!palTabOn;prefSet('palTab',palTabOn?'1':'0');$('#pTab').classList.toggle('on',palTabOn);$('#palTabWrap').hidden=!palTabOn;palLayout()};
@@ -4272,10 +4316,10 @@ function fbPass(){return sessionStorage.getItem('f8_fbPass')||prefGet('fbPass')|
 async function fbCall(path,d){const r=await fetch(FB_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,pass:fbPass()})});if(r.status===401)throw new Error('pw');if(!r.ok)throw new Error('net');return r.json()}
 function fbAdmOpen(){$('#navMenu').hidden=true;openOv('#ovFbAdm');fbRes('#fbAres','');if(!FB_URL){fbRes('#fbAres','Manca l\'indirizzo del programma su Cloudflare');return}if(fbPass())fbLoad();else{$('#fbLog').hidden=false;$('#fbaBox').hidden=true}}
 $('#fbIn').onclick=()=>{const p=$('#fbPass').value;if(!p)return;sessionStorage.setItem('f8_fbPass',p);if($('#fbRem').checked)prefSet('fbPass',p);fbAdmBtn();$('#fbPass').value='';fbLoad()};
-$('#fbOut').onclick=()=>{sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true};
+$('#fbOut').onclick=()=>{sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn();tvBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true};
 $('#fbReload').onclick=()=>fbLoad();$('#fbNew').onchange=()=>fbList();
-async function fbLoad(){fbRes('#fbAres','Carico…');try{const d=await fbCall('/elenco',{});FB.items=d.items||[];prefSet('adm','1');try{labBtn()}catch(e){}$('#fbLog').hidden=true;$('#fbaBox').hidden=false;fbRes('#fbAres','');fbList()}
-  catch(e){if(e.message==='pw'){sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true;fbRes('#fbAres','Password sbagliata')}else fbRes('#fbAres','Non riesco a collegarmi, riprova')}}
+async function fbLoad(){fbRes('#fbAres','Carico…');try{const d=await fbCall('/elenco',{});FB.items=d.items||[];prefSet('adm','1');try{labBtn();tvBtn()}catch(e){}$('#fbLog').hidden=true;$('#fbaBox').hidden=false;fbRes('#fbAres','');fbList()}
+  catch(e){if(e.message==='pw'){sessionStorage.removeItem('f8_fbPass');prefSet('fbPass','');prefSet('adm','');try{labBtn();tvBtn()}catch(e){}fbAdmBtn();$('#fbLog').hidden=false;$('#fbaBox').hidden=true;fbRes('#fbAres','Password sbagliata')}else fbRes('#fbAres','Non riesco a collegarmi, riprova')}}
 const FBK={bello:'Mi piace',problema:'Qualcosa non va',idea:'Idea'};
 function fbList(){const all=FB.items,nl=all.filter(x=>!x.letto).length,st=all.filter(x=>x.stelle),avg=st.length?(st.reduce((a,x)=>a+x.stelle,0)/st.length).toFixed(1).replace('.',','):'';
   $('#fbSum').textContent=all.length+' messaggi · '+nl+' da leggere'+(avg?' · media '+avg+' stelle':'');
@@ -4878,6 +4922,14 @@ $('#bkSave').onclick=async()=>{const d=await bkMake();bkDown(d,'roomusic-chiavi-
   prefSet('bkDate',new Date().toISOString());bkInfo();const miss=[!rp.key&&'chiave RunPod',!rp.ep&&'ID endpoint',!mv.key&&'chiave MVSEP',!prefGet('t3key')&&'chiave TONE3000'].filter(Boolean);toast(miss.length?'File salvato. Mancano: '+miss.join(', ')+' (non li hai ancora inseriti)':'File salvato con tutte le chiavi: conservalo')};
 $('#stSave').onclick=async()=>{const b=$('#stSave');b.disabled=true;toast('Preparo il file delle impostazioni…');try{const d=await stMake();bkDown(d,'roomusic-impostazioni-'+bkDay()+'.json');prefSet('stDate',new Date().toISOString());stInfo();
   const n=Object.keys(d.recs).filter(k=>k.startsWith('mod:')).length;toast('Impostazioni salvate'+(n?' con '+n+' amplificatori e casse':'')+': conserva il file')}catch(e){toast('Non sono riuscito a salvare: '+(e.message||e))}finally{b.disabled=false}};
+/* rimette chiavi e/o impostazioni da un file di rooMusic (lo usa anche l'app della Fire TV) */
+async function bkApply(d){if(!d||d.app!=='fonica-infinity')throw new Error('non è un file di rooMusic');const kind=d.kind||'all';
+  if(kind!=='settings'){if(d.runpod&&typeof d.runpod==='object'){rp={...rp,...d.runpod};await setPut('runpod',rp)}if(d.mvsep&&typeof d.mvsep==='object'){mv={...mv,...d.mvsep};await setPut('mvsep',mv)}}
+  if(d.prefs&&typeof d.prefs==='object')for(const[k,v]of Object.entries(d.prefs)){if(typeof k!=='string'||!k.startsWith('f8_')||typeof v!=='string')continue;
+    if(kind==='keys'&&!BK_KEYPREFS.includes(k))continue;if(kind==='settings'&&BK_KEYPREFS.includes(k))continue;try{localStorage.setItem(k,v)}catch(x){}}
+  if(kind==='all'&&d.bgPhoto&&/^data:image\//.test(d.bgPhoto)){const b=await (await fetch(d.bgPhoto)).blob();await setPut('bgPhoto',b)}
+  if(kind==='settings'&&d.recs&&typeof d.recs==='object')for(const[k,v]of Object.entries(d.recs)){if(/^(tone|mod):/.test(k)||k==='bgPhoto')await setPut(k,await bkUnpack(v))}
+  return kind}
 let BK_WANT='keys';
 $('#bkLoad').onclick=()=>{BK_WANT='keys';$('#bkFile').value='';$('#bkFile').click()};
 $('#stLoad').onclick=()=>{BK_WANT='settings';$('#bkFile').value='';$('#bkFile').click()};
@@ -4885,11 +4937,7 @@ $('#bkFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)
   if(!d||d.app!=='fonica-infinity'){toast('Questo file non è una copia di rooMusic');return}
   const kind=d.kind||'all';
   if(kind==='settings'&&!confirm('Sostituisco scalette, suoni e pedaliera di questo dispositivo con quelli del file? Le chiavi e i brani restano come sono.'))return;
-  try{if(kind!=='settings'){if(d.runpod&&typeof d.runpod==='object'){rp={...rp,...d.runpod};await setPut('runpod',rp)}if(d.mvsep&&typeof d.mvsep==='object'){mv={...mv,...d.mvsep};await setPut('mvsep',mv)}}
-    if(d.prefs&&typeof d.prefs==='object')for(const[k,v]of Object.entries(d.prefs)){if(typeof k!=='string'||!k.startsWith('f8_')||typeof v!=='string')continue;
-      if(kind==='keys'&&!BK_KEYPREFS.includes(k))continue;if(kind==='settings'&&BK_KEYPREFS.includes(k))continue;try{localStorage.setItem(k,v)}catch(x){}}
-    if(kind==='all'&&d.bgPhoto&&/^data:image\//.test(d.bgPhoto)){const b=await (await fetch(d.bgPhoto)).blob();await setPut('bgPhoto',b)}
-    if(kind==='settings'&&d.recs&&typeof d.recs==='object')for(const[k,v]of Object.entries(d.recs)){if(/^(tone|mod):/.test(k)||k==='bgPhoto')await setPut(k,await bkUnpack(v))}}
+  try{await bkApply(d)}
   catch(x){console.error(x);toast('Non sono riuscito a ricaricare tutto: '+(x.message||x));return}
   toast(kind==='keys'?'Chiavi ricaricate: riapro l\'app…':kind==='settings'?'Impostazioni ricaricate: riapro l\'app…':'Chiavi e impostazioni ricaricate: riapro l\'app…');
   if(kind==='settings'&&BK_WANT==='keys')setTimeout(()=>toast('Era il file delle impostazioni, non quello delle chiavi: l\'ho ricaricato lo stesso'),200);
@@ -6488,16 +6536,49 @@ $$('.fb').forEach(b=>b.onclick=()=>{if(!R.lrn)return;const k=b.dataset.fb;const 
   if(k==='bg'&&f.includes('bg'))$('#recMsg').textContent='Segnato: dalla prossima volta la sagoma viene più stabile. Per questo video scegli «Bianco» (o un altro sfondo) nel riquadro Video e ricrea il video finale.';
   if((k==='late'||k==='early')&&f.includes(k))$('#recMsg').textContent='Segnato. Per questo video sposta la «Sincronia voce» di '+(k==='late'?'+':'-')+'20–40 ms e ricrea il video; dalla prossima volta correggo da solo.'});
 /* ===== STUDIO: effetti sulla voce, anteprima, «Scegli tu per me», video finale ===== */
-const ST_PRE={nat:{rev:.1,echo:0,pres:.25,comp:.3,dbl:0},studio:{rev:.18,echo:.06,pres:.45,comp:.55,dbl:.1},pop:{rev:.3,echo:.16,pres:.55,comp:.6,dbl:.12},
-  ballata:{rev:.5,echo:.14,pres:.35,comp:.45,dbl:.1,len:3.2},rock:{rev:.2,echo:.1,pres:.6,comp:.7,dbl:.18,sat:.3},radio:{rev:.04,echo:0,pres:.55,comp:.85,dbl:0,radio:1,sat:.25,len:.8},eco80:{rev:.42,echo:.5,pres:.4,comp:.5,dbl:.1,len:2.6}};
-const ST=Object.assign({voc:1,mus:.8,preset:'pop',rev:.3,echo:.16,pres:.6,comp:.65,dbl:.25,clean:true,ai:false,bg:'rec',beauty:.35},(()=>{try{return JSON.parse(prefGet('studio')||'{}')}catch(e){return{}}})());
+const ST_PRE={nat:{rev:.1,echo:0,pres:.25,comp:.3,dbl:0,rt:'chamber'},studio:{rev:.18,echo:.06,pres:.45,comp:.55,dbl:.1,rt:'plate'},pop:{rev:.3,echo:.16,pres:.55,comp:.6,dbl:.12,rt:'plate'},
+  ballata:{rev:.5,echo:.14,pres:.35,comp:.45,dbl:.1,rt:'hall'},rock:{rev:.2,echo:.1,pres:.6,comp:.7,dbl:.18,sat:.3,rt:'room'},radio:{rev:.04,echo:0,pres:.55,comp:.85,dbl:0,radio:1,sat:.25,rt:'room'},eco80:{rev:.42,echo:.5,pres:.4,comp:.5,dbl:.1,rt:'hall'}};
+const ST=Object.assign({voc:1,mus:.8,preset:'pop',rt:'plate',rev:.3,echo:.16,pres:.6,comp:.65,dbl:.25,clean:true,ai:false,bg:'rec',beauty:.35},(()=>{try{return JSON.parse(prefGet('studio')||'{}')}catch(e){return{}}})());
 const stSave=()=>prefSet('studio',JSON.stringify(ST));
 const ST_SL={stVoc:'voc',stMus:'mus',stRev:'rev',stEcho:'echo',stPres:'pres',stComp:'comp',stDbl:'dbl'};
 function stUI(){for(const[id,k]of Object.entries(ST_SL)){$('#'+id).value=ST[k];$('#'+id+'V').textContent=k==='voc'||k==='mus'?Math.round(ST[k]*100)+'%':Math.round(ST[k]*100)}
-  $$('#stPreset button').forEach(b=>b.classList.toggle('on',b.dataset.p===ST.preset));$$('#stBg button').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.bg));
+  $$('#stPreset button').forEach(b=>b.classList.toggle('on',b.dataset.p===ST.preset));$$('#stRt button').forEach(b=>b.classList.toggle('on',b.dataset.v===(ST.rt||'plate')));$$('#stBg button').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.bg));
   $$('#stBeauty button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.v-ST.beauty)<.01));$('#stClean').checked=ST.clean;$('#stAi').checked=ST.ai;const raw=!!(typeof R!=='undefined'&&R&&R.raw);$$('#stBg button').forEach(b=>b.disabled=!raw&&b.dataset.v!=='rec');$('#stVidNote').hidden=raw&&ST.bg==='rec';$('#stVidNote').textContent=raw?'Con uno sfondo diverso da «Come registrato» o con il trucco il video viene rifinito alla fine: bordi più puliti, trucco solo sulla pelle e colori più vivi. Poi premi «Crea il video finale».':'Questo video è stato registrato senza la copia della fotocamera (il dispositivo non ce l\'ha fatta): sfondo e trucco si scelgono prima di registrare.'}
 const IRC={};function stIR(c,len){const sr=c.sampleRate,k=sr+'/'+len;if(IRC[k])return IRC[k];const n=Math.floor(sr*len),b=c.createBuffer(2,n,sr);
   for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const t=i/n,a=Math.pow(1-t,2.2)*Math.exp(-3*t);const w=Math.random()*2-1;const cf=.25+.7*t;lp=lp+(w-lp)*(1-cf);d[i]=lp*a*(i<sr*.004?i/(sr*.004):1)}}return IRC[k]=b}
+/* ===== RIVERBERO DA STUDIO: piastra, sala, stanza, camera =====
+   Come nei processori da studio: pausa iniziale, prime riflessioni, acuti che si spengono prima dei bassi,
+   coda larga a destra e sinistra e leggermente «mossa». Tutto calcolato qui, una volta sola per tipo e durata. */
+const LEX={plate:{n:'Piastra voce',len:1.9,pre:.012,er:0,span:0,build:.004,damp:.62,low:.9,hp:200},
+  hall:{n:'Sala grande',len:2.9,pre:.032,er:8,span:.085,build:.07,damp:.42,low:1.2,hp:90},
+  room:{n:'Stanza',len:.85,pre:.006,er:12,span:.04,build:.012,damp:.5,low:1,hp:120},
+  chamber:{n:'Camera',len:1.45,pre:.018,er:7,span:.06,build:.03,damp:.55,low:1.05,hp:110},
+  plateEco:{n:'Piastra + eco',base:'plate'}};
+const LEX_K=['plate','hall','room','chamber','plateEco'];
+const lexBase=t=>(LEX[t]&&LEX[t].base)||(LEX[t]?t:'plate');
+function lexIR(c,type,len){const T=LEX[lexBase(type)];len=len||T.len;const sr=c.sampleRate,k='lx/'+sr+'/'+lexBase(type)+'/'+len.toFixed(2);if(IRC[k])return IRC[k];
+  const n=Math.floor(sr*(T.pre+len*1.02)),b=c.createBuffer(2,n,sr),p0=Math.floor(T.pre*sr);
+  const op=fc=>Math.exp(-2*Math.PI*fc/sr),a1=op(400),a2=op(2500),a3=op(7000),ah=op(T.hp);
+  const rt=[len*T.low,len,len*(T.damp+(1-T.damp)*.5),len*T.damp].map(r=>-6.9078/(r*sr));
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l1=0,l1b=0,l2=0,l2b=0,l3=0,l3b=0,hpx=0,hpy=0;
+    for(let i=p0;i<n;i++){const j=i-p0,w=Math.random()*2-1;
+      l1=l1*a1+w*(1-a1);l1b=l1b*a1+l1*(1-a1);l2=l2*a2+w*(1-a2);l2b=l2b*a2+l2*(1-a2);l3=l3*a3+w*(1-a3);l3b=l3b*a3+l3*(1-a3);
+      const v=l1b*Math.exp(rt[0]*j)*1.6+(l2b-l1b)*Math.exp(rt[1]*j)+(l3b-l2b)*Math.exp(rt[2]*j)+(w-l3b)*Math.exp(rt[3]*j)*.8;
+      hpy=ah*(hpy+v-hpx);hpx=v;d[i]=hpy*(1-Math.exp(-j/(T.build*sr)))}
+    for(let e=0;e<T.er;e++){const te=.003+T.span*(e+Math.random()*.8)/T.er,i0=Math.floor(te*sr),g=(Math.random()<.5?-1:1)*.55*Math.exp(-te/(T.span*.7));
+      for(let q=0;q<4&&i0+q<n;q++)d[i0+q]+=g*[.5,1,.6,.25][q]}
+    const f=Math.floor(n*.05);for(let i=n-f;i<n;i++)d[i]*=(n-i)/f}
+  /* stesso volume del riverbero di prima, così i livelli già scelti restano giusti */
+  const ref=stIR(c,len);let e0=0,e1=0;for(let ch=0;ch<2;ch++){const x=ref.getChannelData(ch),y=b.getChannelData(ch);for(let i=0;i<x.length;i++)e0+=x[i]*x[i];for(let i=0;i<y.length;i++)e1+=y[i]*y[i]}
+  const g=Math.sqrt(e0/Math.max(e1,1e-12))*.95;for(let ch=0;ch<2;ch++){const y=b.getChannelData(ch);for(let i=0;i<y.length;i++)y[i]*=g}return IRC[k]=b}
+/* il riverbero completo: convoluzione + coda che si muove appena (destra e sinistra in direzioni opposte) */
+function lexRev(c,type,len){const cv=c.createConvolver();cv.normalize=false;cv.buffer=lexIR(c,type,len);
+  const sp=c.createChannelSplitter(2),mg=c.createChannelMerger(2),dl=c.createDelay(.05),dr=c.createDelay(.05),lfo=c.createOscillator(),gl=c.createGain(),gr=c.createGain(),out=c.createGain();
+  dl.delayTime.value=dr.delayTime.value=.009;lfo.frequency.value=.31;gl.gain.value=.0014;gr.gain.value=-.0014;lfo.connect(gl);lfo.connect(gr);gl.connect(dl.delayTime);gr.connect(dr.delayTime);
+  cv.connect(sp);sp.connect(dl,0);sp.connect(dr,1);dl.connect(mg,0,0);dr.connect(mg,0,1);mg.connect(out);lfo.start();
+  return{inp:cv,out,nodes:[cv,sp,mg,dl,dr,lfo,gl,gr,out],set(t,l){cv.buffer=lexIR(c,t,l)}}}
+/* eco a tempo del brano (per «Piastra + eco") */
+const lexEcoT=()=>Math.min(.9,Math.max(.2,BPM?60/BPM*.75:.33));
 function stCurve(k){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(x*(1+k*6))/Math.tanh(1+k*6)}return c}
 /* catena: voce → pulizia → presenza → compressione → (raddoppio, eco, riverbero) + base → master */
 function stChain(c,p,dest){const P=Object.assign({},ST_PRE[p.preset]||{},p),N=(t,o={})=>{const n=c['create'+t]();for(const[k,v]of Object.entries(o)){if(n[k]instanceof AudioParam)n[k].value=v;else n[k]=v}return n};
@@ -6512,8 +6593,9 @@ function stChain(c,p,dest){const P=Object.assign({},ST_PRE[p.preset]||{},p),N=(t
   link(N('DynamicsCompressor',{threshold:-10-p.comp*22,ratio:2+p.comp*6,attack:.004,release:.14,knee:6}));
   const vout=link(N('Gain',{gain:p.voc*(1+p.comp*.9)}));vout.connect(bus);
   if(p.dbl>0){const lfo=N('Oscillator',{type:'sine',frequency:.35}),dep=N('Gain',{gain:.0009});lfo.connect(dep);[[.027,-.7],[.039,.7]].forEach(([dt,pn])=>{const d=N('Delay',{delayTime:dt}),pa=N('StereoPanner',{pan:pn}),gg=N('Gain',{gain:p.dbl*.32});dep.connect(d.delayTime);vout.connect(d);d.connect(pa);pa.connect(gg);gg.connect(bus)});lfo.start()}
-  if(p.echo>0){const bt=BPM?60/BPM*.75:.33,d=N('Delay',{delayTime:Math.min(.9,Math.max(.2,bt))}),fb=N('Gain',{gain:.22+p.echo*.38}),lp=N('BiquadFilter',{type:'lowpass',frequency:3200}),sd=N('Gain',{gain:p.echo*.55});vout.connect(sd);sd.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(bus)}
-  if(p.rev>0){const cv=N('Convolver');cv.buffer=stIR(c,P.len||1.8);const pd=N('Delay',{delayTime:.02}),sd=N('Gain',{gain:p.rev*.9});vout.connect(sd);sd.connect(pd);pd.connect(cv);cv.connect(bus)}
+  const eco=p.rt==='plateEco'?Math.max(p.echo,.3):p.echo;
+  if(eco>0){const d=N('Delay',{delayTime:lexEcoT()}),fb=N('Gain',{gain:.22+eco*.38}),lp=N('BiquadFilter',{type:'lowpass',frequency:3200}),sd=N('Gain',{gain:eco*.55});vout.connect(sd);sd.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(bus)}
+  if(p.rev>0){const lx=lexRev(c,p.rt||P.rt||'plate'),sd=N('Gain',{gain:p.rev*.9});vout.connect(sd);sd.connect(lx.inp);lx.out.connect(bus)}
   return{vin,min}}
 /* voce registrata (eventualmente pulita da RunPod), ritardo e base pronti per anteprima e video */
 async function stVoice(say){if(!R.voiceBlob)throw new Error('manca la traccia della voce');
@@ -6583,6 +6665,7 @@ $('#stAv').oninput=e=>avSet(+e.target.value);$$('[data-av]').forEach(b=>b.onclic
 function stOnFinish(){avSet(LRN.av());stPrevStop();PV.pos=0;PV.dur=0;stPlTick();$('#fbBox').hidden=true;R.lrn=null;R.lips=null;R.vTune=null;STF.src=null;$('#recSync').checked=true;lagUI(0);$('#stLagInfo').textContent='(misuro…)';setTimeout(stLagEnsure,400);if(!R.raw&&ST.bg!=='rec')ST.bg='rec';stUI();$('#stBg').hidden=false;$('#stBg [data-v="rec"] .bgl').textContent=R.raw?'Come registrato':'Come registrato (unica scelta)';STEP=1;stGo(1)}
 for(const[id,k]of Object.entries(ST_SL))$('#'+id).oninput=e=>{ST[k]=+e.target.value;if(['rev','echo','pres','comp','dbl'].includes(k))ST.preset='';stChanged()};
 $$('#stPreset button').forEach(b=>b.onclick=()=>{ST.preset=b.dataset.p;Object.assign(ST,{sat:0,radio:0},ST_PRE[b.dataset.p]);stChanged()});
+$$('#stRt button').forEach(b=>b.onclick=()=>{ST.rt=b.dataset.v;if(ST.rt==='plateEco'&&ST.echo<.3)ST.echo=.3;stChanged()});
 $$('#stBg button').forEach(b=>b.onclick=()=>{ST.bg=b.dataset.v;stSave();stUI();stFrameDraw()});$$('#stBeauty button').forEach(b=>b.onclick=()=>{ST.beauty=+b.dataset.v;if(ST.beauty>0&&ST.bg==='rec')ST.bg='real';stSave();stUI();stFrameDraw()});
 $('#stClean').onchange=e=>{ST.clean=e.target.checked;stChanged()};$('#stAi').onchange=e=>{ST.ai=e.target.checked;stSave();if(PV.on){stPrevStop()}};
 $('#recSync').onchange=e=>{if(e.target.checked){R.lagMan=null;R.lagC=null;stLagEnsure()}else{R.lagMan=Math.round(+$('#stLag').value);lagUI(R.lagMan/1000)}if(PV.on){const p=PV.pos+ctx().currentTime-PV.t0;stPrevStop();stPrevStart(p)}};
@@ -9575,6 +9658,7 @@ $('#kyOld').onclick=()=>{$('#ovKeys').hidden=true;migOpen()};
 async function wipeCheck(){if(isMobile||TVMODE||prefGet('legal2')==='1')return;try{if(localStorage.length>4)return;const m=await pcPerm('microphone');if(m==='granted'){prefSet('wipeSeen',String(Date.now()));setTimeout(()=>toast('Chrome ha cancellato i dati di rooMusic alla chiusura: dopo aver caricato le chiavi apri «Controlla il PC e i permessi» per evitarlo'),4000)}}catch(e){}}
 wipeCheck();
 function startFlow(){if(TVMODE||prefGet('legal2')!=='1')return false;
+  if(tvPackShow())return true;
   if(prefGet('wipeSeen')&&hasKeys()&&!prefGet('wipeShown')){prefSet('wipeShown','1');pcOpen();return true}
   if(!hasKeys()){if(prefGet('kyNo')!=='1'){keysOpen();return true}if(prefGet('setupDone')!=='1'){setupOpen();return true}}
   return pcMaybe()}
@@ -9654,7 +9738,77 @@ $('#labLat').onclick=async()=>{const r=$('#labRes'),b=$('#labLat');r.hidden=fals
       +'\nScatti durante la prova: '+(d.scatti||0)+(d.pieni?' · ingressi persi: '+d.pieni:'')
       +(br?'\nPer confronto, Chrome dichiara circa '+br+' ms solo per l\'uscita (più quelli dell\'ingresso).':'')}
   catch(e){r.textContent='Misura non riuscita: '+e.message}finally{b.disabled=false}};
-$('#labAdmOut').onclick=()=>{prefSet('adm','');try{LAB.ws&&LAB.ws.close()}catch(e){}$('#ovLab').hidden=true;labBtn();toast('Sei uscito da amministratore su questo dispositivo')};
+/* ===================== APP PER FIRE TV (per ora solo l'amministratore) =====================
+   rooMusic prende l'app di base (tv/rooMusic-TV-base.apk, senza chiavi), ci aggiunge le chiavi cifrate col codice di 6 cifre
+   e la mette nel TUO cloud R2. Il worker dà un indirizzo breve, valido 30 minuti, da scrivere in Downloader sulla Fire TV.
+   Le chiavi non passano da nessun server: viaggiano solo cifrate. */
+const APK_ID=0x726f6f4d,APK_PAD=0x42726577;
+/* STESSA funzione che c'è nel repository roomusic-tv (strumenti/inietta.js): se ne cambi una, cambia anche l'altra */
+function apkPut(src,dati){const u=src instanceof Uint8Array?src:new Uint8Array(src),dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('APK: fine dello zip non trovata');const cd=dv.getUint32(e+16,true),magic='APK Sig Block 42';
+  for(let i=0;i<16;i++)if(u[cd-16+i]!==magic.charCodeAt(i))throw new Error('APK: manca il blocco della firma');
+  const sz=Number(dv.getBigUint64(cd-24,true)),start=cd-sz-8;if(start<0||Number(dv.getBigUint64(start,true))!==sz)throw new Error('APK: blocco della firma rovinato');
+  const coppie=[];for(let p=start+8;p<cd-24;){const n=Number(dv.getBigUint64(p,true)),id=dv.getUint32(p+8,true);if(n<4||p+8+n>cd-24)throw new Error('APK: coppia rovinata');
+    if(id!==APK_ID&&id!==APK_PAD)coppie.push(u.subarray(p,p+8+n));p+=8+n}
+  const val=typeof dati==='string'?new TextEncoder().encode(dati):dati,mia=new Uint8Array(12+val.length),mv=new DataView(mia.buffer);
+  mv.setBigUint64(0,BigInt(4+val.length),true);mv.setUint32(8,APK_ID,true);mia.set(val,12);coppie.push(mia);
+  let lung=coppie.reduce((a,c)=>a+c.length,0);const resto=(8+lung+24)%4096;
+  if(resto){let pad=4096-resto;if(pad<12)pad+=4096;const pp=new Uint8Array(pad),pv=new DataView(pp.buffer);pv.setBigUint64(0,BigInt(pad-8),true);pv.setUint32(8,APK_PAD,true);coppie.push(pp);lung+=pad}
+  const blocco=new Uint8Array(8+lung+24),bv=new DataView(blocco.buffer),nsz=BigInt(lung+24);bv.setBigUint64(0,nsz,true);let q=8;
+  for(const c of coppie){blocco.set(c,q);q+=c.length}bv.setBigUint64(q,nsz,true);for(let i=0;i<16;i++)blocco[q+8+i]=magic.charCodeAt(i);
+  const coda=u.subarray(cd),out=new Uint8Array(start+blocco.length+coda.length);out.set(u.subarray(0,start),0);out.set(blocco,start);out.set(coda,start+blocco.length);
+  new DataView(out.buffer).setUint32(start+blocco.length+(e-cd)+16,start+blocco.length,true);return out}
+/* cifratura: AES-GCM con una chiave ricavata dal codice (PBKDF2, 600.000 passaggi: provare tutti i codici richiede molto tempo) */
+const tvB64=a=>{const u=new Uint8Array(a);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)};
+const tvUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function tvKey(code,salt,it){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function tvSeal(obj,code){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000,
+  id=tvB64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g,'x');
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(id)},await tvKey(code,salt,it),new TextEncoder().encode(JSON.stringify(obj)));
+  return JSON.stringify({v:1,id,it,salt:tvB64(salt),iv:tvB64(iv),ct:tvB64(ct)})}
+async function tvOpen(d,code){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:tvUnB64(d.iv),additionalData:new TextEncoder().encode(d.id)},await tvKey(code,tvUnB64(d.salt),d.it||600000),tvUnB64(d.ct));
+  return JSON.parse(new TextDecoder().decode(pt))}
+const tvCodeNew=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
+const TV={code:'',apk:null};
+function tvBtn(){const r=$('#tvRow');if(r)r.hidden=prefGet('adm')!=='1'}tvBtn();
+function tvShowCode(){$('#tvCode').textContent=TV.code.slice(0,3)+' '+TV.code.slice(3)}
+function tvCheck(){const r2=r2Ok(),run=!!(rp.key&&rp.ep);
+  $('#tvChk').innerHTML=[[r2,'Cloud R2','serve per mettere l\'app nel tuo archivio e per i brani'],[run,'RunPod','serve per separare i brani']].map(([ok,n,d])=>`<li class="${ok?'ok':'no'}"><b>${ok?'Pronto':'Manca'}</b> · ${n}: ${d}</li>`).join('');
+  $('#tvGo').disabled=!(r2&&run);if(!(r2&&run)){const s=$('#tvSt');s.hidden=false;s.textContent='Prima collega '+[!r2&&'R2',!run&&'RunPod'].filter(Boolean).join(' e ')+' (Impostazioni → Collegamenti): senza le chiavi l\'app non si può creare.'}
+  return r2&&run}
+$('#tvMake').onclick=()=>{TV.code=tvCodeNew();TV.apk=null;tvShowCode();$('#tvSt').hidden=true;$('#tvDone').hidden=true;$('#tvStep1').hidden=false;openOv('#ovTv');tvCheck()};
+$('#tvNew').onclick=()=>{TV.code=tvCodeNew();tvShowCode()};
+$('#tvGo').onclick=async()=>{if(!tvCheck())return;const st=$('#tvSt'),b=$('#tvGo');const say=t=>{st.hidden=false;st.textContent=t};b.disabled=true;
+  try{say('Prendo l\'app di base…');const r=await fetch('tv/rooMusic-TV-base.apk',{cache:'no-store'});
+    if(!r.ok)throw new Error('L\'app di base non è ancora sul sito (tv/rooMusic-TV-base.apk).');
+    say('Metto le tue chiavi nell\'app, protette dal codice…');const pack=await tvSeal(await bkMake(),TV.code);
+    TV.apk=new Blob([apkPut(new Uint8Array(await r.arrayBuffer()),pack)],{type:'application/vnd.android.package-archive'});
+    say('La salvo nel tuo cloud R2…');const k=R2P+'tv/rooMusic-TV.apk';await r2Req('PUT',k,{body:TV.apk,ctype:'application/vnd.android.package-archive'});
+    say('Creo l\'indirizzo breve…');const url=await r2Presign('GET',k,1800);
+    const w=await fetch(FB_URL+'/tv-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});const j=await w.json().catch(()=>({}));
+    if(!w.ok||!j.link)throw new Error(j.err==='troppi'?'Hai creato troppi indirizzi in un\'ora: riprova più tardi.':'Non riesco a creare l\'indirizzo breve ('+(j.err||w.status)+').');
+    $('#tvLink').innerHTML=esc(j.link.replace(/^https:\/\//,'')).replace('/tv/','<wbr>/tv/');$('#tvExp').textContent='Vale '+(j.minuti||30)+' minuti, fino alle '+new Date(Date.now()+(j.minuti||30)*60e3).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'. Se scade, premi di nuovo «Crea l\'app».';
+    st.textContent='Fatto! Il tuo codice è '+TV.code.slice(0,3)+' '+TV.code.slice(3)+': scrivilo, sulla TV serve una volta sola.';$('#tvStep1').hidden=true;$('#tvDone').hidden=false}
+  catch(e){console.error(e);say('Non ci sono riuscito: '+(e.message&&/^R2/.test(e.message)?r2Err(e):e.message||e))}
+  finally{b.disabled=false}};
+$('#tvFile').onclick=()=>{if(!TV.apk)return;const a=document.createElement('a');a.download='rooMusic-TV.apk';a.href=URL.createObjectURL(TV.apk);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* sulla TV: l'app passa il pacchetto delle chiavi (cifrato); chiedo il codice una volta sola */
+function tvPack(){try{const d=JSON.parse(window.__rmTvPack||'null');return d&&d.v===1&&d.id&&d.ct&&prefGet('tvPack')!==d.id?d:null}catch(e){return null}}
+function tvPackShow(){const d=tvPack();if(!d)return false;if(!$('#ovLegal').hidden)return false;
+  for(const id of ['#ovKeys','#ovSetup','#ovPc','#ovMig'])try{const o=$(id);if(o)o.hidden=true}catch(e){}
+  if($('#ovTvCode').hidden){$('#tvPin').value='';$('#tvPinSt').textContent='';openOv('#ovTvCode');setTimeout(()=>{try{$('#tvPin').focus()}catch(e){}},300)}return true}
+window.addEventListener('rmtvpack',()=>{if(prefGet('legal2')==='1')tvPackShow()});
+$('#tvPin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+$('#tvPin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tvPinGo').click()}};
+$('#tvPinGo').onclick=async()=>{const d=tvPack(),c=$('#tvPin').value,st=$('#tvPinSt'),b=$('#tvPinGo');if(!d)return;
+  if(c.length!==6){st.textContent='Il codice ha 6 cifre.';return}
+  b.disabled=true;st.textContent='Controllo il codice…';
+  try{const keys=await tvOpen(d,c);await bkApply(keys);prefSet('tvPack',d.id);st.textContent='Fatto: le tue chiavi sono sulla TV. Riapro rooMusic…';setTimeout(()=>location.replace(location.pathname+'?app'),1200)}
+  catch(e){console.warn(e);st.textContent='Codice sbagliato: controlla le 6 cifre e riprova.'}
+  finally{b.disabled=false}};
+$('#labAdmOut').onclick=()=>{prefSet('adm','');try{LAB.ws&&LAB.ws.close()}catch(e){}$('#ovLab').hidden=true;labBtn();tvBtn();toast('Sei uscito da amministratore su questo dispositivo')};
 migMaybe();
 $('#t3Key').value=prefGet('t3key')||'';$('#t3Save').onclick=()=>{const v=$('#t3Key').value.trim();if(v&&!/^t3k_pub_/.test(v)){$('#t3St').textContent='Questa non sembra la chiave pubblica: deve iniziare con t3k_pub_ (mai la chiave segreta t3k_cs_).';return}prefSet('t3key',v);$('#t3St').textContent=v?'Chiave salvata. Ora nella Sala prove usa «Scegli su TONE3000».':'Chiave tolta.'};
 /* ===================== PRIMA CONFIGURAZIONE GUIDATA: R2 → RunPod → TONE3000 → MVSEP ===================== */
