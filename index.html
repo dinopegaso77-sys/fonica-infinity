@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="08/12 · 16:40"><meta name="pv-notes" content="Voce: nuovo riverbero da studio con 5 tipi (Piastra voce, Sala grande, Stanza, Camera, Piastra + eco), nel microfono dal vivo e nel video finale."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="09/12 · 18:40"><meta name="pv-notes" content="Video: la voce guida ora si sente davvero mentre canti. «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe (la voce va a RunPod in più parti)."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1610,7 +1610,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Voce: nuovo riverbero da studio con 5 tipi (Piastra voce, Sala grande, Stanza, Camera, Piastra + eco), nel microfono dal vivo e nel video finale.</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Video: la voce guida ora si sente davvero mentre canti. «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe (la voce va a RunPod in più parti).</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -6368,8 +6368,8 @@ function recMime(){for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','vid
 async function recGuideOn(){R.guideBuf=null;R.guideRec=false;if(!stems.vocals)return;const g=gains.vocals;if(g.mute||g.vol<=0||g.vol>=.9)return;
   R.guideVol=g.vol;R.guideRec=true;g.vol=0;await rebuildMix();for(let i=0;i<200&&(mixBusy||mixPend);i++)await new Promise(r=>setTimeout(r,50));
   try{R.guideBuf=(await sourcesFor(tr)).vocals||null}catch(e){R.guideBuf=null}}
-function recGuideStart(){if(!R.guideBuf||!R.on)return;const c=ctx();const s=c.createBufferSource();s.buffer=R.guideBuf;s.playbackRate.value=rate;const gg=c.createGain();gg.gain.value=R.guideVol;s.connect(gg);gg.connect(c.destination);
-  s.start(c.currentTime,Math.max(0,A.currentTime));R.guide=s}
+function recGuideStart(){if(!R.guideBuf||!R.on||R.guide)return;const c=ctx();const s=c.createBufferSource();s.buffer=R.guideBuf;s.playbackRate.value=rate;const gg=c.createGain();gg.gain.value=R.guideVol;s.connect(gg);gg.connect(c.destination);
+  /* parte 30 ms più avanti, nel punto del brano in cui sarà la base in quell'istante: così resta a tempo */const t=c.currentTime+.03;s.start(t,Math.max(0,A.currentTime+.03*(rate||1)));R.guide=s}
 function recGuideOff(){try{R.guide&&R.guide.stop()}catch(e){}R.guide=null;if(R.guideVol!=null){gains.vocals.vol=R.guideVol;R.guideVol=null;R.guideBuf=null;try{syncChanUI()}catch(e){}rebuildMix();recVoxUI()}}
 async function recStart(){if(!R.stream){toast('La fotocamera non è attiva');return}
   $('#recGo').disabled=true;await recGuideOn();
@@ -6382,7 +6382,7 @@ async function recStart(){if(!R.stream){toast('La fotocamera non è attiva');ret
   R.vDec=R.mBuf=R.vAi=R.lagC=null;R.trRec=tr;R.stillRec=!!R.still;R.duoRec=R.duo&&DUO.blob?{blob:DUO.blob,off:DUO.off}:null;R.lagMan=null;R.raw=null;R.rawrec=null;R.facingRec=R.facing;R.txtRec=$('#recTxt').checked;R.bgRec=FX.bg;R.beautyRec=FX.beauty;
   try{const vt2=Q().raw?R.stream.getVideoTracks():[];if(vt2.length){R.rawch=[];R.rawrec=new MediaRecorder(new MediaStream(vt2),{videoBitsPerSecond:Q().vbr*1.4});R.rawrec.ondataavailable=e=>{if(e.data&&e.data.size)R.rawch.push(e.data)};R.rawstop=new Promise(ok=>R.rawrec.onstop=ok)}}catch(e){R.rawrec=null}
   R.introRec=null;/* apertura e chiusura non si registrano più qui: si aggiungono alla fine, quando si crea il video */
-  R.startSong=now();if(R.rawrec)R.rawrec.start(1000);if(R.vrec)R.vrec.start(1000);if(!R.introRec)R.rec.start(1000);R.on=true;$('#recOv').classList.add('recording');R.t0=Date.now();$('#recDot').hidden=false;$('#recGo').disabled=false;$('#recGo').setAttribute('aria-label','Ferma');$('#recGoL').textContent='Stop';$('#recGo').classList.add('stop');A.addEventListener('playing',recGuideStart,{once:true});play()}
+  R.startSong=now();if(R.rawrec)R.rawrec.start(1000);if(R.vrec)R.vrec.start(1000);if(!R.introRec)R.rec.start(1000);R.on=true;$('#recOv').classList.add('recording');R.t0=Date.now();$('#recDot').hidden=false;$('#recGo').disabled=false;$('#recGo').setAttribute('aria-label','Ferma');$('#recGoL').textContent='Stop';$('#recGo').classList.add('stop');play();setTimeout(recGuideStart,120)}
 function recStop(){if(!R.on||R.closing)return;if(R.introRec){R.closing=true;recGuideOff();pause();try{if(R.vrec)R.vrec.stop()}catch(e){}try{if(R.rawrec)R.rawrec.stop()}catch(e){}$('#recGo').disabled=true;$('#recGoL').textContent='Chiusura…';
     (async()=>{try{const o=await opAssets(R.introRec.o);await opRunLive('close',o)}catch(e){console.warn(e)}R.closing=false;R.on=false;$('#recOv').classList.remove('recording');try{R.rec.stop()}catch(e){}$('#recDot').hidden=true;$('#recGo').disabled=false;$('#recGo').setAttribute('aria-label','Registra');$('#recGoL').textContent='Registra';$('#recGo').classList.remove('stop')})();return}
   R.on=false;recGuideOff();$('#recOv').classList.remove('recording');pause();try{R.rec.stop()}catch(e){}try{if(R.vrec)R.vrec.stop()}catch(e){}try{if(R.rawrec)R.rawrec.stop()}catch(e){}$('#recDot').hidden=true;$('#recGo').setAttribute('aria-label','Registra');$('#recGoL').textContent='Registra';$('#recGo').classList.remove('stop')}
@@ -6600,14 +6600,33 @@ function stChain(c,p,dest){const P=Object.assign({},ST_PRE[p.preset]||{},p),N=(t
 /* voce registrata (eventualmente pulita da RunPod), ritardo e base pronti per anteprima e video */
 async function stVoice(say){if(!R.voiceBlob)throw new Error('manca la traccia della voce');
   if(ST.ai&&!R.vAi){if(!rp.key||!rp.ep)throw new Error('per la voce da studio collega prima RunPod in Impostazioni');if(sepBusy)throw new Error('aspetta che finisca la separazione in corso');
-    say('Mando la voce a RunPod per pulirla…');let ab=await R.voiceBlob.arrayBuffer(),name='voce.webm';if(ab.byteLength>RP_MAX){const u=await shrinkForRp(ab,'voce.mp3');ab=u.ab;name=u.name}
-    sepAbort=false;const out=await rpCall({mode:'enhance',audio_b64:await abToB64(ab),filename:name},t=>say('Voce da studio: '+t));
-    if(!out||out.error||!out.voice)throw new Error(out&&out.error?out.error:'RunPod non ha restituito la voce (aggiorna handler.py su fonica-runpod e fai New Release)');
-    const vb=await decode(b64ToAb(out.voice));R.vAi={x:monoOf(vb),sr:vb.sampleRate};R.lagC=null}
+    say('Mando la voce a RunPod per pulirla…');sepAbort=false;R.vAi=await stEnhance(say);R.lagC=null}
   if(!R.vDec){const vb=await decode(await R.voiceBlob.arrayBuffer());R.vDec={x:monoOf(vb),sr:vb.sampleRate}}
   const V=ST.ai&&R.vAi?R.vAi:R.vDec;
   if(R.lagC==null&&(R.lagMan==null||$('#recSync').checked)){say('Misuro il ritardo della voce…');R.lagC=await recFindLag(V.x,V.sr)}
   const lag=R.lagMan!=null?R.lagMan/1000:(R.lagC?R.lagC.lag+LRN.lagBias()/1000:0);lagUI(lag);return{V,lag,how:R.lagMan!=null?'regolato a mano':(R.lagC?R.lagC.how:'')}}
+/* voce da studio con RunPod. Fino a 80 secondi va in un pezzo solo; più lunga va in pezzi da 45 secondi
+   (con 3 s in più per lato), che poi si riuniscono lontano dai bordi, con un passaggio di 1 secondo fra due copie
+   della stessa voce: non si sente nessun taglio e non c'è limite di lunghezza */
+const ENH_ONE=80,ENH_STEP=45,ENH_OV=3;
+async function stEnhOne(ab,name,say,lbl){const out=await rpCall({mode:'enhance',audio_b64:await abToB64(ab),filename:name},t=>say('Voce da studio'+lbl+': '+t));
+  if(!out||out.error||!out.voice)throw new Error(out&&out.error?out.error:'RunPod non ha restituito la voce (aggiorna handler.py su fonica-runpod e fai New Release)');
+  return monoOf(await decode(b64ToAb(out.voice)))}
+async function stEnhance(say){const vb=await decode(await R.voiceBlob.arrayBuffer()),x=monoOf(vb),sr=vb.sampleRate,dur=x.length/sr;
+  if(dur<=ENH_ONE){let ab=await R.voiceBlob.arrayBuffer(),name='voce.webm';if(ab.byteLength>RP_MAX){const u=await shrinkForRp(ab,'voce.mp3');ab=u.ab;name=u.name}
+    const y=await stEnhOne(ab,name,say,'');return{x:y,sr}}
+  const n=Math.ceil(dur/ENH_STEP),out=new Float32Array(x.length),hf=.5*sr;
+  for(let i=0;i<n;i++){if(sepAbort)throw new Error('annullato');
+    const a=Math.max(0,Math.round((i*ENH_STEP-ENH_OV)*sr)),b=Math.min(x.length,Math.round(((i+1)*ENH_STEP+ENH_OV)*sr));
+    const ch=new AudioBuffer({length:b-a,sampleRate:sr,numberOfChannels:1});ch.copyToChannel(x.slice(a,b),0);
+    const y=await stEnhOne(await wavOf(ch).arrayBuffer(),'voce.wav',say,` (parte ${i+1} di ${n})`);
+    /* peso del pezzo: sale al suo inizio e scende alla sua fine (sin²+cos²=1: il volume resta uguale) */
+    const L=i*ENH_STEP*sr,Rr=(i+1)*ENH_STEP*sr;
+    for(let j=0;j<b-a&&j<y.length;j++){const k=a+j;let w=1;
+      if(i>0&&k<L+hf){const q=(k-(L-hf))/(2*hf);w=q<=0?0:Math.sin(q*Math.PI/2)**2}
+      if(i<n-1&&k>Rr-hf){const q=(k-(Rr-hf))/(2*hf);w*=q>=1?0:Math.cos(q*Math.PI/2)**2}
+      if(w>0)out[k]+=y[j]*w}}
+  return{x:out,sr}}
 /* grafico: forma d'onda della base e della tua voce, la voce si trascina */
 const SW={t0:0,span:12,vb:null,mb:null};
 function stWaveData(){const V=ST.ai&&R.vAi?R.vAi:R.vDec;if(V&&(!SW.vb||SW.vx!==V.x)){SW.vb=new AudioBuffer({length:V.x.length,sampleRate:V.sr,numberOfChannels:1});SW.vb.copyToChannel(V.x,0);SW.vx=V.x}SW.mb=R.mBuf||null}
