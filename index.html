@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://roomusic.it/"><meta property="og:image" content="https://roomusic.it/rm-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="rooMusic, la tua sala prove in tasca">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="rooMusic · La tua sala prove in tasca"><meta name="twitter:description" content="Separa i brani, canta in karaoke e suona con i tuoi effetti. Gratis, nel browser."><meta name="twitter:image" content="https://roomusic.it/rm-share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"rooMusic","url":"https://roomusic.it/","inLanguage":"it","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Separa le canzoni in voce e strumenti, karaoke con testo sincronizzato, tablature, sala prove con effetti per chitarra, basso e piano, lezioni e video.","image":"https://roomusic.it/rm-share.jpg","author":{"@type":"Person","name":"Dino Addis"},"email":"info@roomusic.it"}</script>
-<meta name="pv-version" content="09/12 · 18:40"><meta name="pv-notes" content="Video: la voce guida ora si sente davvero mentre canti. «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe (la voce va a RunPod in più parti)."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+<meta name="pv-version" content="09/12 · 18:50"><meta name="pv-notes" content="Video: la voce guida ora si sente davvero mentre canti; «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe. Riverbero: volume di nuovo giusto, la manopola parte piano e sale gradualmente."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1 .emo,h2 .emo,h3 .emo,h4 .emo,h5 .emo{stroke:var(--accent,#6fd8ff);margin-right:.25em}
 .bboard{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(#20242f,#11141c);border:1px solid var(--line);display:grid;gap:10px}
 .bbtop{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}.bbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1610,7 +1610,7 @@ themeApply();</script>
       <button class="chip" id="bFb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Dimmi la tua</span></button>
       <button class="chip" id="bFull">⛶ Schermo intero</button>
       <a class="chip" id="bPres" href="presentazione.html">✨ Presentazione</a>
-      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Video: la voce guida ora si sente davvero mentre canti. «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe (la voce va a RunPod in più parti).</span></small>
+      <small class="mver pvver">Versione<br><span class="mnotes">Novità: Video: la voce guida ora si sente davvero mentre canti; «Ho cantato senza cuffie» e l'anteprima funzionano anche con canzoni lunghe. Riverbero: volume di nuovo giusto, la manopola parte piano e sale gradualmente.</span></small>
       </div></div>
       <button class="hbtn pri" id="bPalco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M10.2 6.2 5 17M13.8 6.2 19 17"/><path d="M2.5 17.5h19M4 17.5V20M20 17.5V20"/><path d="M9 14.5c.9-.9 2-1.3 3-1.3s2.1.4 3 1.3" opacity=".6"/></svg><span>Palco</span></button>
       <button class="hbtn pri" id="bRec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.2 6-3.4v10.4l-6-3.4z"/><circle cx="7" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Video</span></button>
@@ -6555,6 +6555,8 @@ const LEX={plate:{n:'Piastra voce',len:1.9,pre:.012,er:0,span:0,build:.004,damp:
   chamber:{n:'Camera',len:1.45,pre:.018,er:7,span:.06,build:.03,damp:.55,low:1.05,hp:110},
   plateEco:{n:'Piastra + eco',base:'plate'}};
 const LEX_K=['plate','hall','room','chamber','plateEco'];
+/* pareggio di volume fra i tipi (misurato: tutti allo stesso livello del riverbero di prima) */
+const LEX_LV={plate:1.3,hall:.6,room:1,chamber:1};
 const lexBase=t=>(LEX[t]&&LEX[t].base)||(LEX[t]?t:'plate');
 function lexIR(c,type,len){const T=LEX[lexBase(type)];len=len||T.len;const sr=c.sampleRate,k='lx/'+sr+'/'+lexBase(type)+'/'+len.toFixed(2);if(IRC[k])return IRC[k];
   const n=Math.floor(sr*(T.pre+len*1.02)),b=c.createBuffer(2,n,sr),p0=Math.floor(T.pre*sr);
@@ -6572,11 +6574,11 @@ function lexIR(c,type,len){const T=LEX[lexBase(type)];len=len||T.len;const sr=c.
   const ref=stIR(c,len);let e0=0,e1=0;for(let ch=0;ch<2;ch++){const x=ref.getChannelData(ch),y=b.getChannelData(ch);for(let i=0;i<x.length;i++)e0+=x[i]*x[i];for(let i=0;i<y.length;i++)e1+=y[i]*y[i]}
   const g=Math.sqrt(e0/Math.max(e1,1e-12))*.95;for(let ch=0;ch<2;ch++){const y=b.getChannelData(ch);for(let i=0;i<y.length;i++)y[i]*=g}return IRC[k]=b}
 /* il riverbero completo: convoluzione + coda che si muove appena (destra e sinistra in direzioni opposte) */
-function lexRev(c,type,len){const cv=c.createConvolver();cv.normalize=false;cv.buffer=lexIR(c,type,len);
+function lexRev(c,type,len){const cv=c.createConvolver();/* normalize resta acceso, come il riverbero di prima: il browser porta ogni riverbero allo stesso volume */cv.buffer=lexIR(c,type,len);
   const sp=c.createChannelSplitter(2),mg=c.createChannelMerger(2),dl=c.createDelay(.05),dr=c.createDelay(.05),lfo=c.createOscillator(),gl=c.createGain(),gr=c.createGain(),out=c.createGain();
   dl.delayTime.value=dr.delayTime.value=.009;lfo.frequency.value=.31;gl.gain.value=.0014;gr.gain.value=-.0014;lfo.connect(gl);lfo.connect(gr);gl.connect(dl.delayTime);gr.connect(dr.delayTime);
-  cv.connect(sp);sp.connect(dl,0);sp.connect(dr,1);dl.connect(mg,0,0);dr.connect(mg,0,1);mg.connect(out);lfo.start();
-  return{inp:cv,out,nodes:[cv,sp,mg,dl,dr,lfo,gl,gr,out],set(t,l){cv.buffer=lexIR(c,t,l)}}}
+  cv.connect(sp);sp.connect(dl,0);sp.connect(dr,1);dl.connect(mg,0,0);dr.connect(mg,0,1);mg.connect(out);lfo.start();out.gain.value=LEX_LV[lexBase(type)]||1;
+  return{inp:cv,out,nodes:[cv,sp,mg,dl,dr,lfo,gl,gr,out],set(t,l){cv.buffer=lexIR(c,t,l);out.gain.setTargetAtTime(LEX_LV[lexBase(t)]||1,c.currentTime,.05)}}}
 /* eco a tempo del brano (per «Piastra + eco") */
 const lexEcoT=()=>Math.min(.9,Math.max(.2,BPM?60/BPM*.75:.33));
 function stCurve(k){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(x*(1+k*6))/Math.tanh(1+k*6)}return c}
