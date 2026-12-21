@@ -45,7 +45,7 @@ h1{font:800 clamp(20px,6vw,26px)/1.05 var(--slab);margin:0}
 .acts{grid-area:acts;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0 10px}
 #draw{grid-column:1/-1;font:800 23px/1 var(--slab);min-height:58px}
 @media(min-width:640px) and (max-width:899px){main{max-width:clamp(440px,calc(100dvh - 330px),640px)}#board b{font-size:clamp(18px,2.4dvh,25px)}#plist button{font-size:15px}#plist strong{font-size:20px}#ball{width:130px;font-size:64px}.acts{grid-template-columns:2fr 1fr 1fr}#draw{grid-column:auto}}
-#who{display:flex;align-items:center;gap:6px}#home{margin-left:auto}#full{display:flex;align-items:center;gap:8px;padding:8px 11px}#ft{display:none}.acts button{padding-inline:8px}
+#who{display:flex;align-items:center;gap:6px}#home{display:flex;align-items:center;gap:7px;color:var(--title)}#home img{border-radius:7px;flex:none}#edit .w{font-style:normal}h1+#full{margin-left:auto}#full{display:flex;align-items:center;gap:8px;padding:8px 11px}#ft{display:none}.acts button{padding-inline:8px}
 @media(min-width:900px),(min-width:600px) and (min-aspect-ratio:4/3){
 main{max-width:none;padding:clamp(8px,2.2dvh,28px) 24px;gap:clamp(8px,1.6dvh,20px) 28px;grid-template-columns:minmax(0,min(60vw,calc((100dvh - 7dvh - 24px)*1.06))) minmax(270px,max(400px,30vw));grid-template-areas:"board head" "board now" "board acts" "board prizes";grid-template-rows:auto auto auto 1fr;justify-content:center}
 h1{font-size:clamp(18px,1.55vw,23px)}.now{gap:16px}
@@ -57,12 +57,15 @@ h1{font-size:clamp(18px,1.55vw,23px)}.now{gap:16px}
 .hint{margin-top:4px}}
 @media(min-width:900px) and (min-height:720px){.now{flex-direction:column;text-align:center;gap:1.4dvh}.info{width:100%}#last{justify-content:center}
 #plist{grid-template-columns:1fr}#plist button{grid-template-columns:minmax(0,1fr) auto auto;justify-items:start;align-items:center;padding:4px 14px;min-height:max(44px,5.4dvh);font-size:clamp(16px,2.3dvh,28px);text-align:left;gap:12px}#plist strong{font-size:clamp(19px,2.8dvh,34px)}#plist small{font-size:clamp(14px,1.7dvh,20px);max-width:9em}}
-@media(max-width:479px),(min-width:600px) and (max-width:1199px) and (min-aspect-ratio:4/3){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+header{container-type:inline-size}
+@container (max-width:679px){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@container (max-width:440px){header button{font-size:14px;padding-inline:8px!important;margin-inline-end:-2px}#home{gap:5px}#home img{width:22px;height:22px}}
+@container (max-width:356px){#edit .w{display:none}}
 @media(min-width:1700px){#ft{display:inline}}
 @media(max-height:430px){.hint{display:none}}
 </style>
 <main>
-<header><h1>Tombola</h1><button class="ghost" id="home" aria-label="Torna a rooMusic" title="Torna a rooMusic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ghost" id="full" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fi" d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span id="ft">Schermo intero</span></button><button class="ghost" id="set" aria-label="Voce" title="Voce"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" stroke-linejoin="round"/></svg></button><button class="ghost" id="who" title="Giocatori"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7.5" r="4"/><path d="M1.5 20c0-4.4 3.200-7 7.500-7s7.500 2.600 7.500 7z"/><circle cx="17.500" cy="8.500" r="3"/><path d="M18 20h4.800c0-3.900-2-6.200-5.300-6.200 1 1.600.5 3.500.5 6.200z"/></svg><span id="cnt"></span></button><button class="ghost" id="edit">Premi <span id="tot"></span></button></header>
+<header><button class="ghost" id="home" title="Torna alla home di rooMusic" aria-label="Torna alla home di rooMusic"><img src="icon-192.png" alt="" width="26" height="26"><span>rooMusic</span></button><h1>Tombola</h1><button class="ghost" id="full" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fi" d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span id="ft">Schermo intero</span></button><button class="ghost" id="set" aria-label="Voce" title="Voce"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" stroke-linejoin="round"/></svg></button><button class="ghost" id="who" title="Giocatori"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7.5" r="4"/><path d="M1.5 20c0-4.4 3.200-7 7.500-7s7.500 2.600 7.500 7z"/><circle cx="17.500" cy="8.500" r="3"/><path d="M18 20h4.800c0-3.900-2-6.200-5.300-6.200 1 1.600.5 3.500.5 6.200z"/></svg><span id="cnt"></span></button><button class="ghost" id="edit"><i class="w">Premi </i><span id="tot"></span></button></header>
 <section class="now"><button id="ball" title="Riascolta il numero" aria-label="Riascolta il numero">?</button><div class="info"><p id="msg" aria-live="polite"></p><div id="last" aria-label="Numeri precedenti"></div></div></section>
 <section id="board" aria-label="Tabellone"></section>
 <section class="prizes"><div id="plist"></div><p class="hint">Tocca un premio per segnare chi lo vince.</p><button class="go" id="final" hidden>Schermata finale</button></section>
@@ -100,7 +103,7 @@ dialog .big{padding-bottom:12px;border-bottom:2px solid var(--line);margin-botto
 .recap p{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:7px;margin:0;padding:clamp(3px,.7dvh,7px) 0;border-top:1px solid var(--line);font-size:clamp(16px,2.3dvh,27px);overflow-wrap:anywhere}.recap .two p{grid-template-columns:minmax(0,1fr) auto}
 .recap strong{white-space:nowrap}.stage .end{justify-content:center}.stage .end button{flex:0 1 auto;min-height:clamp(46px,6dvh,68px)}
 @media(max-height:640px) and (min-aspect-ratio:4/3){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"h r" "s r" "e r";align-content:center;padding:10px max(16px,3vw);gap:clamp(8px,2.4dvh,20px) 24px}.stage i{display:none}
-.hero{grid-area:h}.santa{grid-area:s;gap:16px}.recap{grid-area:r;grid-template-columns:1fr;gap:10px;align-content:center}.stage .end{grid-area:e;flex-wrap:nowrap}.stage .end button{padding-inline:10px;min-height:44px}
+.hero{grid-area:h}.santa{grid-area:s;gap:16px}.recap{grid-area:r;grid-template-columns:1fr;gap:10px;align-content:center}#wh2{display:none}.stage .end{grid-area:e;flex-wrap:nowrap}.stage .end button{padding-inline:10px;min-height:44px}
 .hero h2{font-size:clamp(20px,6dvh,36px);margin:0}#wn{font-size:clamp(34px,min(7vw,15dvh),84px)}#wn.mid{font-size:clamp(26px,min(4.6vw,10dvh),56px)}#wn.long{font-size:clamp(20px,min(3.2vw,7dvh),38px)}#wa{margin:2px 0 0;font-size:clamp(17px,5dvh,28px)}
 #sb{height:clamp(84px,27dvh,150px)}#sm{font-size:clamp(16px,4.4dvh,24px);padding:8px 12px}
 .recap section{padding:8px 14px}.recap h3{font-size:16px;margin:0 0 3px}.recap p{padding:clamp(1px,.6dvh,5px) 0;font-size:clamp(15px,3.4dvh,19px);line-height:1.35}}
@@ -123,7 +126,7 @@ dialog .big{padding-bottom:12px;border-bottom:2px solid var(--line);margin-botto
 <path d="M54 66c4 8 14 8 18 0z" fill="#a83a3a"/><path d="M63 60c-5-5-15-4-19 3 7 4 15 3 19-1 4 4 12 5 19 1-4-7-14-8-19-3z" fill="#fff" stroke="#d9dde8"/>
 <circle cx="54" cy="46" r="2.800" fill="#2b2b33"/><circle cx="72" cy="46" r="2.800" fill="#2b2b33"/><circle cx="63" cy="53" r="5" fill="#e98b75"/><path d="M49 40q5-4 9 0M68 40q5-4 9 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M39 35C41 14 56 5 72 9c13 3 23 13 25 27l-7 2c-3-7-7-10-12-11l9 9z" fill="#d42b35"/><circle cx="95" cy="41" r="7" fill="#fff"/>
-<rect x="35" y="29" width="56" height="12" rx="6" fill="#fff"/></svg></button><p id="sm"></p></div><div class="recap"><section><h3>I premi</h3><div id="r1"></div></section><section class="two" id="r2s"><h3>Totale per giocatore</h3><div id="r2"></div></section></div><div class="end"><button class="flat" id="wb">Torna al tabellone</button><button class="go" id="wr">Nuova partita</button></div></div></dialog>
+<rect x="35" y="29" width="56" height="12" rx="6" fill="#fff"/></svg></button><p id="sm"></p></div><div class="recap"><section><h3>I premi</h3><div id="r1"></div></section><section class="two" id="r2s"><h3>Totale per giocatore</h3><div id="r2"></div></section></div><div class="end"><button class="flat" id="wb">Torna al tabellone</button><button class="go" id="wr">Nuova partita</button><button class="flat" id="wh2">Torna a rooMusic</button></div></div></dialog>
 <dialog id="ask" aria-labelledby="t2"><h2 id="t2">Ricominciare la partita?</h2><p>Il tabellone e i premi vinti si azzerano. Giocatori e montepremi restano.</p><div class="end"><button class="flat" id="stay">Continua a giocare</button><button class="go" id="yes">Ricomincia</button></div></dialog>
 <script>
 {
@@ -198,7 +201,9 @@ $('vt').onclick=()=>say(word(last()||90));
 $('ball').onclick=()=>{if(last()&&!busy)say(word(last()))};
 SY?.addEventListener?.('voiceschanged',()=>{if($('sd').open)voices()});
 // si apre in una scheda sua, così rooMusic resta com'era: tornando si chiude questa
-$('home').onclick=()=>{hush();window.close();setTimeout(()=>{location.href='./?app'},250)};
+function home(){hush();let app=false;try{const o=window.opener;app=!!o&&!o.closed&&/\/(index\.html)?$/.test(o.location.pathname)}catch{}
+ if(app){window.close();setTimeout(()=>{location.href='./?app'},300)}else location.href='./?app'}
+$('home').onclick=$('wh2').onclick=home;
 // giocatori
 function names(){$('pn').value=P.length;$('names').innerHTML=P.map((n,i)=>`<div><label for="g${i}">${i+1}</label><input id="g${i}" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Nome" aria-label="Nome del giocatore ${i+1}" value="${esc(n)}"></div>`).join('')}
 function count(n){n=Math.max(0,Math.min(60,n));while(P.length<n)P.push('');P.length=n;names()}
