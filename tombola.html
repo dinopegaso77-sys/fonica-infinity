@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tombola di Natale · rooMusic</title>
+<meta name="description" content="La tombola di Natale regalata da rooMusic: estrae e legge i numeri, segna il tabellone, divide i premi e festeggia chi vince.">
+<meta name="theme-color" content="#0b1433"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"rooText";src:url("rm-text.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* un solo tema: notte di festa, cielo blu notte con stelle, verde abete, champagne e rosso spento; toni bassi per non stancare gli occhi */
+:root{color-scheme:dark;--slab:"rooText",system-ui,sans-serif;--bg:#12302a;--card:#1f4a40;--line:#35655a;--ink:#f1e8d6;--dim:#bccbbd;--hit:#a23c42;--hitink:#fff3e4;--btn:linear-gradient(90deg,#ead8ab,#d2b67b);--btnink:#1b2e28;--new:#e6cf9c;--newink:#1b2e28;--title:#e6cf9c;
+--wood:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 310%22 width=%221200%22 height=%22310%22%3E%3Cpath fill=%22%23183b33%22 d=%22M50 120Q61 174 75 196Q50 205 25 196Q39 174 50 120zM50 156Q65 221 85 242Q50 251 15 242Q35 221 50 156zM50 196Q70 268 95 289Q50 298 5 289Q30 268 50 196zM47 286h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M142 112Q153 168 168 191Q142 200 116 191Q131 168 142 112zM142 150Q158 217 179 240Q142 249 105 240Q126 217 142 150zM142 191Q163 266 189 289Q142 298 95 289Q121 266 142 191zM139 285h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M234 137Q244 186 256 205Q234 214 212 205Q224 186 234 137zM234 170Q248 228 266 248Q234 256 202 248Q220 228 234 170zM234 205Q252 271 275 290Q234 298 193 290Q216 271 234 205zM231 287h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M326 100Q338 160 354 184Q326 194 298 184Q314 160 326 100zM326 140Q343 212 365 236Q326 246 287 236Q309 212 326 140zM326 184Q348 264 376 288Q326 298 276 288Q304 264 326 184zM323 284h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M418 89Q431 152 447 178Q418 188 389 178Q405 152 418 89zM418 131Q436 207 459 232Q418 243 377 232Q400 207 418 131zM418 178Q441 262 471 287Q418 298 365 287Q395 262 418 178zM415 283h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M510 131Q520 182 533 202Q510 210 487 202Q500 182 510 131zM510 165Q525 226 543 246Q510 254 477 246Q495 226 510 165zM510 202Q529 270 552 290Q510 298 468 290Q491 270 510 202zM507 286h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M602 139Q612 187 624 207Q602 215 580 207Q592 187 602 139zM602 171Q616 229 633 248Q602 257 571 248Q588 229 602 171zM602 207Q620 271 642 290Q602 298 562 290Q584 271 602 207zM599 287h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M694 142Q704 189 716 208Q694 216 672 208Q684 189 694 142zM694 174Q708 230 725 249Q694 257 663 249Q680 230 694 174zM694 208Q711 272 734 291Q694 298 654 291Q677 272 694 208zM691 287h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M786 148Q795 194 807 212Q786 219 765 212Q777 194 786 148zM786 178Q799 233 816 251Q786 259 756 251Q773 233 786 178zM786 212Q803 273 824 291Q786 298 748 291Q769 273 786 212zM783 288h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M878 99Q890 159 906 183Q878 193 850 183Q866 159 878 99zM878 139Q895 212 917 236Q878 246 839 236Q861 212 878 139zM878 183Q900 264 928 288Q878 298 828 288Q856 264 878 183zM875 284h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M970 80Q983 146 1000 172Q970 183 940 172Q957 146 970 80zM970 124Q989 203 1013 230Q970 241 927 230Q951 203 970 124zM970 172Q994 260 1025 287Q970 298 915 287Q946 260 970 172zM967 282h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M1062 113Q1073 169 1088 192Q1062 201 1036 192Q1051 169 1062 113zM1062 150Q1078 218 1098 240Q1062 250 1026 240Q1046 218 1062 150zM1062 192Q1083 266 1109 289Q1062 298 1015 289Q1041 266 1062 192zM1059 285h6v40h-6z%22/%3E%3Cpath fill=%22%23183b33%22 d=%22M1154 143Q1163 190 1176 209Q1154 217 1132 209Q1145 190 1154 143zM1154 174Q1167 231 1185 250Q1154 258 1123 250Q1141 231 1154 174zM1154 209Q1171 272 1193 291Q1154 298 1115 291Q1137 272 1154 209zM1151 287h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M0 285Q300 255 600 283T1200 285V320H0z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M84 182Q91 217 100 232Q84 237 68 232Q77 217 84 182zM84 206Q94 248 107 262Q84 268 61 262Q74 248 84 206zM84 232Q97 279 114 293Q84 299 54 293Q71 279 84 232zM81 291h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M279 192Q286 224 294 237Q279 243 264 237Q272 224 279 192zM279 214Q288 252 300 265Q279 271 258 265Q270 252 279 214zM279 237Q291 281 306 294Q279 299 252 294Q267 281 279 237zM276 291h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M437 166Q445 206 455 222Q437 229 419 222Q429 206 437 166zM437 193Q448 241 463 257Q437 264 411 257Q426 241 437 193zM437 222Q452 276 470 292Q437 299 404 292Q422 276 437 222zM434 289h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M606 163Q614 204 625 221Q606 227 587 221Q598 204 606 163zM606 190Q618 240 633 256Q606 263 579 256Q594 240 606 190zM606 221Q621 275 640 292Q606 299 572 292Q591 275 606 221zM603 289h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M776 199Q782 229 790 241Q776 246 762 241Q770 229 776 199zM776 219Q785 256 796 268Q776 273 756 268Q767 256 776 219zM776 241Q787 282 801 294Q776 299 751 294Q765 282 776 241zM773 292h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M958 214Q963 240 970 250Q958 254 946 250Q953 240 958 214zM958 231Q965 262 975 272Q958 277 941 272Q951 262 958 231zM958 250Q967 285 980 295Q958 299 936 295Q949 285 958 250zM955 293h6v40h-6z%22/%3E%3Cpath fill=%22%231c443a%22 d=%22M1136 164Q1144 205 1155 221Q1136 228 1117 221Q1128 205 1136 164zM1136 191Q1148 240 1163 256Q1136 263 1109 256Q1124 240 1136 191zM1136 221Q1151 276 1170 292Q1136 299 1102 292Q1121 276 1136 221zM1133 289h6v40h-6z%22/%3E%3Ccircle cx=%22566%22 cy=%22144%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22347%22 cy=%22174%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22603%22 cy=%22255%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22772%22 cy=%22117%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22701%22 cy=%22266%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22804%22 cy=%22224%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22519%22 cy=%22140%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22516%22 cy=%22216%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22583%22 cy=%22117%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%221131%22 cy=%22171%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%2224%22 cy=%22169%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%221182%22 cy=%22275%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22648%22 cy=%22225%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22409%22 cy=%22200%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22877%22 cy=%22248%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22600%22 cy=%22205%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22934%22 cy=%22136%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22487%22 cy=%22173%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22541%22 cy=%22106%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22176%22 cy=%22106%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22957%22 cy=%22255%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22584%22 cy=%22227%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%221104%22 cy=%22260%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22975%22 cy=%22274%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22712%22 cy=%22132%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22410%22 cy=%22112%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22855%22 cy=%22146%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22913%22 cy=%22165%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22386%22 cy=%22186%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22902%22 cy=%22245%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22666%22 cy=%22257%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%221153%22 cy=%22145%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22672%22 cy=%22120%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3Ccircle cx=%22136%22 cy=%22276%22 r=%222.2%22 fill=%22%23e6cf9c%22 opacity=%22.38%22/%3E%3C/svg%3E");--stars:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22700%22%3E%3Ccircle cx=%22471%22 cy=%22581%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22528%22 cy=%22609%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22532%22 cy=%22495%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22198%22 cy=%22104%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22153%22 cy=%22100%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22657%22 cy=%2250%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22471%22 cy=%22677%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22673%22 cy=%22169%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22549%22 cy=%2272%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22202%22 cy=%22255%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22483%22 cy=%22342%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22208%22 cy=%22539%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22309%22 cy=%22519%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%2295%22 cy=%22476%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22424%22 cy=%22572%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22268%22 cy=%22330%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22303%22 cy=%2238%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22792%22 cy=%22118%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22305%22 cy=%22403%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22709%22 cy=%228%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%2261%22 cy=%22489%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22414%22 cy=%22437%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22652%22 cy=%22211%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22352%22 cy=%2297%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%2223%22 cy=%22427%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22260%22 cy=%22111%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22484%22 cy=%22506%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22580%22 cy=%22200%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22203%22 cy=%22142%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22400%22 cy=%22127%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22225%22 cy=%228%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22319%22 cy=%2228%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22411%22 cy=%22624%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22110%22 cy=%2251%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22460%22 cy=%22272%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22344%22 cy=%22311%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%2284%22 cy=%22100%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22659%22 cy=%22256%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22385%22 cy=%22388%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.6%22/%3E%3Ccircle cx=%22138%22 cy=%22609%22 r=%221.3%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22146%22 cy=%22403%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22165%22 cy=%22326%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22263%22 cy=%22202%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22652%22 cy=%22575%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.75%22/%3E%3Ccircle cx=%22405%22 cy=%22502%22 r=%221.8%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Ccircle cx=%22439%22 cy=%2256%22 r=%221%22 fill=%22%23ffdf7e%22 opacity=%220.45%22/%3E%3Cpath d=%22M59 538L60.3 542.7L65 544L60.3 545.3L59 550L57.7 545.3L53 544L57.7 542.7z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M264 415L265.3 419.7L270 421L265.3 422.3L264 427L262.7 422.3L258 421L262.7 419.7z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M450 624L451.3 628.7L456 630L451.3 631.3L450 636L448.7 631.3L444 630L448.7 628.7z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M320 547L321.1 550.9L325 552L321.1 553.1L320 557L318.9 553.1L315 552L318.9 550.9z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M757 85L758.1 88.9L762 90L758.1 91.1L757 95L755.9 91.1L752 90L755.9 88.9z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M253 502L254.8 508.2L261 510L254.8 511.8L253 518L251.2 511.8L245 510L251.2 508.2z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M689 642L690.8 648.2L697 650L690.8 651.8L689 658L687.2 651.8L681 650L687.2 648.2z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M95 301L96.1 304.9L100 306L96.1 307.1L95 311L93.9 307.1L90 306L93.9 304.9z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M228 31L229.1 34.9L233 36L229.1 37.1L228 41L226.9 37.1L223 36L226.9 34.9z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M295 435L296.3 439.7L301 441L296.3 442.3L295 447L293.7 442.3L289 441L293.7 439.7z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3Cpath d=%22M275 76L276.1 79.9L280 81L276.1 82.1L275 86L273.9 82.1L270 81L273.9 79.9z%22 fill=%22%23ffd766%22 opacity=%22.85%22/%3E%3C/svg%3E");--sky:linear-gradient(#0b1433,#142650 45%,#1a3a55 70%,#12302a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+html{background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wood) bottom center/auto min(34dvh,300px) repeat-x,var(--stars),var(--sky)}
+body{margin:0;color:var(--ink);font:500 16px/1.4 "rooText",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.go{background:var(--btn);color:var(--btnink)}.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid;gap:12px;padding:12px;max-width:640px;margin:auto;grid-template-areas:"head" "now" "board" "prizes" "acts"}
+header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header button{white-space:nowrap;padding-inline:11px}
+h1{font:800 clamp(20px,6vw,26px)/1.05 var(--slab);margin:0}
+.now{grid-area:now;display:flex;align-items:center;gap:16px}
+#ball{flex:none;width:104px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:0;padding:0;background:var(--new);color:var(--newink);font:800 52px/1 var(--slab);box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 7px var(--hit),0 4px 0 #0a1f1a}
+#ball.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.14)}}
+.info p{margin:0 0 6px;font-weight:700;font-size:17px}
+#last{display:flex;gap:6px;min-height:36px;flex-wrap:wrap;height:36px;overflow:hidden}
+#last span{box-shadow:inset 0 0 0 1px var(--line);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);font-weight:700}
+#board{grid-area:board;background:var(--card);color:var(--dim);border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 6px repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 0 0 2px #b9a577,0 5px 0 #0a1f1a;align-self:start}
+#board b{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font:800 clamp(15px,4.3vw,25px)/1 var(--slab)}
+#board i{background:var(--line)}#board .gap{grid-column:1/-1;height:2px;margin:3px 0}
+#board .hit{background:var(--hit);color:var(--hitink)}
+#board .new{background:var(--new);color:var(--newink);box-shadow:0 0 0 2px var(--hitink)}
+.prizes{grid-area:prizes}
+#plist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#plist button{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);padding:8px 1px;display:grid;gap:2px;text-align:center;font-size:13px;line-height:1.2}
+#plist strong{font:800 16px/1.1 var(--slab)}#plist small{font-size:13px;color:var(--dim);font-weight:500}
+#plist .won{background:var(--hit);color:var(--hitink);box-shadow:none}#plist .won small{color:var(--hitink)}
+#plist small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plist button{justify-items:center;grid-template-columns:minmax(0,1fr)}#final{width:100%;margin-top:6px}.hint{margin:6px 0 0;font-size:14px}
+.acts{grid-area:acts;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0 10px}
+#draw{grid-column:1/-1;font:800 23px/1 var(--slab);min-height:58px}
+@media(min-width:640px) and (max-width:899px){main{max-width:clamp(440px,calc(100dvh - 330px),640px)}#board b{font-size:clamp(18px,2.4dvh,25px)}#plist button{font-size:15px}#plist strong{font-size:20px}#ball{width:130px;font-size:64px}.acts{grid-template-columns:2fr 1fr 1fr}#draw{grid-column:auto}}
+#who{display:flex;align-items:center;gap:6px}#home{margin-left:auto}#full{display:flex;align-items:center;gap:8px;padding:8px 11px}#ft{display:none}.acts button{padding-inline:8px}
+@media(min-width:900px),(min-width:600px) and (min-aspect-ratio:4/3){
+main{max-width:none;padding:clamp(8px,2.2dvh,28px) 24px;gap:clamp(8px,1.6dvh,20px) 28px;grid-template-columns:minmax(0,min(60vw,calc((100dvh - 7dvh - 24px)*1.06))) minmax(270px,max(400px,30vw));grid-template-areas:"board head" "board now" "board acts" "board prizes";grid-template-rows:auto auto auto 1fr;justify-content:center}
+h1{font-size:clamp(18px,1.55vw,23px)}.now{gap:16px}
+#ball,#ball.pop{width:clamp(84px,25dvh,330px);font-size:clamp(44px,13dvh,170px)}
+.info p{font-size:clamp(16px,2.5dvh,30px)}
+#last{height:clamp(34px,5dvh,60px)}#last span{width:clamp(34px,5dvh,60px);height:clamp(34px,5dvh,60px);font-size:clamp(16px,2.5dvh,29px)}
+#board{padding:clamp(6px,1.2dvh,14px)}#board b{font-size:clamp(14px,min(2.9vw,4.9dvh),64px)}
+.acts{position:static;padding:0;background:none;grid-template-columns:1fr 1fr}#draw{grid-column:1/-1;min-height:clamp(48px,7dvh,84px);font-size:clamp(20px,3.2dvh,38px)}
+.hint{margin-top:4px}}
+@media(min-width:900px) and (min-height:720px){.now{flex-direction:column;text-align:center;gap:1.4dvh}.info{width:100%}#last{justify-content:center}
+#plist{grid-template-columns:1fr}#plist button{grid-template-columns:minmax(0,1fr) auto auto;justify-items:start;align-items:center;padding:4px 14px;min-height:max(44px,5.4dvh);font-size:clamp(16px,2.3dvh,28px);text-align:left;gap:12px}#plist strong{font-size:clamp(19px,2.8dvh,34px)}#plist small{font-size:clamp(14px,1.7dvh,20px);max-width:9em}}
+@media(max-width:479px),(min-width:600px) and (max-width:1199px) and (min-aspect-ratio:4/3){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:1700px){#ft{display:inline}}
+@media(max-height:430px){.hint{display:none}}
+</style>
+<main>
+<header><h1>Tombola</h1><button class="ghost" id="home" aria-label="Torna a rooMusic" title="Torna a rooMusic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ghost" id="full" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fi" d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span id="ft">Schermo intero</span></button><button class="ghost" id="set" aria-label="Voce" title="Voce"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" stroke-linejoin="round"/></svg></button><button class="ghost" id="who" title="Giocatori"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7.5" r="4"/><path d="M1.5 20c0-4.4 3.200-7 7.500-7s7.500 2.600 7.500 7z"/><circle cx="17.500" cy="8.500" r="3"/><path d="M18 20h4.800c0-3.900-2-6.200-5.300-6.200 1 1.600.5 3.500.5 6.200z"/></svg><span id="cnt"></span></button><button class="ghost" id="edit">Premi <span id="tot"></span></button></header>
+<section class="now"><button id="ball" title="Riascolta il numero" aria-label="Riascolta il numero">?</button><div class="info"><p id="msg" aria-live="polite"></p><div id="last" aria-label="Numeri precedenti"></div></div></section>
+<section id="board" aria-label="Tabellone"></section>
+<section class="prizes"><div id="plist"></div><p class="hint">Tocca un premio per segnare chi lo vince.</p><button class="go" id="final" hidden>Schermata finale</button></section>
+<section class="acts"><button class="go" id="draw">Estrai</button><button class="ghost" id="undo">Annulla ultimo</button><button class="ghost" id="reset">Ricomincia</button></section>
+</main>
+<style>
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+h2{font:800 24px/1.1 var(--slab);margin:0 0 14px}
+dialog .row{display:grid;grid-template-columns:minmax(0,1fr) 44px 92px 44px;gap:6px;align-items:center;margin-bottom:8px}
+dialog .row button{background:var(--line);padding:0;font-size:22px}
+dialog input{width:100%;height:44px;border:2px solid var(--line);border-radius:10px;background:transparent;text-align:center;font-weight:700}
+dialog .big{padding-bottom:12px;border-bottom:2px solid var(--line);margin-bottom:12px;font-weight:700}
+#rest{min-height:46px;margin:10px 0;font-weight:700}
+.end{display:flex;flex-wrap:wrap;gap:8px}.end button{flex:1 1 auto}.flat{background:var(--line);color:var(--ink)}
+</style>
+<dialog id="dlg" aria-labelledby="t1"><h2 id="t1">Montepremi in euro</h2><div id="rows"></div><p id="rest" aria-live="polite"></p>
+<div class="end"><button class="flat" id="auto">Dividi in automatico</button><button class="flat" id="no">Annulla</button><button class="go" id="save">Salva</button></div></dialog>
+<style>
+#names{display:grid;gap:8px;margin:12px 0}#names input,#names label{text-align:left}#names div{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center}#names input{padding:0 12px}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#pick button{background:var(--line);flex:1 1 40%;overflow-wrap:anywhere}#pick button[aria-pressed=true]{background:var(--hit);color:var(--hitink)}
+#win{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;padding:0;background:var(--wood) bottom center/auto min(34dvh,300px) repeat-x,var(--stars),var(--sky);color:var(--ink)}
+.stage{position:relative;min-height:100%;display:grid;align-content:center;gap:clamp(10px,2dvh,34px);padding:clamp(30px,6dvh,90px) max(16px,5vw);overflow:hidden}
+.stage>div{position:relative}
+.stage i{position:absolute;width:clamp(9px,1.4vmax,22px);aspect-ratio:.6;border-radius:2px;animation:fall 1.4s cubic-bezier(.2,.7,.3,1) backwards}@keyframes fall{from{translate:0 -110dvh;rotate:500deg}}
+.hero{text-align:center}.hero h2{font-size:clamp(26px,5dvh,58px);color:var(--title);margin:0 0 8px}
+#wn{font:800 clamp(40px,min(13vw,12.5dvh),170px)/1.02 var(--slab);margin:0;overflow-wrap:anywhere}#wn.mid{font-size:clamp(34px,min(8vw,10dvh),110px)}#wn.long{font-size:clamp(26px,min(5vw,7dvh),72px)}
+#wa{font-weight:700;font-size:clamp(20px,4dvh,44px);margin:10px 0 0}
+.santa{display:flex;align-items:center;justify-content:center;gap:20px}
+#sb{flex:none;background:none;padding:0;border-radius:16px;height:clamp(92px,13.5dvh,180px)}#sb svg{display:block;height:100%;width:auto}
+.arm{transform-origin:92px 90px;animation:ciao .7s ease-in-out 9 alternate}@keyframes ciao{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+#sm{position:relative;text-wrap:balance;margin:0;max-width:22em;background:var(--new);color:var(--newink);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(17px,2.7dvh,32px);line-height:1.25;overflow-wrap:anywhere}#sm::before{content:"";position:absolute;right:100%;top:50%;margin-top:-9px;border:9px solid transparent;border-right:12px solid var(--new);border-left:0}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px clamp(16px,3vw,48px);width:min(1200px,100%);margin:auto}
+.recap section{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px}.recap h3{margin:0 0 6px;font-size:clamp(17px,2.4dvh,28px)}
+.recap p{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:7px;margin:0;padding:clamp(3px,.7dvh,7px) 0;border-top:1px solid var(--line);font-size:clamp(16px,2.3dvh,27px);overflow-wrap:anywhere}.recap .two p{grid-template-columns:minmax(0,1fr) auto}
+.recap strong{white-space:nowrap}.stage .end{justify-content:center}.stage .end button{flex:0 1 auto;min-height:clamp(46px,6dvh,68px)}
+@media(max-height:640px) and (min-aspect-ratio:4/3){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"h r" "s r" "e r";align-content:center;padding:10px max(16px,3vw);gap:clamp(8px,2.4dvh,20px) 24px}.stage i{display:none}
+.hero{grid-area:h}.santa{grid-area:s;gap:16px}.recap{grid-area:r;grid-template-columns:1fr;gap:10px;align-content:center}.stage .end{grid-area:e;flex-wrap:nowrap}.stage .end button{padding-inline:10px;min-height:44px}
+.hero h2{font-size:clamp(20px,6dvh,36px);margin:0}#wn{font-size:clamp(34px,min(7vw,15dvh),84px)}#wn.mid{font-size:clamp(26px,min(4.6vw,10dvh),56px)}#wn.long{font-size:clamp(20px,min(3.2vw,7dvh),38px)}#wa{margin:2px 0 0;font-size:clamp(17px,5dvh,28px)}
+#sb{height:clamp(84px,27dvh,150px)}#sm{font-size:clamp(16px,4.4dvh,24px);padding:8px 12px}
+.recap section{padding:8px 14px}.recap h3{font-size:16px;margin:0 0 3px}.recap p{padding:clamp(1px,.6dvh,5px) 0;font-size:clamp(15px,3.4dvh,19px);line-height:1.35}}
+</style>
+<style>
+#sd select{width:100%;min-height:46px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:0 10px;margin:4px 0 10px}#sd label{font-weight:700}#vs{margin:0 0 12px;font-size:15px;color:var(--dim)}#sd .sw{display:flex;align-items:center;gap:10px;min-height:44px}#sd .sw input{width:24px;height:24px;accent-color:var(--hit)}
+</style>
+<dialog id="sd" aria-labelledby="t5"><h2 id="t5">Voce</h2><label class="sw"><input type="checkbox" id="von"> Leggi i numeri ad alta voce</label><label for="vsel">Voce</label><select id="vsel"></select><p id="vs" aria-live="polite"></p><div class="end"><button class="flat" id="vt">Prova la voce</button><button class="go" id="sx">Chiudi</button></div></dialog>
+<dialog id="pd" aria-labelledby="t3"><h2 id="t3">Giocatori</h2><div class="row"><label for="pn">Quanti siete</label><button id="pm" aria-label="Un giocatore in meno">−</button><input id="pn" inputmode="numeric" autocomplete="off"><button id="pp" aria-label="Un giocatore in più">+</button></div><div id="names"></div><div class="end"><button class="flat" id="px">Annulla</button><button class="go" id="ps">Salva</button></div></dialog>
+<dialog id="wd" aria-labelledby="t4"><h2 id="t4"></h2><p id="wh"></p><div id="pick"></div><div class="end"><button class="flat" id="wx">Annulla</button><button class="flat" id="wu">Non ancora vinto</button><button class="flat" id="wg">Inserisci i giocatori</button><button class="go" id="ws">Conferma</button></div></dialog>
+<dialog id="win" aria-labelledby="wt"><div class="stage" id="stage"><div class="hero"><h2 id="wt">Tombola!</h2><p id="wn"></p><p id="wa"></p></div><div class="santa"><button id="sb" title="Riascolta gli auguri" aria-label="Riascolta gli auguri di Babbo Natale"><svg viewBox="0 0 130 140" aria-hidden="true">
+<ellipse cx="62" cy="134" rx="44" ry="5" fill="#0002"/>
+<path d="M44 116h16v14H36c0-6 3-9 8-10zM66 116h16v4c5 1 8 4 8 10H66z" fill="#2b2b33"/>
+<path d="M28 116c-4-30 8-50 35-50s39 20 35 50c-20 7-50 7-70 0z" fill="#d42b35"/><path d="M78 69c14 7 22 24 20 47-6 2-12 3.500-18 4.300 5-20 5-38-2-51.300z" fill="#a81f2a"/>
+<path d="M27 104c22 7 50 7 72 0v11c-22 7-50 7-72 0z" fill="#2b2b33"/><rect x="53" y="103" width="20" height="15" rx="3" fill="#f3c244"/><rect x="58" y="107.500" width="10" height="6" rx="1" fill="#2b2b33"/>
+<path d="M34 78c-12 6-17 16-16 26l12 1c0-9 4-15 10-19z" fill="#d42b35"/><circle cx="24" cy="107" r="7.500" fill="#2f7d4f"/>
+<g class="arm"><path d="M88 84c8-6 14-15 16-27l12 4c-2 15-10 28-22 36z" fill="#d42b35"/><path d="M102 60l3-8 14 5-3 8z" fill="#fff"/><path d="M104 51c-3-9 1-17 7-17 7 0 11 8 8 21z" fill="#2f7d4f"/><circle cx="104" cy="45" r="4" fill="#2f7d4f"/></g>
+<circle cx="63" cy="48" r="23" fill="#f6c9a4"/>
+<path d="M38 46c1 9 3 11 8 11 5 1 9-4 17-4s12 5 17 4c5 0 7-2 8-11 7 26-6 47-25 50-19-3-32-24-25-50z" fill="#fff"/><path d="M80 57c5 0 7-2 8-11 7 26-6 47-25 50 13-9 19-22 17-39z" fill="#e3e6ee"/>
+<path d="M54 66c4 8 14 8 18 0z" fill="#a83a3a"/><path d="M63 60c-5-5-15-4-19 3 7 4 15 3 19-1 4 4 12 5 19 1-4-7-14-8-19-3z" fill="#fff" stroke="#d9dde8"/>
+<circle cx="54" cy="46" r="2.800" fill="#2b2b33"/><circle cx="72" cy="46" r="2.800" fill="#2b2b33"/><circle cx="63" cy="53" r="5" fill="#e98b75"/><path d="M49 40q5-4 9 0M68 40q5-4 9 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M39 35C41 14 56 5 72 9c13 3 23 13 25 27l-7 2c-3-7-7-10-12-11l9 9z" fill="#d42b35"/><circle cx="95" cy="41" r="7" fill="#fff"/>
+<rect x="35" y="29" width="56" height="12" rx="6" fill="#fff"/></svg></button><p id="sm"></p></div><div class="recap"><section><h3>I premi</h3><div id="r1"></div></section><section class="two" id="r2s"><h3>Totale per giocatore</h3><div id="r2"></div></section></div><div class="end"><button class="flat" id="wb">Torna al tabellone</button><button class="go" id="wr">Nuova partita</button></div></div></dialog>
+<dialog id="ask" aria-labelledby="t2"><h2 id="t2">Ricominciare la partita?</h2><p>Il tabellone e i premi vinti si azzerano. Giocatori e montepremi restano.</p><div class="end"><button class="flat" id="stay">Continua a giocare</button><button class="go" id="yes">Ricomincia</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),N=['Ambo','Terno','Quaterna','Cinquina','Tombola'],BASE=[10,16,20,24,30],KEY='tombola-v1';
+let S={out:[],won:{},budget:5000,am:[500,800,1000,1200,1500],pl:[]},D=null,P=null,W=null,busy=false; // importi in centesimi
+const eur=c=>(c/100).toLocaleString('it-IT',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2,useGrouping:false});
+const cents=t=>{const s=String(t).trim().replace(',','.');return /^\d{1,6}(\.\d{0,2})?$/.test(s)?Math.round(s*100):null};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+// divide il budget secondo i pesi, a cifre tonde; il resto va alla tombola
+function split(b,w){const st=b>=2000?100:b>=1000?50:b>=100?10:1,t=sum(w)||1;
+ for(const f of[Math.round,Math.floor]){const a=w.slice(0,4).map(x=>f(b*x/t/st)*st),r=b-sum(a);if(r>=0)return[...a,r]}}
+function pick(){const left=[];for(let i=1;i<=90;i++)if(!S.out.includes(i))left.push(i);
+ const m=Math.floor(2**32/left.length)*left.length,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=m);return left[u[0]%left.length]}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const valid=s=>s&&Array.isArray(s.out)&&Array.isArray(s.am)&&s.am.length===5&&s.won&&s.budget>=0;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const name=i=>S.pl[i]||'Giocatore '+(i+1);
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+// salvataggi precedenti: premi segnati senza nome, nessun giocatore
+function tidy(){if(!Array.isArray(S.pl))S.pl=[];for(const k in S.won)S.won[k]=Array.isArray(S.won[k])?S.won[k].filter(i=>i<S.pl.length):[]}
+// quote al centesimo: i centesimi che avanzano vanno ai primi
+const shares=(c,n)=>Array.from({length:n},(_,i)=>Math.floor(c/n)+(i<c%n?1:0));
+let h='';for(let r=0;r<9;r++){if(r&&r%3===0)h+='<i class="gap"></i>';for(let c=1;c<=10;c++){if(c===6)h+='<i></i>';h+=`<b id="n${r*10+c}">${r*10+c}</b>`}}$('board').innerHTML=h;
+function paint(){const k=S.out.length,l=S.out[k-1];
+ for(let i=1;i<=90;i++){const e=$('n'+i);e.className=i===l?'new':S.out.includes(i)?'hit':'';if(S.out.includes(i))e.setAttribute('aria-label',i+' uscito');else e.removeAttribute('aria-label')}
+ $('ball').textContent=l||'?';
+ $('msg').textContent=!k?'Pronti? Premi Estrai':k===90?`È uscito il ${l}. Numeri finiti`:`È uscito il ${l}. Ne restano ${90-k}`;
+ $('last').innerHTML=S.out.slice(0,-1).slice(-6).reverse().map(n=>`<span>${n}</span>`).join('');
+ $('tot').textContent=eur(S.budget)+' €';
+ $('plist').innerHTML=N.map((n,i)=>`<button data-i="${i}" aria-pressed="${i in S.won}" class="${i in S.won?'won':''}"><span>${n}</span><strong>${eur(S.am[i])} €</strong><small>${i in S.won?esc(join(S.won[i].map(name)))||'Vinto':'In palio'}</small></button>`).join('');
+ $('cnt').textContent=S.pl.length;$('who').setAttribute('aria-label','Giocatori: '+S.pl.length);$('final').hidden=!(4 in S.won);document.querySelector('.hint').hidden=4 in S.won;
+ lock()}
+function lock(){$('draw').disabled=busy||S.out.length===90;$('undo').disabled=$('reset').disabled=busy||!S.out.length&&!Object.keys(S.won).length;if(!S.out.length)$('undo').disabled=true}
+function draw(){if(busy||S.out.length===90)return;prime();const n=pick();
+ const end=()=>{busy=false;S.out.push(n);store();paint();if(O.on)say(word(n));$('ball').classList.add('pop')};
+ $('ball').classList.remove('pop');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();
+ busy=true;lock();let t=0;const iv=setInterval(()=>{if(++t>9){clearInterval(iv);end()}else $('ball').textContent=1+Math.floor(Math.random()*90)},65)}
+$('draw').onclick=draw;
+$('undo').onclick=()=>{S.out.pop();store();paint()};
+$('reset').onclick=()=>$('ask').showModal();$('stay').onclick=()=>$('ask').close();
+$('yes').onclick=()=>{S.out=[];S.won={};store();paint();$('ask').close()};
+$('plist').onclick=e=>{const b=e.target.closest('button');if(b)openW(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!document.querySelector('dialog[open]')&&!e.target.closest('button,input')){e.preventDefault();draw()}});
+// voce
+let O={on:true,v:'auto'};try{O={...O,...JSON.parse(localStorage.getItem('tombola-opz')||'{}')}}catch{}
+const keep=()=>{try{localStorage.setItem('tombola-opz',JSON.stringify(O))}catch{}};
+const SY=self.speechSynthesis,FEM=/alice|federica|elsa|isabella|paola|emma|chiara|bianca|carla|google|female|femmin|flo|sandy|shelley|grandma|fiamma|imelda|irma|palmira|pierina/i,MAS=/cosimo|diego|luca|giuseppe|benigno|calimero|cataldo|gianni|lisandro|rinaldo|marcello|giorgio|matteo|eddy|reed|rocko|grandpa|\bmale|maschi/i;
+let ut=null,primed=false;
+const rank=v=>MAS.test(v.name)?2:FEM.test(v.name)?0:1;
+const devs=()=>{try{return(SY?.getVoices()||[]).filter(v=>/^it/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b))}catch{return[]}};
+// automatica: prima una voce femminile del dispositivo
+function which(){const d=devs();
+ if(O.v.startsWith('d:')){const v=d.find(v=>v.voiceURI===O.v.slice(2));if(v)return{d:v}}
+ return d[0]?{d:d[0]}:null}
+function voices(){const o=[['auto','Automatica'],...devs().map(v=>['d:'+v.voiceURI,v.name+(rank(v)===2?' (maschile)':'')])];
+ $('vsel').innerHTML=o.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
+ $('vsel').value=o.some(x=>x[0]===O.v)?O.v:'auto';const w=which();
+ $('vs').textContent=!w?'Su questo dispositivo non trovo una voce italiana.':'In uso: '+w.d.name}
+const U=['','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove'],DE=['','','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
+const word=n=>{if(n<20)return U[n];const u=n%10,d=DE[n/10|0];return(u===1||u===8?d.slice(0,-1):d)+(u===3?'tré':U[u])};
+// babbo: true = voce maschile se c'è, altrimenti la solita ma più bassa
+function say(t,babbo){let w=which();if(!w)return;const m=babbo&&devs().find(v=>rank(v)===2);if(m)w={d:m};
+ try{SY.cancel();const u=ut=new SpeechSynthesisUtterance(t);u.voice=w.d;u.lang='it-IT';u.rate=.9;if(babbo)u.pitch=m?.8:.55;SY.speak(u)}catch{}}
+// alcuni telefoni accettano la voce solo se parte da un tocco
+function prime(){if(primed||!O.on||!SY)return;primed=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.speak(u)}catch{}}
+function hush(){try{SY?.cancel()}catch{}ut=null}
+const last=()=>S.out[S.out.length-1];
+$('set').onclick=()=>{$('von').checked=O.on;voices();$('sd').showModal()};$('sx').onclick=()=>$('sd').close();
+$('von').onchange=()=>{O.on=$('von').checked;keep()};
+$('vsel').onchange=()=>{O.v=$('vsel').value;keep();voices();say(word(last()||90))};
+$('vt').onclick=()=>say(word(last()||90));
+$('ball').onclick=()=>{if(last()&&!busy)say(word(last()))};
+SY?.addEventListener?.('voiceschanged',()=>{if($('sd').open)voices()});
+// si apre in una scheda sua, così rooMusic resta com'era: tornando si chiude questa
+$('home').onclick=()=>{hush();window.close();setTimeout(()=>{location.href='./?app'},250)};
+// giocatori
+function names(){$('pn').value=P.length;$('names').innerHTML=P.map((n,i)=>`<div><label for="g${i}">${i+1}</label><input id="g${i}" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Nome" aria-label="Nome del giocatore ${i+1}" value="${esc(n)}"></div>`).join('')}
+function count(n){n=Math.max(0,Math.min(60,n));while(P.length<n)P.push('');P.length=n;names()}
+function openP(){P=[...S.pl];names();$('pd').showModal()}
+$('who').onclick=openP;$('px').onclick=()=>$('pd').close();
+$('pm').onclick=()=>count(P.length-1);$('pp').onclick=()=>{count(P.length+1);$('g'+(P.length-1))?.focus()};
+$('pn').onchange=()=>count(parseInt($('pn').value)||0);
+$('names').oninput=e=>P[+e.target.id.slice(1)]=e.target.value;
+$('names').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();($('g'+(+e.target.id.slice(1)+1))||$('ps')).focus()}};
+$('ps').onclick=()=>{S.pl=P.map(n=>n.trim());tidy();store();paint();$('pd').close();if(W)openW(W.i)};
+$('pd').onclose=()=>{if(!$('wd').open)W=null};
+// vincita di un premio
+function openW(i){W={i,s:new Set(S.won[i]||[])};$('t4').textContent='Chi ha fatto '+N[i].toLowerCase()+'?';
+ $('pick').innerHTML=S.pl.map((_,k)=>`<button data-k="${k}">${esc(name(k))}</button>`).join('');$('wu').hidden=!(i in S.won);$('wg').hidden=S.pl.length>0;paintW();$('wd').showModal()}
+function paintW(){const n=W.s.size,c=S.am[W.i];for(const b of $('pick').children)b.setAttribute('aria-pressed',W.s.has(+b.dataset.k));
+ $('wh').textContent=!S.pl.length?'Non ci sono ancora giocatori. Puoi inserirli ora o confermare senza nome.':n>1?`${eur(c)} € divisi fra ${n}: ${c%n?'circa ':''}${eur(Math.floor(c/n))} € a testa.`:`Premio di ${eur(c)} €. Se hanno vinto in più di uno, toccali tutti.`;
+ $('ws').disabled=S.pl.length>0&&!n}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;W.s.has(k)?W.s.delete(k):W.s.add(k);paintW()};
+$('wx').onclick=()=>$('wd').close();$('wd').oncancel=()=>{W=null};
+$('wu').onclick=()=>{delete S.won[W.i];store();paint();$('wd').close();W=null};
+$('wg').onclick=()=>{$('wd').close();openP()};
+$('ws').onclick=()=>{const i=W.i;S.won[i]=[...W.s].sort((a,b)=>a-b);W=null;store();paint();$('wd').close();if(i===4)openF()};
+// schermata finale
+let G='';$('sb').onclick=()=>say(G,true);$('win').onclose=hush;
+function openF(){const w=S.won[4]||[],c=S.am[4],t=w.length?join(w.map(name)):'Abbiamo un vincitore',tot={};
+ $('wn').textContent=t;$('wn').className=t.length>24?'long':t.length>10?'mid':'';
+ $('wa').textContent=w.length>1?`vincono ${eur(c)} €, da dividere in ${w.length}`:w.length?`vince ${eur(c)} €`:`Premio di ${eur(c)} €`;
+ $('r1').innerHTML=N.map((n,i)=>{const a=S.won[i];if(a)shares(S.am[i],a.length).forEach((x,k)=>tot[a[k]]=(tot[a[k]]||0)+x);return`<p><span>${n}</span><span>${a?esc(join(a.map(name)))||'Vinto':'Non vinto'}</span><strong>${eur(S.am[i])} €</strong></p>`}).join('');
+ const who=w.length?', '+t:'',v=w.length>1?'avete vinto':'hai vinto';$('sm').textContent=`Auguri${who}, ${v}! Oh\u00a0oh\u00a0oh!!!`;G=`Auguri${who}, ${v}! Oh, oh, oh!`;if(O.on)say(G,true);
+ const l=Object.entries(tot).sort((a,b)=>b[1]-a[1]);$('r2s').hidden=!l.length;$('r2').innerHTML=l.map(([k,x])=>`<p><span>${esc(name(+k))}</span><strong>${eur(x)} €</strong></p>`).join('');
+ $('stage').querySelectorAll('i').forEach(e=>e.remove());
+ $('stage').insertAdjacentHTML('afterbegin',Array.from({length:44},(_,i)=>`<i style="left:${(i*37%100)}%;${i%2?'top':'bottom'}:${(i*7%20)/3}%;rotate:${i*47%180}deg;background:${['#e6cf9c','#a23c42','#f1e8d6'][i%3]};animation-delay:${i%9*.08}s"></i>`).join(''));
+ if(!$('win').open)$('win').showModal();$('win').scrollTop=0;$('wb').focus({preventScroll:true})}
+$('final').onclick=openF;$('wb').onclick=()=>$('win').close();$('wr').onclick=()=>{$('win').close();$('ask').showModal()};
+// schermo intero
+const R=document.documentElement,go=R.requestFullscreen||R.webkitRequestFullscreen,isF=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(!go)$('full').hidden=true;
+$('full').onclick=async()=>{try{isF()?await(document.exitFullscreen||document.webkitExitFullscreen).call(document):await go.call(R)}catch{$('msg').textContent='Qui lo schermo intero è bloccato: apri la pagina nel browser'}};
+for(const v of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(v,()=>{const on=isF(),t=on?'Esci':'Schermo intero';$('ft').textContent=t;$('full').ariaLabel=$('full').title=on?'Esci da schermo intero':t;$('fi').setAttribute('d',on?'M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6':'M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6')});
+// finestra montepremi
+const row=(n,id,c)=>`<div class="row ${c}"><label for="${id}">${n}</label><button data-f="${id}" data-d="-1" aria-label="Meno ${n}">−</button><input id="${id}" inputmode="decimal" autocomplete="off"><button data-f="${id}" data-d="1" aria-label="Più ${n}">+</button></div>`;
+$('rows').innerHTML=row('Totale','fb','big')+N.map((n,i)=>row(n,'f'+i,'')).join('');
+const F=N.map((_,i)=>$('f'+i));
+function check(){const b=cents($('fb').value),a=F.map(f=>cents(f.value)),bad=b===null||a.includes(null),r=bad?0:b-sum(a);
+ $('rest').textContent=bad?'Scrivi gli importi solo con le cifre, per esempio 12,50.':r>0?`Restano ${eur(r)} € da assegnare.`:r<0?`Hai superato il totale di ${eur(-r)} €.`:'Tutto il montepremi è assegnato.';
+ $('save').disabled=bad||r!==0}
+function fill(a){a.forEach((c,i)=>F[i].value=eur(c));check()}
+function changed(f){if(f.id==='fb'){const b=cents(f.value);if(b===null)return check();fill(split(b,D.w))}
+ else{const a=F.map(x=>cents(x.value));if(!a.includes(null)&&sum(a))D.w=a;check()}}
+function open(){D={w:sum(S.am)?[...S.am]:BASE};$('fb').value=eur(S.budget);fill(S.am);$('dlg').showModal()}
+$('edit').onclick=open;$('no').onclick=()=>$('dlg').close();
+$('rows').oninput=e=>changed(e.target);
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=$(b.dataset.f);f.value=eur(Math.max(0,(cents(f.value)||0)+b.dataset.d*100));changed(f)};
+$('auto').onclick=()=>{const b=cents($('fb').value);if(b===null)return check();D.w=BASE;fill(split(b,BASE))};
+$('save').onclick=()=>{S.budget=cents($('fb').value);S.am=F.map(f=>cents(f.value));store();paint();$('dlg').close()};
+function start(d){if(valid(d?.S))S=d.S;else try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch{}
+ tidy();paint();if(d?.p){openP();P=d.p;names()}if(d?.f){open();[$('fb'),...F].forEach((e,i)=>e.value=d.f[i]);check()}}
+start();
+}
+</script></body></html>
