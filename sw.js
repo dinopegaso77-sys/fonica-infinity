@@ -1,5 +1,5 @@
 // rooMusic: tiene l'app disponibile anche senza internet (le funzioni online restano online)
-const C='roomusic-v2',LIB='purevoltage-lib'; /* LIB tiene il vecchio nome: così le librerie già scaricate restano */
+const C='roomusic-v3',LIB='purevoltage-lib'; /* LIB tiene il vecchio nome: così le librerie già scaricate restano */
 /* motore degli amplificatori e altre librerie prese da internet: si salvano, così la Sala prove suona anche senza connessione */
 const LIBHOST=/(^|\.)(cdn\.jsdelivr\.net|esm\.sh)$/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./rm-text.woff2','./rm-text-italic.woff2','./feste.js','./tombola.html','./gira.html'])));self.skipWaiting()});
