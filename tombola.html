@@ -181,9 +181,9 @@ function paint(){const k=S.out.length,l=S.out[k-1];
  lock()}
 function lock(){$('draw').disabled=busy||S.out.length===90;$('undo').disabled=$('reset').disabled=busy||!S.out.length&&!Object.keys(S.won).length;if(!S.out.length)$('undo').disabled=true}
 function draw(){if(busy||S.out.length===90)return;prime();const n=pick();
- const end=()=>{busy=false;S.out.push(n);store();paint();if(O.on)say(word(n));$('ball').classList.add('pop')};
+ const end=()=>{busy=false;S.out.push(n);store();paint();try{RA?.suspend?.()}catch{}if(O.on)say(word(n));$('ball').classList.add('pop')};
  $('ball').classList.remove('pop');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();
- busy=true;lock();$('ball').classList.add('roll');let t=0;const iv=setInterval(()=>{if(++t>20){clearInterval(iv);$('ball').classList.remove('roll');end()}else{$('bn').textContent=1+Math.floor(Math.random()*90);if(t%2)rollTick()}},90)}
+ busy=true;lock();try{RA=RA||new(self.AudioContext||self.webkitAudioContext)();RA.resume?.()}catch{}$('ball').classList.add('roll');let t=0;const iv=setInterval(()=>{if(++t>20){clearInterval(iv);$('ball').classList.remove('roll');end()}else{$('bn').textContent=1+Math.floor(Math.random()*90);if(t%2)rollTick()}},90)}
 // piccolo rumore della pallina che rotola nell'urna
 let RA=null;function rollTick(){try{if(!O.on&&O.a===false)return;RA=RA||new(self.AudioContext||self.webkitAudioContext)();const n=RA.createBufferSource(),b=RA.createBuffer(1,RA.sampleRate*.04,RA.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);const g=RA.createGain(),f=RA.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;g.gain.value=.12;n.buffer=b;n.connect(f).connect(g).connect(RA.destination);n.start()}catch{}}
 $('draw').onclick=draw;
@@ -211,9 +211,11 @@ const U=['','uno','due','tre','quattro','cinque','sei','sette','otto','nove','di
 const word=n=>{if(n<20)return U[n];const u=n%10,d=DE[n/10|0];return(u===1||u===8?d.slice(0,-1):d)+(u===3?'tré':U[u])};
 // babbo: true = voce maschile se c'è, altrimenti la solita ma più bassa
 function say(t,babbo){let w=which();if(!w)return;const m=babbo&&devs().find(v=>rank(v)===2);if(m)w={d:m};
- try{SY.cancel();const u=ut=new SpeechSynthesisUtterance(t);u.voice=w.d;u.lang='it-IT';u.rate=.9;if(babbo)u.pitch=m?.8:.55;SY.speak(u)}catch{}}
+ try{if(SY.speaking||SY.pending)SY.cancel();SY.resume?.();const u=ut=new SpeechSynthesisUtterance(t);u.voice=w.d;u.lang='it-IT';u.rate=.9;if(babbo)u.pitch=m?.8:.55;let ok=false;u.onstart=()=>ok=true;SY.speak(u);
+  /* se la voce non parte (succede su alcuni telefoni), riprova una volta */
+  setTimeout(()=>{if(ok||ut!==u)return;try{SY.cancel();SY.resume?.();const v=ut=new SpeechSynthesisUtterance(t);v.voice=u.voice;v.lang=u.lang;v.rate=u.rate;v.pitch=u.pitch;setTimeout(()=>SY.speak(v),120)}catch{}},1500)}catch{}}
 // alcuni telefoni accettano la voce solo se parte da un tocco
-function prime(){if(primed||!O.on||!SY)return;primed=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.speak(u)}catch{}}
+function prime(){if(!O.on||!SY)return;primed=true;try{SY.resume?.();const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.speak(u)}catch{}}
 function hush(){try{SY?.cancel()}catch{}ut=null}
 const last=()=>S.out[S.out.length-1];
 $('set').onclick=()=>{$('von').checked=O.on;voices();$('sd').showModal()};$('sx').onclick=()=>$('sd').close();
