@@ -17,8 +17,10 @@ Compare l'icona di rooMusic come una vera app.
 | `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | icona e installazione |
 | `rm-*.svg`, `rm-share.jpg`, `rm-text*.woff2` | logo, immagine quadrata per i link condivisi, caratteri |
 | `intro-roomusic-chiaro.mp4`, `intro-roomusic-scuro.mp4` | animazione di apertura |
-| `tombola.html`, `feste.js` | tombola di Natale; il pulsante e il banner si accendono da soli dal 21 dicembre al 7 gennaio |
-| `gira.html` | gioco «Gira e indovina»: il pulsante lo vede solo chi è entrato come amministratore |
+| `tombola.html` | gioco della tombola (Menu → Giochi) |
+| `giungla.html` | gioco «Giungla delle Sfide» (Menu → Giochi) |
+| `feste.js` | banner di auguri: si accende da solo dal 21 dicembre al 7 gennaio |
+| `gira.html` | gioco «Gira e indovina» (Menu → Giochi) |
 | `presentazione.html` | pagina che presenta l'app |
 | `CNAME` | lo crea GitHub quando imposti il dominio: dice di pubblicare il sito su roomusic.it |
 | `robots.txt`, `sitemap.xml` | aiutano Google a trovare e mostrare il sito |

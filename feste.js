@@ -1,5 +1,5 @@
-/* rooMusic, regalo di Natale: pulsante e banner della tombola.
-   Si accendono da soli ogni anno dal 21 dicembre al 7 gennaio compresi, secondo la data del dispositivo. */
+/* rooMusic, auguri delle feste: piccolo banner che si accende da solo ogni anno dal 21 dicembre al 7 gennaio compresi,
+   secondo la data del dispositivo. I giochi stanno nel Menu, alla voce Giochi, tutto l'anno. */
 (function(){
   var KEY='rm_festeBanner',d=document;
   function anno(){var t=new Date(),m=t.getMonth()+1,g=t.getDate();return m===12&&g>=21?t.getFullYear():m===1&&g<=7?t.getFullYear()-1:0}
@@ -26,13 +26,13 @@
   window.rmPillsUpd=function(){var w=window.rmPills();if(!w)return;var on=[].some.call(w.children,function(c){return!c.hidden});w.parentNode.classList.toggle('feste',on)};
   var st0=d.createElement('style');st0.textContent=CSS;d.head.appendChild(st0);
   function agg(){var a=anno(),h=d.querySelector('.hlogo');
-    if(a&&!pill){pill=link('Tombola');var w=window.rmPills();if(w)w.insertBefore(pill,w.firstChild);
+    if(a&&!ban){
       ban=d.createElement('aside');ban.id='rmFeste';ban.setAttribute('aria-label','Regalo di Natale di rooMusic');
-      ban.innerHTML=scena()+'<div><p><b class="t">Un regalo per le feste</b>rooMusic ti regala la tombola interattiva: estrae e legge i numeri, tiene i premi e festeggia chi vince. A tutti un felice Natale e un buon anno nuovo!</p></div><button type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      ban.innerHTML=scena()+'<div><p><b class="t">Un regalo per le feste</b>rooMusic ti regala i giochi per le feste: la tombola interattiva, Gira e indovina e la Giungla delle Sfide. Li trovi sempre nel Menu, alla voce Giochi. A tutti un felice Natale e un buon anno nuovo!</p></div><button type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       ban.querySelector('div').appendChild(link('Gioca alla tombola'));
       ban.querySelector('button').onclick=function(){ban.hidden=true;try{localStorage.setItem(KEY,String(anno()))}catch(e){}};
       ban.hidden=true;d.body.appendChild(ban)}
-    window.rmPillsUpd();if(!pill)return;pill.hidden=!a;window.rmPillsUpd();
+    if(!ban)return;
     if(!a)ban.hidden=true;else if(!chiuso(a)&&!ban.dataset.visto){ban.dataset.visto=1;ban.hidden=false}else if(chiuso(a))ban.hidden=true}
   agg();setInterval(agg,60000);d.addEventListener('visibilitychange',function(){if(!d.hidden)agg()});
 })();
