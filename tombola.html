@@ -210,10 +210,10 @@ function voices(){const o=[['auto','Automatica'],...devs().map(v=>['d:'+v.voiceU
 const U=['','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove'],DE=['','','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
 const word=n=>{if(n<20)return U[n];const u=n%10,d=DE[n/10|0];return(u===1||u===8?d.slice(0,-1):d)+(u===3?'tré':U[u])};
 // babbo: true = voce maschile se c'è, altrimenti la solita ma più bassa
-function say(t,babbo){let w=which();if(!w)return;const m=babbo&&devs().find(v=>rank(v)===2);if(m)w={d:m};
- try{if(SY.speaking||SY.pending)SY.cancel();SY.resume?.();const u=ut=new SpeechSynthesisUtterance(t);u.voice=w.d;u.lang='it-IT';u.rate=.9;if(babbo)u.pitch=m?.8:.55;let ok=false;u.onstart=()=>ok=true;SY.speak(u);
+function say(t,babbo,q){let w=which();if(!w)return;const m=babbo&&devs().find(v=>rank(v)===2);if(m)w={d:m};
+ try{if(!q&&(SY.speaking||SY.pending))SY.cancel();SY.resume?.();const u=ut=new SpeechSynthesisUtterance(t);u.voice=w.d;u.lang='it-IT';u.rate=.9;if(babbo)u.pitch=m?.8:.55;let ok=false;u.onstart=()=>ok=true;SY.speak(u);if(q)return;
   /* se la voce non parte (succede su alcuni telefoni), riprova una volta */
-  setTimeout(()=>{if(ok||ut!==u)return;try{SY.cancel();SY.resume?.();const v=ut=new SpeechSynthesisUtterance(t);v.voice=u.voice;v.lang=u.lang;v.rate=u.rate;v.pitch=u.pitch;setTimeout(()=>SY.speak(v),120)}catch{}},1500)}catch{}}
+  setTimeout(()=>{if(ok||ut!==u||SY.speaking)return;try{SY.cancel();SY.resume?.();const v=ut=new SpeechSynthesisUtterance(t);v.voice=u.voice;v.lang=u.lang;v.rate=u.rate;v.pitch=u.pitch;setTimeout(()=>SY.speak(v),120)}catch{}},1500)}catch{}}
 // alcuni telefoni accettano la voce solo se parte da un tocco
 function prime(){if(!O.on||!SY)return;primed=true;try{SY.resume?.();const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.speak(u)}catch{}}
 function hush(){try{SY?.cancel()}catch{}ut=null}
@@ -249,19 +249,25 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b
 $('wx').onclick=()=>$('wd').close();$('wd').oncancel=()=>{W=null};
 $('wu').onclick=()=>{delete S.won[W.i];store();paint();$('wd').close();W=null};
 $('wg').onclick=()=>{$('wd').close();openP()};
-$('ws').onclick=()=>{const i=W.i;S.won[i]=[...W.s].sort((a,b)=>a-b);W=null;store();paint();$('wd').close();if(i===4)openF()};
+// la voce annuncia chi ha vinto il premio e quanto
+const soldi=c=>{const e=Math.floor(c/100),k=c%100;return e&&k?`${e} euro e ${k}`:e?(e===1?'un euro':`${e} euro`):`${k} centesimi`};
+function annuncia(i){if(!O.on)return;const w=S.won[i]||[],p=N[i].toLowerCase(),c=S.am[i];
+ if(!w.length)return say(`${N[i]}! In palio ${soldi(c)}.`);
+ if(w.length===1)return say(`${name(w[0])} ha fatto ${p} e vince ${soldi(c)}!`);
+ const sh=shares(c,w.length);say(`${join(w.map(name))} hanno fatto ${p}`+(sh.every(x=>x===sh[0])?` e vincono ${soldi(sh[0])} a testa!`:` e si dividono ${soldi(c)}!`))}
+$('ws').onclick=()=>{const i=W.i;S.won[i]=[...W.s].sort((a,b)=>a-b);W=null;store();paint();$('wd').close();annuncia(i);if(i===4)openF(true)};
 // schermata finale
 let G='';$('sb').onclick=()=>say(G,true);$('win').onclose=hush;
-function openF(){const w=S.won[4]||[],c=S.am[4],t=w.length?join(w.map(name)):'Abbiamo un vincitore',tot={};
+function openF(q){const w=S.won[4]||[],c=S.am[4],t=w.length?join(w.map(name)):'Abbiamo un vincitore',tot={};
  $('wn').textContent=t;$('wn').className=t.length>24?'long':t.length>10?'mid':'';
  $('wa').textContent=w.length>1?`vincono ${eur(c)} €, da dividere in ${w.length}`:w.length?`vince ${eur(c)} €`:`Premio di ${eur(c)} €`;
  $('r1').innerHTML=N.map((n,i)=>{const a=S.won[i];if(a)shares(S.am[i],a.length).forEach((x,k)=>tot[a[k]]=(tot[a[k]]||0)+x);return`<p><span>${n}</span><span>${a?esc(join(a.map(name)))||'Vinto':'Non vinto'}</span><strong>${eur(S.am[i])} €</strong></p>`}).join('');
- const who=w.length?', '+t:'',v=w.length>1?'avete vinto':'hai vinto';$('sm').textContent=`Auguri${who}, ${v}! Oh\u00a0oh\u00a0oh!!!`;G=`Auguri${who}, ${v}! Oh, oh, oh!`;if(O.on)say(G,true);
+ const who=w.length?', '+t:'',v=w.length>1?'avete vinto':'hai vinto';$('sm').textContent=`Auguri${who}, ${v}! Oh\u00a0oh\u00a0oh!!!`;G=`Auguri${who}, ${v}! Oh, oh, oh!`;if(O.on)say(G,true,q);
  const l=Object.entries(tot).sort((a,b)=>b[1]-a[1]);$('r2s').hidden=!l.length;$('r2').innerHTML=l.map(([k,x])=>`<p><span>${esc(name(+k))}</span><strong>${eur(x)} €</strong></p>`).join('');
  $('stage').querySelectorAll('i').forEach(e=>e.remove());
  $('stage').insertAdjacentHTML('afterbegin',Array.from({length:44},(_,i)=>`<i style="left:${(i*37%100)}%;${i%2?'top':'bottom'}:${(i*7%20)/3}%;rotate:${i*47%180}deg;background:${['#e6cf9c','#a23c42','#f1e8d6'][i%3]};animation-delay:${i%9*.08}s"></i>`).join(''));
  if(!$('win').open)$('win').showModal();$('win').scrollTop=0;$('wb').focus({preventScroll:true})}
-$('final').onclick=openF;$('wb').onclick=()=>$('win').close();$('wr').onclick=()=>{$('win').close();$('ask').showModal()};
+$('final').onclick=()=>openF();$('wb').onclick=()=>$('win').close();$('wr').onclick=()=>{$('win').close();$('ask').showModal()};
 // schermo intero
 const R=document.documentElement,go=R.requestFullscreen||R.webkitRequestFullscreen,isF=()=>document.fullscreenElement||document.webkitFullscreenElement;
 if(!go)$('full').hidden=true;
