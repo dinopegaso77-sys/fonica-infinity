@@ -95,7 +95,7 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
 #fbt.ok{color:#3ddc84}#fbt.ko{color:#ff6b86}
 #fbx{margin:0 0 8px;color:#eadff3}#fbx::before{content:'Lo sapevi? ';font-weight:800;color:var(--gold)}
 .lis{display:inline-flex;align-items:center;gap:6px;color:#ff8f8f;font-weight:800;text-decoration:none}
-#qnext{margin-top:10px;float:right}
+.fbr{display:flex;align-items:center;gap:12px;margin-top:8px}.fbr #fbl{flex:1;min-width:0}#qnext{flex:none;margin-left:auto}
 /* completato, scelta gruppo, maglietta */
 #fx .card,#prize .card,#end .card{text-align:center}
 #fxst{width:100%;max-width:640px;margin:6px auto 12px;display:block}
@@ -113,6 +113,24 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
 .rank{list-style:none;padding:0;margin:12px auto;max-width:420px;text-align:left}
 .rank li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#ffffff0c;margin-bottom:6px;font-weight:800}
 .rank li span{margin-left:auto;color:var(--mut)}
+/* anteprime */
+.pv{display:flex;align-items:center;gap:10px;min-width:0}.pv.no{display:block}
+.pvb{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#ff5a7a;color:#fff;box-shadow:0 3px 0 #9c2240}
+.pv.on .pvb{background:var(--gold);color:#2a1300;box-shadow:0 3px 0 #a85d00}
+.pvm{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}.pvt{font-size:13px;color:#e2d6ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvt .am{color:var(--mut);font-size:11px;margin-left:4px}
+.pvbar{height:5px;border-radius:3px;background:#ffffff1c;overflow:hidden}.pvbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
+#fbl{margin-top:2px}#fbl[hidden]{display:none}
+.sit .sp{grid-row:span 2;grid-column:3;min-width:0;width:auto}.sit .sp .pvm{display:none}.sit .sp.no .lis{display:grid;place-items:center;width:44px;height:44px}
+.sit .sp .lis{font-size:0}.sit .sp .lis .ico{font-size:16px}
+/* albo */
+.alb{list-style:none;padding:0;margin:8px 0}.alb li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#ffffff0c;margin-bottom:6px}
+.alb li:first-child:not(.empty){background:linear-gradient(90deg,#ffc93c33,#ffffff0c)}
+.alb .pos{font:900 18px/1 var(--d);color:var(--gold);width:1.4em;text-align:center}.alb .an{flex:1;font-weight:800;min-width:0}.alb .an small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.alb .tees{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end;max-width:50%}.mt{width:28px;height:26px}
+.alb .empty{color:var(--mut)}
+.albh{list-style:none;padding:0;margin:0;font-size:14px}.albh li{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;padding:6px 10px;border-bottom:1px solid #ffffff12}
+.albh li span:first-child{color:var(--mut)}.albh .w{color:#3ddc84;font-weight:800}
 /* ripasso */
 #study .card{width:min(860px,95vw)}
 #etabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
@@ -135,7 +153,7 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
 @media (max-height:500px) and (min-aspect-ratio:5/6){
  header{padding-top:4px;padding-bottom:4px}main{height:calc(100dvh - 50px)}#recw{width:min(60vh,38vw)}#hint{display:none}#spin{padding:.55em 1.1em}
  .pl{padding:4px 10px 2px}.plh .av{width:24px;height:24px}.pl svg.st{max-height:calc((100dvh - 60px) / var(--n) - 34px)}
- #qd .card{padding:10px 14px;width:min(900px,96vw);max-height:96dvh}#qtx{margin:2px 0 6px;font-size:18px}#opts{gap:6px}#opts button{padding:.4em .7em;font-size:14px}#opts button b{width:22px;height:22px}.qtop{margin-bottom:4px}#fb{margin-top:6px;padding:6px 10px}#fbt{font-size:15px;margin-bottom:2px}#fbx{font-size:13px;margin:0 0 2px}#qnext{margin-top:-28px;padding:.5em 1em}
+ #qd .card{padding:10px 14px;width:min(900px,96vw);max-height:96dvh}#qtx{margin:2px 0 6px;font-size:18px}#opts{gap:6px}#opts button{padding:.4em .7em;font-size:14px}#opts button b{width:22px;height:22px}.qtop{margin-bottom:4px}#fb{margin-top:6px;padding:6px 10px}#fbt{font-size:15px;margin-bottom:2px}#fbx{font-size:13px;margin:0 0 2px}#qnext{padding:.5em 1em}.fbr{margin-top:4px}.pvb{width:36px;height:36px}
 }
 @media (min-width:1700px) and (min-height:950px){.card{width:min(1000px,60vw)}#qd .card{width:min(1150px,64vw)}#qtx{font-size:36px}#opts button{font-size:24px}#fbx{font-size:20px}.bc .bn{font-size:24px}.sit{font-size:19px}}
 </style></head>
@@ -147,6 +165,7 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
  <div id="turn"></div>
  <div class="tools">
   <button class="hb" id="bStudy" title="Ripassa la storia del rock" aria-label="Ripassa"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></button>
+  <button class="hb" id="bAlbo" title="Albo delle magliette" aria-label="Albo delle magliette"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button>
   <button class="hb" id="bSet" title="Giocatori e impostazioni" aria-label="Impostazioni"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="hb" id="bSnd" title="Audio" aria-label="Audio"><svg class="ico on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="ico off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
   <button class="hb" id="bFs" title="Schermo intero" aria-label="Schermo intero"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
@@ -178,8 +197,7 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
  <div class="qtop"><span class="badge" id="qb"></span><span class="who" id="qw"></span><span id="qprog"></span></div>
  <div id="qtx"></div><div id="tbar"><i></i></div>
  <div id="opts"></div>
- <div id="fb"><div id="fbt"></div><p id="fbx"></p><a class="lis" id="fbl" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Ascolta il brano</a>
- <button class="btn p" id="qnext">Avanti</button><div style="clear:both"></div></div>
+ <div id="fb"><div id="fbt"></div><p id="fbx"></p><div class="fbr"><div id="fbl"></div><button class="btn p" id="qnext">Avanti</button></div></div>
 </div></dialog>
 
 <dialog id="fx"><div class="card"><div class="big" id="fxt"></div><p id="fxs" style="margin:0;color:var(--mut)"></p><svg id="fxst" class="st"></svg>
@@ -191,11 +209,17 @@ dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="prr">Risuona il rock</button><button class="btn p" id="prn">Classifica</button></div></div></dialog>
 
 <dialog id="end"><div class="card"><div class="big" id="ent"></div><p id="ens" style="margin:0;color:var(--mut)"></p><ol class="rank" id="enr"></ol>
- <div class="row" style="justify-content:center"><button class="btn" id="enb">Guarda i pentagrammi</button><button class="btn p" id="enn">Nuova partita</button></div></div></dialog>
+ <div class="row" style="justify-content:center"><button class="btn" id="enb">Guarda i pentagrammi</button><button class="btn" id="ena">Albo delle magliette</button><button class="btn p" id="enn">Nuova partita</button></div></div></dialog>
 
 <dialog id="study"><div class="card">
  <button class="hb x" data-close aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
  <h2>I brani che hanno cambiato le epoche</h2><div id="etabs"></div><div id="elist"></div>
+</div></dialog>
+<dialog id="albo"><div class="card">
+ <button class="hb x" data-close aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ <h2>Albo delle magliette</h2><p style="margin:0 0 8px;color:var(--mut)">La classifica di chi ha vinto più magliette nella sfida finale (10 risposte giuste su 10). Resta salvata su questo dispositivo.</p>
+ <ol class="alb" id="albr"></ol><div class="lab">Ultime sfide finali</div><ul class="albh" id="albh"></ul>
+ <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="albz">Azzera l'albo</button></div>
 </div></dialog>
 <div class="conf" id="conf"></div>
 <script>
@@ -215,7 +239,97 @@ const Q=[
 [0,"Quale giovane cantante di «La Bamba» morì nello stesso incidente di Buddy Holly?","Ritchie Valens","Eddie Cochran","Gene Vincent","Bobby Darin","Ritchie Valens aveva solo 17 anni e portò la musica messicana nel rock.","Ritchie Valens La Bamba"],
 [0,"Chi era «il molleggiato», tra i primi rocker italiani?","Adriano Celentano","Domenico Modugno","Little Tony","Gianni Morandi","Celentano iniziò a fine anni '50 ballando il rock'n'roll in modo tutto suo.","Celentano Il tuo bacio è come un rock"],
 [0,"«Jailhouse Rock» (1957) è una canzone e anche un film con:","Elvis Presley","Chuck Berry","Bill Haley","Buddy Holly","La scena del ballo in prigione è una delle più famose della storia del rock.","Elvis Jailhouse Rock"],
-
+[0,"Quale cantante di New Orleans incise «Blueberry Hill» (1956)?","Fats Domino","Little Richard","Ray Charles","Chuck Berry","Fats Domino vendette più dischi di quasi tutti gli artisti degli anni '50.","Fats Domino Blueberry Hill"],
+[0,"Quale disco del 1951 è spesso indicato come uno dei primi rock'n'roll della storia?","«Rocket 88»","«Hound Dog»","«Tutti Frutti»","«Peggy Sue»","Uscì a nome di Jackie Brenston, ma la band era quella di Ike Turner.","Rocket 88 Jackie Brenston"],
+[0,"Quale chitarrista ha dato il nome a un ritmo famoso, il «… beat»?","Bo Diddley","Chuck Berry","Link Wray","Scotty Moore","Il «Bo Diddley beat» si sente ancora oggi in tante canzoni rock.","Bo Diddley Bo Diddley"],
+[0,"Chi era il chitarrista che suonava nei primi dischi di Elvis?","Scotty Moore","Chet Atkins","James Burton","Les Paul","Con il bassista Bill Black formava il trio originale di Elvis.",""],
+[0,"Quale chitarrista e inventore diede il nome a una famosa chitarra Gibson?","Les Paul","Leo Fender","Chet Atkins","Duane Eddy","Fu anche un pioniere della registrazione a più tracce.",""],
+[0,"In che anno nacque la chitarra Gibson Les Paul?","1952","1962","1938","1972","È ancora oggi una delle chitarre preferite dai rocker.",""],
+[0,"Chi fondò la Fender, che creò la Telecaster e la Stratocaster?","Leo Fender","Les Paul","Orville Gibson","Paul Bigsby","Leo Fender era un tecnico di radio e non suonava la chitarra.",""],
+[0,"Quale basso elettrico lanciò Fender nel 1951, cambiando il suono delle band?","Precision Bass","Jazz Bass","Rickenbacker 4001","Höfner 500/1","Prima nelle band si usava il contrabbasso.",""],
+[0,"Chi cantava «Peggy Sue» (1957)?","Buddy Holly","Ritchie Valens","Eddie Cochran","Roy Orbison","I suoi grandi occhiali neri diventarono famosi.","Buddy Holly Peggy Sue"],
+[0,"Come si chiamava la band di Buddy Holly?","The Crickets","The Comets","The Blue Caps","The Teenagers","Anche il nome dei Beatles, un insetto, fu ispirato ai Crickets (i grilli).","Buddy Holly That'll Be the Day"],
+[0,"Chi cantava «Summertime Blues» (1958)?","Eddie Cochran","Buddy Holly","Gene Vincent","Carl Perkins","Eddie Cochran registrava sovrapponendo più tracce di chitarra.","Eddie Cochran Summertime Blues"],
+[0,"Chi incise «Be-Bop-A-Lula» (1956)?","Gene Vincent","Eddie Cochran","Jerry Lee Lewis","Bill Haley","La sua band si chiamava The Blue Caps.","Gene Vincent Be-Bop-A-Lula"],
+[0,"Quale gruppo vocale cantava «Only You» (1955)?","The Platters","The Drifters","The Coasters","The Crickets","Erano maestri delle armonie vocali.","The Platters Only You"],
+[0,"Come si chiama lo stile vocale degli anni '50 con armonie a più voci, come quello dei Platters?","Doo-wop","Swing","Bebop","Skiffle","Il nome imita le sillabe cantate dai coristi.","The Penguins Earth Angel"],
+[0,"Chi cantava «Why Do Fools Fall in Love» (1956) a soli 13 anni?","Frankie Lymon","Paul Anka","Ricky Nelson","Bobby Vee","Cantava con il gruppo The Teenagers.","Frankie Lymon Why Do Fools Fall in Love"],
+[0,"Quale cantante canadese scrisse e incise «Diana» (1957) a soli 15 anni?","Paul Anka","Neil Young","Bryan Adams","Ricky Nelson","Divenne uno dei più giovani autori di successo.","Paul Anka Diana"],
+[0,"Quale cantante vestiva sempre di nero ed era chiamato «The Man in Black»?","Johnny Cash","Hank Williams","Carl Perkins","Roy Orbison","Iniziò anche lui alla Sun Records di Memphis.","Johnny Cash I Walk the Line"],
+[0,"Quale brano del 1956 fu il primo grande successo di Johnny Cash?","«I Walk the Line»","«Ring of Fire»","«Hurt»","«A Boy Named Sue»","«Ring of Fire» arrivò più tardi, nel 1963.","Johnny Cash I Walk the Line"],
+[0,"Come si chiama lo stile che unisce rock'n'roll e country, tipico del primo Elvis?","Rockabilly","Bluegrass","Skiffle","Surf rock","Il nome unisce «rock» e «hillbilly», cioè la musica di campagna.","Carl Perkins Blue Suede Shoes"],
+[0,"Quale stile inglese degli anni '50 si suonava anche con strumenti fatti in casa, come l'asse per lavare?","Skiffle","Rockabilly","Beat","Mod","John Lennon iniziò proprio con un gruppo skiffle.",""],
+[0,"Come si chiamava il primo gruppo di John Lennon, nato nel 1956-57?","The Quarrymen","The Bluejeans","The Crickets","The Shadows","Paul McCartney entrò nel gruppo nel 1957.",""],
+[0,"Quale cantante inglese incise «Move It» (1958), considerato il primo vero rock'n'roll britannico?","Cliff Richard","Tommy Steele","Billy Fury","Marty Wilde","Fu chiamato «l'Elvis inglese».","Cliff Richard Move It"],
+[0,"Quale band strumentale accompagnava Cliff Richard?","The Shadows","The Tornados","The Ventures","The Crickets","Il chitarrista Hank Marvin ispirò tantissimi chitarristi inglesi.","The Shadows Apache"],
+[0,"Quale strumentale del 1958 introdusse il suono distorto e il «power chord»?","«Rumble» di Link Wray","«Tequila» dei Champs","«Apache» degli Shadows","«Rebel Rouser» di Duane Eddy","Fu così aggressivo che alcune radio lo vietarono.","Link Wray Rumble"],
+[0,"Quale chitarrista era famoso per il suono «twang» delle corde basse, con «Rebel Rouser» (1958)?","Duane Eddy","Link Wray","Scotty Moore","Les Paul","Il suo stile influenzò il surf rock degli anni '60.","Duane Eddy Rebel Rouser"],
+[0,"Chi cantava «What'd I Say» (1959), mescolando gospel e rhythm and blues?","Ray Charles","Sam Cooke","Little Richard","Fats Domino","Ray Charles è considerato uno dei padri del soul.","Ray Charles What'd I Say"],
+[0,"Quale chitarrista gospel, chiamata la «madrina del rock'n'roll», suonava la chitarra elettrica già negli anni '40?","Sister Rosetta Tharpe","Big Mama Thornton","Mahalia Jackson","Etta James","Influenzò Elvis, Chuck Berry e Johnny Cash.","Sister Rosetta Tharpe Up Above My Head"],
+[0,"Qual è stato il primo successo di Chuck Berry (1955)?","«Maybellene»","«Johnny B. Goode»","«Roll Over Beethoven»","«Sweet Little Sixteen»","Univa blues e country in un modo tutto nuovo.","Chuck Berry Maybellene"],
+[0,"Quale bluesman di Chicago incise «Hoochie Coochie Man» (1954)?","Muddy Waters","B.B. King","Howlin' Wolf","John Lee Hooker","Il blues elettrico di Chicago è una delle radici del rock.","Muddy Waters Hoochie Coochie Man"],
+[0,"Quale bluesman chiamava «Lucille» la sua chitarra?","B.B. King","Muddy Waters","Chuck Berry","John Lee Hooker","B.B. King ha influenzato chitarristi come Eric Clapton.","B.B. King The Thrill Is Gone"],
+[0,"Quale casa discografica di Chicago pubblicava Chuck Berry e Muddy Waters?","Chess Records","Sun Records","Motown","Stax","I fratelli Chess registrarono molti padri del rock e del blues.",""],
+[0,"Quale casa discografica comprò il contratto di Elvis dalla Sun nel 1955?","RCA Victor","Columbia","Decca","Capitol","Pagò una cifra da record per l'epoca.",""],
+[0,"Quale formato di disco lanciato nel 1949 diventò il disco dei singoli rock?","Il 45 giri","Il 33 giri","Il 78 giri","La musicassetta","Era piccolo, economico e perfetto per i jukebox.",""],
+[0,"Quale apparecchio nei bar faceva ascoltare i dischi a gettone?","Il jukebox","Il grammofono","La radio a valvole","Il walkman","I ragazzi potevano scegliere da soli le canzoni.",""],
+[0,"Quale programma TV americano, condotto da Dick Clark, faceva ballare i ragazzi sulle canzoni del momento?","American Bandstand","Ed Sullivan Show","Soul Train","Top of the Pops","Andò in onda in tutta l'America dal 1957.",""],
+[0,"In quale programma TV Elvis fu inquadrato solo dalla vita in su, nel 1957?","Ed Sullivan Show","American Bandstand","Top of the Pops","Soul Train","I suoi movimenti dei fianchi erano considerati troppo audaci.","Elvis Ed Sullivan Show"],
+[0,"Quale film del 1955 con James Dean divenne il simbolo dei ragazzi ribelli?","Gioventù bruciata","Il selvaggio","Grease","American Graffiti","Il titolo originale è «Rebel Without a Cause».",""],
+[0,"In quale film del 1953 Marlon Brando è un motociclista ribelle con il giubbotto di pelle?","Il selvaggio","Gioventù bruciata","Easy Rider","Fronte del porto","Il suo look diventò la divisa dei rocker.",""],
+[0,"Chi cantava «Lucille» e «Good Golly, Miss Molly»?","Little Richard","Jerry Lee Lewis","Fats Domino","Chuck Berry","Little Richard si definiva «l'architetto del rock'n'roll».","Little Richard Good Golly Miss Molly"],
+[0,"Chi cantava «Whole Lotta Shakin' Goin' On» (1957)?","Jerry Lee Lewis","Little Richard","Elvis Presley","Carl Perkins","La suonava con il pianoforte a tutta velocità.","Jerry Lee Lewis Whole Lotta Shakin"],
+[0,"Come era soprannominato Jerry Lee Lewis?","The Killer","The Boss","The King","The Kid","Il soprannome descriveva la sua energia sul palco.",""],
+[0,"Il «Million Dollar Quartet» del 1956 riunì per caso Elvis, Johnny Cash, Carl Perkins e chi?","Jerry Lee Lewis","Buddy Holly","Chuck Berry","Roy Orbison","Si trovarono insieme alla Sun Records e suonarono per ore.",""],
+[0,"Chi produceva i dischi della Sun Records e scoprì Elvis?","Sam Phillips","Tom Parker","Alan Freed","Leonard Chess","Cercava «un bianco che cantasse come un nero».",""],
+[0,"Quale grande voce incise «You Send Me» (1957)?","Sam Cooke","Ray Charles","Otis Redding","Jackie Wilson","Sam Cooke fu uno dei padri del soul.","Sam Cooke You Send Me"],
+[0,"Chi incise «Reet Petite» (1957), con una voce acrobatica?","Jackie Wilson","Sam Cooke","Little Richard","Clyde McPhatter","Era famoso anche per i suoi balli sul palco.","Jackie Wilson Reet Petite"],
+[0,"Quale gruppo vocale incise «Yakety Yak» (1958)?","The Coasters","The Drifters","The Platters","The Penguins","Una canzone ironica sui genitori che danno ordini.","The Coasters Yakety Yak"],
+[0,"Quale coppia di autori scrisse «Hound Dog» e «Jailhouse Rock»?","Leiber e Stoller","Lennon e McCartney","Goffin e King","Jagger e Richards","Scrissero decine di successi degli anni '50.",""],
+[0,"Quale duo di fratelli cantava «Wake Up Little Susie» (1957) con armonie perfette?","The Everly Brothers","Simon & Garfunkel","The Righteous Brothers","Sam & Dave","Le loro armonie influenzarono i Beatles.","Everly Brothers Wake Up Little Susie"],
+[0,"Quale di questi è un successo degli Everly Brothers del 1958?","«All I Have to Do Is Dream»","«Peggy Sue»","«Blue Suede Shoes»","«Only You»","Una ballata a due voci tra le più famose degli anni '50.","Everly Brothers All I Have to Do Is Dream"],
+[0,"Quale canzone di Ritchie Valens del 1958 era dedicata alla sua fidanzata?","«Donna»","«Peggy Sue»","«Diana»","«Maybellene»","Sul lato B c'era «La Bamba».","Ritchie Valens Donna"],
+[0,"Quale canzone fu il primo numero uno della classifica americana Billboard Hot 100, nata nel 1958?","«Poor Little Fool» di Ricky Nelson","«Hound Dog» di Elvis Presley","«Peggy Sue» di Buddy Holly","«Johnny B. Goode» di Chuck Berry","Ricky Nelson era anche un attore di una serie TV famosa.","Ricky Nelson Poor Little Fool"],
+[0,"Chi incise «Splish Splash» (1958) e «Mack the Knife» (1959)?","Bobby Darin","Paul Anka","Frankie Avalon","Ricky Nelson","Passava con facilità dal rock'n'roll allo swing.","Bobby Darin Splish Splash"],
+[0,"Chi incise «Tequila» (1958), uno strumentale in cui si grida una sola parola?","The Champs","The Ventures","The Shadows","Link Wray","Vinse anche un premio Grammy.","The Champs Tequila"],
+[0,"Quale bluesman dalla voce ruggente incise «Smokestack Lightnin'» (1956)?","Howlin' Wolf","Muddy Waters","B.B. King","Little Walter","Il suo nome significa «lupo che ulula».","Howlin' Wolf Smokestack Lightnin"],
+[0,"Chi incise «Boogie Chillen'» (1948), dal ritmo ipnotico?","John Lee Hooker","Muddy Waters","Lead Belly","Robert Johnson","Il suo blues a un solo accordo influenzò molti rocker.","John Lee Hooker Boogie Chillen"],
+[0,"Quale bluesman degli anni '30, secondo la leggenda, vendette l'anima al diavolo a un incrocio?","Robert Johnson","B.B. King","Muddy Waters","Lead Belly","Le sue canzoni furono riprese da Eric Clapton e dai Rolling Stones.","Robert Johnson Cross Road Blues"],
+[0,"Cosa indicava il nome «rhythm and blues», adottato dalle classifiche nel 1949?","La musica popolare afroamericana","Un ballo da sala","La musica country veloce","Il jazz per grande orchestra","Prima veniva chiamata con un'espressione oggi considerata razzista.",""],
+[0,"Quale strumento suonava Little Richard?","Il pianoforte","La chitarra","Il sassofono","La batteria","Lo suonava in piedi, picchiando sui tasti.",""],
+[0,"Quale strumento a fiato era protagonista del primo rock'n'roll, prima che dominasse la chitarra?","Il sassofono","La tromba","Il clarinetto","Il trombone","Gli assoli di sax si sentono nei dischi di Bill Haley e Little Richard.",""],
+[0,"Quale brano del 1958 rivoluzionò la canzone italiana al Festival di Sanremo?","«Nel blu, dipinto di blu» di Modugno","«24.000 baci» di Celentano","«Il ragazzo della via Gluck» di Celentano","«Azzurro» di Celentano","Diventò un successo mondiale con il titolo «Volare».","Modugno Nel blu dipinto di blu"],
+[0,"Chi erano gli «urlatori» nella musica italiana di fine anni '50?","Cantanti che imitavano l'energia del rock'n'roll","Cantanti d'opera","Comici della televisione","Cantanti di musica sacra","Tra loro c'erano Celentano, Mina e Tony Dallara.",""],
+[0,"Quale cantante, poi chiamata «la Tigre di Cremona», esordì come urlatrice nel 1958-59?","Mina","Rita Pavone","Milva","Ornella Vanoni","Il suo primo grande successo fu «Nessuno» (1959).","Mina Nessuno"],
+[0,"Quale urlatore italiano cantava «Come prima» (1957)?","Tony Dallara","Domenico Modugno","Claudio Villa","Gino Paoli","Fu uno dei primi successi dei giovani urlatori.","Tony Dallara Come prima"],
+[0,"Quale cantante italiano era chiamato «l'Elvis italiano»?","Little Tony","Adriano Celentano","Bobby Solo","Gianni Morandi","Era di origine sammarinese e portava il ciuffo come Elvis.","Little Tony Il ragazzo col ciuffo"],
+[0,"Dove si tenne nel 1957 il primo festival del rock and roll italiano, con Celentano?","Al Palazzo del Ghiaccio di Milano","All'Arena di Verona","Al Teatro Ariston di Sanremo","Al Piper di Roma","Celentano lo vinse con il suo modo di ballare molleggiato.",""],
+[0,"Quale invenzione del 1954 rese la musica portatile, ascoltata dai ragazzi ovunque?","La radio a transistor","Il walkman","L'iPod","Il giradischi","Con la radiolina i ragazzi ascoltavano il rock lontano dai genitori.",""],
+[0,"Quale ballo veloce e acrobatico si ballava sul primo rock'n'roll?","Il boogie-woogie","Il valzer","Il tango","La mazurka","Le ragazze venivano lanciate in aria dai ballerini.",""],
+[0,"Chi incise «The Great Pretender» (1955)?","The Platters","The Drifters","The Coasters","The Everly Brothers","La voce solista era quella di Tony Williams.","The Platters The Great Pretender"],
+[0,"Quale cantante incise «I Put a Spell on You» (1956) e usciva da una bara sul palco?","Screamin' Jay Hawkins","Little Richard","Bo Diddley","Howlin' Wolf","Fu un antenato degli spettacoli rock più teatrali.","Screamin Jay Hawkins I Put a Spell on You"],
+[0,"Quale cantante country, modello per tanti rocker, incise «Your Cheatin' Heart» (1953)?","Hank Williams","Johnny Cash","Willie Nelson","Patsy Cline","È considerato uno dei più grandi autori della musica country.","Hank Williams Your Cheatin Heart"],
+[0,"Quale stato americano è la culla del «blues del Delta»?","Mississippi","Texas","California","New York","Il Delta del fiume Mississippi è la terra di tanti bluesman.",""],
+[0,"In quale città si trova lo studio della Sun Records, oggi museo?","Memphis","Nashville","Chicago","New Orleans","Ci hanno registrato Elvis, Johnny Cash e Jerry Lee Lewis.",""],
+[0,"Quale città è la capitale della musica country, con la Grand Ole Opry?","Nashville","Memphis","Austin","Dallas","È chiamata «Music City».",""],
+[0,"Da quale città, culla del jazz, veniva Fats Domino?","New Orleans","Chicago","Memphis","Detroit","New Orleans ha dato al rock il suo pianoforte ritmato.",""],
+[0,"Chi incise per primo «Shake, Rattle and Roll» nel 1954, poi ripresa da Bill Haley?","Big Joe Turner","Elvis Presley","Ray Charles","Fats Domino","Bill Haley ne fece una versione con un testo più tranquillo.","Big Joe Turner Shake Rattle and Roll"],
+[0,"Quale gruppo doo-wop incise «Earth Angel» (1954)?","The Penguins","The Platters","The Coasters","The Drifters","Fu uno dei primi successi doo-wop anche tra i ragazzi bianchi.","The Penguins Earth Angel"],
+[0,"In quale città si tenne nel 1952 il «Moondog Coronation Ball», considerato il primo concerto rock?","Cleveland","New York","Memphis","Chicago","Lo organizzò il DJ Alan Freed: arrivarono molte più persone di quante ne potesse contenere.",""],
+[0,"Chi cantava «Love Me Tender» nell'omonimo film del 1956?","Elvis Presley","Ricky Nelson","Pat Boone","Paul Anka","Fu il primo film di Elvis.","Elvis Love Me Tender"],
+[0,"Chi incise per primo «Not Fade Away» (1957), poi ripresa dai Rolling Stones?","Buddy Holly & The Crickets","The Everly Brothers","Chuck Berry","Bo Diddley","Usa il famoso ritmo di Bo Diddley.","Buddy Holly Not Fade Away"],
+[0,"Chi incise «Sweet Little Sixteen» (1958)?","Chuck Berry","Little Richard","Eddie Cochran","Bill Haley","Racconta di una ragazza che sogna i concerti rock.","Chuck Berry Sweet Little Sixteen"],
+[0,"Chi incise «Roll Over Beethoven» (1956)?","Chuck Berry","Little Richard","Jerry Lee Lewis","Fats Domino","Il titolo dice a Beethoven di farsi da parte: arriva il rock.","Chuck Berry Roll Over Beethoven"],
+[0,"Quale strumento suonava Jerry Lee Lewis?","Il pianoforte","La chitarra","Il contrabbasso","L'armonica","A volte suonava con i piedi o salendo sul piano.",""],
+[0,"Chi cantava «Ain't That a Shame» (1955) nella versione originale?","Fats Domino","Little Richard","Chuck Berry","Ray Charles","Pat Boone ne fece una versione più tranquilla per il pubblico bianco.","Fats Domino Ain't That a Shame"],
+[0,"Quale cantante degli anni '50 rifaceva in versione tranquilla i successi R&B, come «Tutti Frutti»?","Pat Boone","Elvis Presley","Buddy Holly","Johnny Cash","Le sue cover vendevano spesso più degli originali.",""],
+[0,"Chi suonava il contrabbasso nel trio originale di Elvis?","Bill Black","Scotty Moore","D.J. Fontana","Bill Haley","Suonava il contrabbasso «slap», schiaffeggiando le corde.",""],
+[0,"Che forma aveva la famosa chitarra di Bo Diddley?","Rettangolare","Rotonda","Triangolare","A stella","La costruì lui stesso e divenne il suo simbolo.",""],
+[0,"In che anno si tenne il primo Festival di Sanremo?","1951","1958","1946","1964","Nel 1951 lo vinse Nilla Pizzi.",""],
+[0,"Come si chiama l'accento sul 2° e sul 4° tempo, suonato dal rullante in quasi tutto il rock?","Backbeat","Swing","Shuffle","Valzer","È il battito che fa battere le mani al pubblico.",""],
+[0,"Chi incise «Rave On» (1958)?","Buddy Holly","Eddie Cochran","Ritchie Valens","Gene Vincent","Buddy Holly incise molti successi in soli due anni.","Buddy Holly Rave On"],
+[0,"In che anno fu fondata la Motown a Detroit?","1959","1965","1949","1971","Diventò la casa discografica del soul degli anni '60.",""],
+[0,"Chi fondò la Motown?","Berry Gordy","Sam Phillips","Ahmet Ertegun","Leonard Chess","Era stato operaio in una fabbrica di automobili.",""],
 [1,"In che anno i Beatles suonarono all'Ed Sullivan Show, dando il via all'«invasione britannica» in America?","1964","1960","1968","1971","Il 9 febbraio 1964 li videro circa 73 milioni di americani.","Beatles I Want to Hold Your Hand"],
 [1,"Chi suonava «(I Can't Get No) Satisfaction» (1965)?","The Rolling Stones","The Beatles","The Who","The Kinks","Il riff di chitarra con l'effetto «fuzz» è di Keith Richards.","Rolling Stones Satisfaction"],
 [1,"Come si chiamava il grande festival del 1969, «tre giorni di pace e musica»?","Woodstock","Live Aid","Isle of Wight","Monterey Pop","Si tenne in una fattoria nello stato di New York con circa 400.000 persone.",""],
@@ -230,7 +344,93 @@ const Q=[
 [1,"Quale band suonava «You Really Got Me» (1964), con un riff distorto antenato dell'hard rock?","The Kinks","The Who","The Beatles","The Hollies","Il suono distorto venne ottenuto tagliando il cono dell'amplificatore.","The Kinks You Really Got Me"],
 [1,"Quale gruppo beat italiano incise «29 settembre» (1967), scritta da Battisti e Mogol?","Equipe 84","I Nomadi","I Camaleonti","I Pooh","Usava effetti da studio nuovi per l'epoca, come un finto notiziario alla radio.","Equipe 84 29 settembre"],
 [1,"In quale città nacque la «Summer of Love» del 1967?","San Francisco","Londra","New York","Los Angeles","Il quartiere di Haight-Ashbury divenne il cuore della musica psichedelica.",""],
-
+[1,"Chi cantava «Oh, Pretty Woman» (1964)?","Roy Orbison","Elvis Presley","Del Shannon","Gene Pitney","Aveva una voce potentissima e portava sempre gli occhiali scuri.","Roy Orbison Oh Pretty Woman"],
+[1,"Quale ballo esplose nel 1960 con la canzone di Chubby Checker?","Il twist","Il charleston","Il cha-cha-cha","Lo shake","Il twist fu ballato in tutto il mondo, anche dagli adulti.","Chubby Checker The Twist"],
+[1,"Quale album dei Beach Boys del 1966, creato da Brian Wilson, è considerato un capolavoro?","Pet Sounds","Surfin' Safari","Smiley Smile","Holland","Paul McCartney disse che lo ispirò a creare «Sgt. Pepper's».","Beach Boys God Only Knows"],
+[1,"Chi era chiamato «il re della chitarra surf», autore di «Misirlou» (1962)?","Dick Dale","Duane Eddy","Hank Marvin","Brian Wilson","Suonava velocissimo, con tanto riverbero.","Dick Dale Misirlou"],
+[1,"Quale gruppo strumentale incise «Walk, Don't Run» (1960)?","The Ventures","The Shadows","The Tornados","The Champs","Ispirarono tantissimi giovani a suonare la chitarra elettrica.","The Ventures Walk Don't Run"],
+[1,"Chi era il manager che lanciò i Beatles?","Brian Epstein","George Martin","Tom Parker","Andrew Loog Oldham","Gestiva un negozio di dischi a Liverpool.",""],
+[1,"Come si chiama il primo film dei Beatles (1964)?","A Hard Day's Night","Help!","Yellow Submarine","Let It Be","Racconta in modo ironico una giornata della band.","Beatles A Hard Day's Night"],
+[1,"Quale album dei Beatles del 1966 contiene «Eleanor Rigby» e «Yellow Submarine»?","Revolver","Rubber Soul","Help!","Abbey Road","In questo album sperimentarono molti suoni nuovi in studio.","Beatles Eleanor Rigby"],
+[1,"«Strawberry Fields Forever» e «Penny Lane» (1967) parlano di luoghi di quale città?","Liverpool","Londra","Amburgo","Manchester","Sono i luoghi dell'infanzia di John Lennon e Paul McCartney.","Beatles Penny Lane"],
+[1,"Quale strumento indiano suona Brian Jones in «Paint It Black» dei Rolling Stones (1966)?","Il sitar","Il tabla","Il violino","La cornamusa","Il sitar entrò nel rock grazie ai Beatles e agli Stones.","Rolling Stones Paint It Black"],
+[1,"Come si chiama l'opera rock degli Who del 1969, che racconta di un campione di flipper?","Tommy","Quadrophenia","The Wall","Jesus Christ Superstar","Ne fu tratto anche un film nel 1975.","The Who Pinball Wizard"],
+[1,"Quale chitarrista suonava facendo girare il braccio come un mulino a vento?","Pete Townshend","Jimi Hendrix","Keith Richards","Eric Clapton","Era il chitarrista degli Who.","The Who Won't Get Fooled Again"],
+[1,"Chi era lo scatenato batterista degli Who?","Keith Moon","Ringo Starr","Charlie Watts","Ginger Baker","Suonava in modo esplosivo, con colpi ovunque.",""],
+[1,"Quale band del 1966, con Eric Clapton, è considerata il primo «supergruppo»?","Cream","The Yardbirds","Blind Faith","Traffic","Gli altri due erano Jack Bruce e Ginger Baker.","Cream Sunshine of Your Love"],
+[1,"Quale canzone dei Cream del 1967 ha uno dei riff più famosi del rock?","«Sunshine of Your Love»","«Satisfaction»","«Purple Haze»","«Gloria»","Il riff è suonato insieme da chitarra e basso.","Cream Sunshine of Your Love"],
+[1,"Quale scritta apparve sui muri di Londra a metà anni '60, dedicata a un chitarrista?","«Clapton è Dio»","«Hendrix è re»","«Lennon presidente»","«Jagger forever»","Eric Clapton era già considerato un fenomeno della chitarra.",""],
+[1,"Quale band inglese ebbe come chitarristi Eric Clapton, Jeff Beck e Jimmy Page?","The Yardbirds","Cream","The Who","The Animals","Fu una vera scuola di grandi chitarristi.","The Yardbirds For Your Love"],
+[1,"A quale festival del 1967 Jimi Hendrix diede fuoco alla sua chitarra?","Monterey Pop Festival","Woodstock","Isle of Wight","Live Aid","Fu il suo trionfo davanti al pubblico americano.","Jimi Hendrix Wild Thing Monterey"],
+[1,"Da quale città americana veniva Jimi Hendrix?","Seattle","New York","Chicago","Los Angeles","Diventò famoso però a Londra, nel 1966.",""],
+[1,"Quale canzone di Bob Dylan divenne celebre nella versione di Jimi Hendrix (1968)?","«All Along the Watchtower»","«Like a Rolling Stone»","«Blowin' in the Wind»","«Mr. Tambourine Man»","Dylan stesso disse di preferire la versione di Hendrix.","Jimi Hendrix All Along the Watchtower"],
+[1,"A quale libro si ispira «White Rabbit» dei Jefferson Airplane (1967)?","Alice nel paese delle meraviglie","Il mago di Oz","Peter Pan","Il piccolo principe","Il coniglio bianco è il personaggio che Alice insegue.","Jefferson Airplane White Rabbit"],
+[1,"Come si chiamano i fan dei Grateful Dead, che li seguivano di concerto in concerto?","Deadheads","Beliebers","Swifties","Mods","I Grateful Dead suonavano concerti lunghissimi, sempre diversi.","Grateful Dead Truckin"],
+[1,"Quale artista produsse il primo album dei Velvet Underground, con una banana in copertina (1967)?","Andy Warhol","Salvador Dalí","Keith Haring","Roy Lichtenstein","Vendette poco, ma ispirò tantissime band.","Velvet Underground Sunday Morning"],
+[1,"Chi era il cantante dei Velvet Underground?","Lou Reed","Iggy Pop","David Bowie","Jim Morrison","Lou Reed ebbe poi una lunga carriera solista.","Lou Reed Walk on the Wild Side"],
+[1,"Quale band rese famosa nel 1965 «Mr. Tambourine Man» di Bob Dylan, inventando il folk rock?","The Byrds","The Beatles","The Mamas & the Papas","The Turtles","La chitarra a 12 corde di Roger McGuinn diede un suono squillante.","The Byrds Mr Tambourine Man"],
+[1,"Quale duo cantava «Mrs. Robinson» nel film «Il laureato»?","Simon & Garfunkel","The Everly Brothers","Sonny & Cher","Sam & Dave","Il loro primo grande successo fu «The Sound of Silence».","Simon and Garfunkel Mrs Robinson"],
+[1,"Quale gruppo cantava «California Dreamin'» (1965)?","The Mamas & the Papas","The Beach Boys","The Byrds","The Doors","Quattro voci, due uomini e due donne.","The Mamas and the Papas California Dreamin"],
+[1,"Quale band nacque nel 1966 per una serie TV, imitando i Beatles?","The Monkees","The Archies","The Turtles","The Hollies","Poi diventarono una band vera, con grandi successi.","The Monkees I'm a Believer"],
+[1,"Chi era il cantante degli Animals?","Eric Burdon","Van Morrison","Steve Winwood","Roger Daltrey","La sua voce profonda rese famosa «The House of the Rising Sun».",""],
+[1,"Quale canzone dei Kinks (1967) descrive un tramonto sul Tamigi a Londra?","«Waterloo Sunset»","«Penny Lane»","«London Calling»","«Strawberry Fields Forever»","Ray Davies è uno dei migliori autori di canzoni inglesi.","The Kinks Waterloo Sunset"],
+[1,"Quali scooter italiani erano il simbolo dei «mod» inglesi negli anni '60?","Vespa e Lambretta","Ducati e Guzzi","Fiat e Lancia","Aprilia e Gilera","I mod ascoltavano gli Who e gli Small Faces.",""],
+[1,"Da quale città vengono i Doors?","Los Angeles","San Francisco","New York","Chicago","L'organo di Ray Manzarek era il loro suono speciale.","The Doors Break On Through"],
+[1,"Quale chitarrista di origine messicana portò il rock latino a Woodstock nel 1969?","Carlos Santana","Ritchie Valens","Jimi Hendrix","Jerry Garcia","Mescolava rock, blues e percussioni latine.","Santana Soul Sacrifice Woodstock"],
+[1,"Quale band incise «Proud Mary» (1969)?","Creedence Clearwater Revival","The Band","The Allman Brothers Band","Lynyrd Skynyrd","Era una band californiana con un suono «del sud».","Creedence Clearwater Revival Proud Mary"],
+[1,"Quale festival californiano del 1967 fu il primo grande festival rock?","Monterey Pop Festival","Woodstock","Coachella","Lollapalooza","Lì esplosero Jimi Hendrix, Janis Joplin e gli Who in America.",""],
+[1,"Chi scrisse e cantò «Blowin' in the Wind» (1963)?","Bob Dylan","Joan Baez","Pete Seeger","Neil Young","Diventò un inno dei giovani degli anni '60.","Bob Dylan Blowin' in the Wind"],
+[1,"Quale strumento suonava Bob Dylan con un supporto al collo, insieme alla chitarra?","L'armonica a bocca","Il kazoo","Il flauto","La fisarmonica","Così poteva cantare, suonare la chitarra e l'armonica insieme.",""],
+[1,"Quale cantante folk era chiamata «la regina del folk» negli anni '60?","Joan Baez","Janis Joplin","Grace Slick","Joni Mitchell","Fece conoscere al grande pubblico il giovane Bob Dylan.","Joan Baez Diamonds and Rust"],
+[1,"Chi era la cantante solista delle Supremes?","Diana Ross","Aretha Franklin","Tina Turner","Martha Reeves","Le Supremes furono il gruppo di punta della Motown.","The Supremes Baby Love"],
+[1,"Quale cantante della Motown era chiamato «Little Stevie» da ragazzino?","Stevie Wonder","Smokey Robinson","Marvin Gaye","Michael Jackson","Il suo primo numero uno arrivò nel 1963, quando era un ragazzino.","Stevie Wonder Fingertips"],
+[1,"Quale cantante soul incise «(Sittin' On) The Dock of the Bay» (1968)?","Otis Redding","Sam Cooke","Wilson Pickett","Marvin Gaye","Uscì dopo la sua morte e diventò il suo più grande successo.","Otis Redding Dock of the Bay"],
+[1,"Chi era chiamata «la regina del soul», con «Respect» (1967)?","Aretha Franklin","Diana Ross","Tina Turner","Etta James","«Respect» era stata scritta da Otis Redding.","Aretha Franklin Respect"],
+[1,"Chi era chiamato «il padrino del soul», con «I Got You (I Feel Good)» (1965)?","James Brown","Ray Charles","Little Richard","Otis Redding","Il suo ritmo è alla base del funk.","James Brown I Got You I Feel Good"],
+[1,"Chi cantava «I Heard It Through the Grapevine» (1968)?","Marvin Gaye","Otis Redding","Stevie Wonder","Smokey Robinson","Uno dei più grandi successi della Motown.","Marvin Gaye I Heard It Through the Grapevine"],
+[1,"Come si chiama il film dei Beatles del 1965, girato anche alle Bahamas e sulle Alpi?","Help!","A Hard Day's Night","Let It Be","Magical Mystery Tour","La canzone «Help!» nascondeva una vera richiesta d'aiuto di Lennon.","Beatles Help"],
+[1,"In che anno i Beatles smisero di fare concerti in tour?","1966","1963","1969","1970","Da allora lavorarono solo in studio di registrazione.",""],
+[1,"In quale paese andarono i Beatles nel 1968 per studiare la meditazione?","India","Giappone","Tibet","Nepal","Lì scrissero molte canzoni del «White Album».",""],
+[1,"Come viene chiamato l'album doppio dei Beatles del 1968, con la copertina tutta bianca?","White Album","Black Album","Blue Album","Silver Album","Il vero titolo è semplicemente «The Beatles».","Beatles While My Guitar Gently Weeps"],
+[1,"Quale singolo dei Rolling Stones del 1968 ha un riff tra i più famosi di Keith Richards?","«Jumpin' Jack Flash»","«Angie»","«Ruby Tuesday»","«Lady Jane»","Segnò il ritorno degli Stones al rock più duro.","Rolling Stones Jumpin Jack Flash"],
+[1,"Quale band incise «Nights in White Satin» (1967) con un'orchestra?","The Moody Blues","Procol Harum","The Zombies","Pink Floyd","Fu tra i primi dischi a unire rock e orchestra.","Moody Blues Nights in White Satin"],
+[1,"Quale successo del 1967 dei Procol Harum si ispira alla musica di Bach?","«A Whiter Shade of Pale»","«Nights in White Satin»","«Paint It Black»","«Waterloo Sunset»","L'organo Hammond riprende un'aria di Bach.","Procol Harum A Whiter Shade of Pale"],
+[1,"Come si chiama il primo album dei Pink Floyd (1967)?","The Piper at the Gates of Dawn","The Dark Side of the Moon","Meddle","Atom Heart Mother","Fu guidato dal genio di Syd Barrett.","Pink Floyd Astronomy Domine"],
+[1,"In che anno uscì il primo album dei Led Zeppelin?","1969","1966","1972","1975","Fu registrato in poco più di 30 ore.","Led Zeppelin Good Times Bad Times"],
+[1,"Quale album dei King Crimson del 1969 segna la nascita del rock progressivo?","In the Court of the Crimson King","Selling England by the Pound","Close to the Edge","Tarkus","Univa rock, jazz e musica classica.","King Crimson 21st Century Schizoid Man"],
+[1,"Quale canzone del 1968, colonna sonora di «Easy Rider», contiene per prima l'espressione «heavy metal»?","«Born to Be Wild» degli Steppenwolf","«Paranoid» dei Black Sabbath","«Purple Haze» di Hendrix","«Whole Lotta Love» dei Led Zeppelin","Diventò l'inno dei motociclisti.","Steppenwolf Born to Be Wild"],
+[1,"Quale film del 1969 racconta due motociclisti in viaggio per l'America, con tanta musica rock?","Easy Rider","Il selvaggio","Grease","American Graffiti","La colonna sonora con canzoni rock fu una novità.",""],
+[1,"Quale musical del 1968 a Broadway raccontava i giovani hippie?","Hair","Grease","Cats","Tommy","Il brano più famoso è «Aquarius».","Hair Aquarius"],
+[1,"Quale effetto per chitarra, che sembra far «parlare» lo strumento, usava spesso Jimi Hendrix?","Il wah-wah","Il delay","Il talk box","Il chorus","Si sente bene in «Voodoo Child (Slight Return)».","Jimi Hendrix Voodoo Child"],
+[1,"Quale marca di amplificatori nacque a Londra nel 1962, diventando il simbolo del rock?","Marshall","Fender","Vox","Orange","I «muri» di amplificatori Marshall riempiono i palchi rock.",""],
+[1,"Quale chitarra a 12 corde suonava George Harrison in «A Hard Day's Night»?","Rickenbacker","Fender","Gibson","Gretsch","Il suo suono squillante ispirò anche i Byrds.",""],
+[1,"Quale strumento a nastri si sente all'inizio di «Strawberry Fields Forever»?","Il Mellotron","Il sintetizzatore Moog","L'organo Hammond","Il clavicembalo","Ogni tasto faceva partire un nastro registrato con un vero strumento.","Beatles Strawberry Fields Forever"],
+[1,"Quale band inglese ebbe successo in Italia cantando in italiano «Che colpa abbiamo noi» (1966)?","The Rokes","The Animals","The Kinks","The Hollies","Erano molto amati dai ragazzi del beat italiano.","The Rokes Che colpa abbiamo noi"],
+[1,"Quale locale di Roma, aperto nel 1965, diventò il tempio del beat italiano?","Il Piper","Il Cavern","Il Bandiera Gialla","La Bussola","Ci suonarono anche i Pink Floyd.",""],
+[1,"Quale cantante beat, chiamata «Casco d'oro», cantava «Nessuno mi può giudicare» (1966)?","Caterina Caselli","Rita Pavone","Patty Pravo","Mina","Il soprannome veniva dal suo caschetto biondo.","Caterina Caselli Nessuno mi può giudicare"],
+[1,"Quale canzone di Celentano del 1966 racconta la città che cresce sopra i prati?","«Il ragazzo della via Gluck»","«Azzurro»","«Svalutation»","«Prisencolinensinainciusol»","Parla della via di Milano dove crebbe Celentano.","Celentano Il ragazzo della via Gluck"],
+[1,"Quale gruppo italiano, nato nel 1966 a Bologna, ha suonato insieme per circa 50 anni?","I Pooh","I Nomadi","I Camaleonti","I Dik Dik","Sono tra i gruppi italiani più longevi.","Pooh Piccola Katy"],
+[1,"In quale città iniziò nel 1965 la tournée italiana dei Beatles?","Milano","Roma","Genova","Napoli","Suonarono al Velodromo Vigorelli.",""],
+[1,"Su quale canzone di Chuck Berry si basa «Surfin' U.S.A.» dei Beach Boys (1963)?","«Sweet Little Sixteen»","«Johnny B. Goode»","«Maybellene»","«Roll Over Beethoven»","Poi Chuck Berry venne indicato tra gli autori.","Beach Boys Surfin USA"],
+[1,"Quale canzone dei Kingsmen (1963) fu esaminata perfino dall'FBI perché il testo non si capiva?","«Louie Louie»","«Gloria»","«Wild Thing»","«Twist and Shout»","Non trovarono niente di strano: era solo cantata male.","The Kingsmen Louie Louie"],
+[1,"Quale singolo dei Beatles del 1968 durava più di 7 minuti?","«Hey Jude»","«Let It Be»","«Help!»","«Yesterday»","Il lungo finale fu cantato da tutti in coro.","Beatles Hey Jude"],
+[1,"Quale Beatle canta «Yellow Submarine»?","Ringo Starr","John Lennon","Paul McCartney","George Harrison","Paul la scrisse pensando alla voce di Ringo.","Beatles Yellow Submarine"],
+[1,"Che basso suonava Paul McCartney, a forma di violino?","Höfner","Fender Precision","Rickenbacker","Gibson Thunderbird","Lo scelse anche perché, da mancino, era simmetrico.",""],
+[1,"Cosa c'è sulla copertina di «Sgt. Pepper's» dei Beatles?","I Beatles in divise colorate tra una folla di personaggi famosi","I Beatles sulle strisce pedonali","Un prisma che scompone la luce","Una banana","Tra i volti ci sono attori, scrittori e scienziati.",""],
+[1,"Quale produttore creò il «Wall of Sound», un muro di suono con tanti strumenti?","Phil Spector","George Martin","Berry Gordy","Quincy Jones","Raddoppiava chitarre, pianoforti e voci.",""],
+[1,"Quale gruppo femminile incise «Be My Baby» (1963), con un famoso attacco di batteria?","The Ronettes","The Supremes","The Shirelles","The Shangri-Las","Quel ritmo di batteria è stato copiato tantissime volte.","The Ronettes Be My Baby"],
+[1,"Quale duo incise «You've Lost That Lovin' Feelin'» (1964)?","The Righteous Brothers","The Everly Brothers","Simon & Garfunkel","Sam & Dave","È tra le canzoni più trasmesse dalle radio americane.","Righteous Brothers You've Lost That Lovin Feelin"],
+[1,"Quale canzone dei Troggs (1966) suonò Hendrix a Monterey prima di bruciare la chitarra?","«Wild Thing»","«Gloria»","«Louie Louie»","«Hey Joe»","Ha solo tre accordi, perfetti per chi inizia.","The Troggs Wild Thing"],
+[1,"Quale band, con il cantante Van Morrison, incise «Gloria» (1964)?","Them","The Animals","The Kinks","The Yardbirds","È una delle canzoni più suonate dai gruppi garage.","Them Gloria"],
+[1,"Quale gruppo strumentale inglese incise «Apache» (1960)?","The Shadows","The Ventures","The Tornados","The Champs","Fu numero uno in Inghilterra.","The Shadows Apache"],
+[1,"Come si chiamavano di cognome i tre fratelli dei Beach Boys?","Wilson","Gibb","Everly","Young","Brian, Dennis e Carl Wilson, con il cugino Mike Love.",""],
+[1,"Come veniva chiamato Jim Morrison dei Doors?","Il re lucertola","Il re del rock","Il molleggiato","Il boss","Lo diceva lui stesso in una sua poesia.",""],
+[1,"Come suonava Jimi Hendrix la chitarra?","Da mancino, con una chitarra per destri capovolta","Solo con i denti","Con un archetto da violino","Seduto, appoggiata sulle gambe","Ogni tanto la suonava davvero anche con i denti, per spettacolo.",""],
+[1,"In quale città nacque nel 1967 la rivista musicale «Rolling Stone»?","San Francisco","New York","Londra","Los Angeles","È ancora oggi una delle riviste musicali più famose.",""],
+[1,"Qual è il vero nome di Bob Dylan?","Robert Zimmerman","Robert Johnson","Robert Plant","Robert Smith","Cambiò nome da giovane, prima di arrivare a New York.",""],
+[1,"In quanto tempo fu registrato «Please Please Me», il primo album dei Beatles (1963)?","In circa un giorno","In un mese","In sei mesi","In un anno","Registrarono 10 canzoni in una sola lunga giornata.","Beatles Twist and Shout"],
+[1,"Quale canzone di David Bowie uscì pochi giorni prima dello sbarco sulla Luna del 1969?","«Space Oddity»","«Starman»","«Heroes»","«Life on Mars?»","Racconta l'astronauta Major Tom.","David Bowie Space Oddity"],
+[1,"Quale band dei cartoni animati arrivò al numero uno nel 1969 con «Sugar, Sugar»?","The Archies","The Monkees","The Banana Splits","The Chipmunks","I musicisti veri restavano dietro le quinte.","The Archies Sugar Sugar"],
 [2,"Chi incise «Stairway to Heaven» (1971)?","Led Zeppelin","Deep Purple","Black Sabbath","Pink Floyd","Dura otto minuti e parte acustica per finire in un'esplosione rock.","Led Zeppelin Stairway to Heaven"],
 [2,"Di quale band è «Bohemian Rhapsody» (1975)?","Queen","Genesis","Yes","Electric Light Orchestra","Sei minuti tra ballata, opera e hard rock: all'inizio nessuno voleva farla uscire come singolo.","Queen Bohemian Rhapsody"],
 [2,"«The Dark Side of the Moon» (1973) è l'album più famoso di:","Pink Floyd","Led Zeppelin","The Who","Genesis","È rimasto nella classifica americana per oltre 900 settimane.","Pink Floyd Money"],
@@ -246,7 +446,92 @@ const Q=[
 [2,"«Another Brick in the Wall» (1979) fa parte dell'album «The Wall» di:","Pink Floyd","Supertramp","Genesis","Queen","Nel ritornello canta un coro di ragazzi di una scuola di Londra.","Pink Floyd Another Brick in the Wall"],
 [2,"Quale gruppo italiano di rock progressivo è famoso anche all'estero, con «Impressioni di settembre»?","PFM – Premiata Forneria Marconi","Banco del Mutuo Soccorso","Le Orme","New Trolls","La PFM suonò anche in America e in Giappone negli anni '70.","PFM Impressioni di settembre"],
 [2,"Quale album dei Fleetwood Mac (1977) è tra i più venduti di sempre?","Rumours","Tusk","Tango in the Night","Mirage","Fu registrato mentre la band viveva separazioni e litigi.","Fleetwood Mac Dreams"],
-
+[2,"Quale fu il primo grande successo internazionale dei Queen (1974)?","«Killer Queen»","«Bohemian Rhapsody»","«We Will Rock You»","«Radio Ga Ga»","Mostrava già lo stile teatrale di Freddie Mercury.","Queen Killer Queen"],
+[2,"Chi scrisse «Your Song» (1970) con il paroliere Bernie Taupin?","Elton John","Billy Joel","Rod Stewart","Paul McCartney","Elton John e Bernie Taupin scrivono insieme da oltre 50 anni.","Elton John Your Song"],
+[2,"Quale cantante-pianista dagli occhiali stravaganti incise «Rocket Man» (1972)?","Elton John","Billy Joel","Freddie Mercury","Stevie Wonder","Il suo vero nome è Reginald Dwight.","Elton John Rocket Man"],
+[2,"Quale canzone di David Bowie del 1977 racconta due innamorati vicino al Muro di Berlino?","«Heroes»","«Space Oddity»","«Starman»","«Let's Dance»","Bowie la registrò proprio a Berlino.","David Bowie Heroes"],
+[2,"Quale band glam di Marc Bolan incise «Get It On» (1971)?","T. Rex","Slade","Sweet","Roxy Music","Marc Bolan con i lustrini diventò un idolo dei ragazzi.","T. Rex Get It On"],
+[2,"Come si chiama il rock dei primi anni '70 con trucco, lustrini e stivali con le zeppe?","Glam rock","Punk","Grunge","Progressive","Bowie, T. Rex e Slade erano i re del glam.",""],
+[2,"Quale band di New York suonava con il viso truccato in bianco e nero?","Kiss","Alice Cooper","Aerosmith","Ramones","Ogni membro aveva il suo personaggio, come il Demone e lo Spaceman.","Kiss Rock and Roll All Nite"],
+[2,"Quale rocker portava sul palco serpenti e ghigliottine finte, con «School's Out» (1972)?","Alice Cooper","Ozzy Osbourne","Iggy Pop","Gene Simmons","Fu il padre dello «shock rock».","Alice Cooper School's Out"],
+[2,"Quale band di Boston, con Steven Tyler, incise «Dream On» (1973)?","Aerosmith","Boston","Kiss","Journey","Steven Tyler canta con una voce acutissima.","Aerosmith Dream On"],
+[2,"Quale band del sud degli Stati Uniti incise «Sweet Home Alabama» (1974)?","Lynyrd Skynyrd","Allman Brothers Band","ZZ Top","Creedence Clearwater Revival","È l'inno del «southern rock».","Lynyrd Skynyrd Sweet Home Alabama"],
+[2,"Quale brano dei Lynyrd Skynyrd è famoso per il lunghissimo assolo di chitarra finale?","«Free Bird»","«Hotel California»","«Stairway to Heaven»","«Layla»","Dal vivo poteva durare più di dieci minuti.","Lynyrd Skynyrd Free Bird"],
+[2,"Quale band southern rock aveva Duane Allman, maestro della chitarra «slide»?","Allman Brothers Band","Lynyrd Skynyrd","Eagles","The Band","La slide si suona facendo scivolare un tubo di vetro o metallo sulle corde.","Allman Brothers Jessica"],
+[2,"Quale trio texano dalle lunghe barbe incise «La Grange» (1973)?","ZZ Top","Lynyrd Skynyrd","Aerosmith","Molly Hatchet","Curiosità: l'unico senza barba si chiamava proprio Frank Beard («barba»).","ZZ Top La Grange"],
+[2,"Quale cantante dei Fleetwood Mac scrisse «Dreams» (1977)?","Stevie Nicks","Christine McVie","Debbie Harry","Ann Wilson","La canzone è tornata di moda grazie ai social nel 2020.","Fleetwood Mac Dreams"],
+[2,"Come si chiama la band che accompagna Bruce Springsteen?","E Street Band","The Heartbreakers","The Silver Bullet Band","Crazy Horse","Prende il nome da una strada del New Jersey.","Bruce Springsteen Thunder Road"],
+[2,"Chi incise «Piano Man» (1973), raccontando le sere suonando il pianoforte in un bar?","Billy Joel","Elton John","Bruce Springsteen","Randy Newman","Billy Joel suonò davvero in un piano bar a Los Angeles.","Billy Joel Piano Man"],
+[2,"Quale album dal vivo del 1976 di Peter Frampton diventò uno dei più venduti di sempre?","Frampton Comes Alive!","Live at Leeds","Alive!","Live Killers","Usava il «talk box», che fa sembrare che la chitarra parli.","Peter Frampton Show Me the Way"],
+[2,"Quale band incise «More Than a Feeling» (1976), registrata in gran parte in uno scantinato?","Boston","Kansas","Foreigner","Journey","Il chitarrista Tom Scholz era un ingegnere e costruiva i suoi apparecchi.","Boston More Than a Feeling"],
+[2,"Quale band americana incise la ballata acustica «Dust in the Wind» (1977)?","Kansas","Boston","Eagles","America","Kansas univa rock americano e progressive.","Kansas Dust in the Wind"],
+[2,"Chi era il cantante dei Genesis nei primi anni '70, famoso per i costumi teatrali?","Peter Gabriel","Phil Collins","Sting","Bryan Ferry","Si travestiva da fiore, da volpe e da personaggi strani.","Genesis Supper's Ready"],
+[2,"Chi prese il posto di Peter Gabriel come cantante dei Genesis nel 1975?","Phil Collins","Mike Rutherford","Tony Banks","Steve Hackett","Prima era il batterista del gruppo.","Genesis Follow You Follow Me"],
+[2,"Quale band progressive incise «Roundabout» (1971)?","Yes","Genesis","King Crimson","Jethro Tull","Famosi per brani lunghi e virtuosi.","Yes Roundabout"],
+[2,"Quale trio progressive aveva il tastierista Keith Emerson?","Emerson, Lake & Palmer","Rush","The Police","Cream","Emerson suonava l'organo in modo spettacolare, anche con i coltelli.","Emerson Lake and Palmer Lucky Man"],
+[2,"In quale band Ian Anderson suonava il flauto stando in piedi su una gamba sola?","Jethro Tull","Genesis","Yes","Focus","Il flauto diventò uno strumento rock grazie a lui.","Jethro Tull Aqualung"],
+[2,"Quale album di Mike Oldfield del 1973, suonato quasi tutto da lui, fu usato nel film «L'esorcista»?","Tubular Bells","Oxygène","The Wall","Tarkus","Lo registrò a soli 19 anni.","Mike Oldfield Tubular Bells"],
+[2,"Quale album dei Supertramp del 1979 contiene «The Logical Song»?","Breakfast in America","Crime of the Century","Even in the Quietest Moments","Famous Last Words","Il pianoforte elettrico è il loro suono tipico.","Supertramp The Logical Song"],
+[2,"Quale band incise «Mr. Blue Sky» (1977), unendo rock e orchestra?","Electric Light Orchestra","Queen","Supertramp","The Moody Blues","Il leader Jeff Lynne adorava i Beatles.","Electric Light Orchestra Mr Blue Sky"],
+[2,"Quale chitarrista dei Black Sabbath suonava con le punte di due dita finte, perse in fabbrica?","Tony Iommi","Ritchie Blackmore","Jimmy Page","Angus Young","Per questo abbassava l'accordatura: nacque così il suono cupo del metal.","Black Sabbath Iron Man"],
+[2,"In quale album dei Deep Purple del 1972 c'è «Smoke on the Water»?","Machine Head","In Rock","Burn","Fireball","Lo registrarono a Montreux con uno studio mobile.","Deep Purple Highway Star"],
+[2,"Chi era il chitarrista dei Deep Purple, autore del riff di «Smoke on the Water»?","Ritchie Blackmore","Jimmy Page","Tony Iommi","Brian May","Poi fondò i Rainbow.","Deep Purple Smoke on the Water"],
+[2,"Quale cantante dei Judas Priest portò nel metal il look di pelle e borchie?","Rob Halford","Ozzy Osbourne","Bruce Dickinson","Ronnie James Dio","Quel look diventò la divisa dei metallari.","Judas Priest Breaking the Law"],
+[2,"Quale band fondò nel 1975 il bassista e cantante Lemmy?","Motörhead","Black Sabbath","Hawkwind","Saxon","Suonavano rock velocissimo e fortissimo.","Motorhead Ace of Spades"],
+[2,"Quale band irlandese incise «The Boys Are Back in Town» (1976)?","Thin Lizzy","U2","The Cranberries","The Pogues","Il cantante Phil Lynott suonava anche il basso.","Thin Lizzy The Boys Are Back in Town"],
+[2,"Come si chiamava il locale di New York dove nacque il punk americano?","CBGB","Cavern Club","Whisky a Go Go","Studio 54","Ci suonarono Ramones, Blondie e Talking Heads.",""],
+[2,"Quale cantante e poetessa americana incise l'album «Horses» (1975)?","Patti Smith","Debbie Harry","Joan Jett","Chrissie Hynde","È chiamata «la sacerdotessa del punk».","Patti Smith Gloria"],
+[2,"Quale band, con la cantante Debbie Harry, incise «Heart of Glass» (1979)?","Blondie","The Pretenders","The Runaways","Talking Heads","Univano punk, pop e disco music.","Blondie Heart of Glass"],
+[2,"Chi era il cantante dei Talking Heads?","David Byrne","David Bowie","Lou Reed","Iggy Pop","Era famoso per i suoi movimenti strani e un abito enorme.","Talking Heads Once in a Lifetime"],
+[2,"Quale band incise «Roxanne» (1978), con Sting alla voce?","The Police","Dire Straits","The Clash","The Jam","Mescolavano rock e reggae.","The Police Roxanne"],
+[2,"Chi era il batterista dei Police?","Stewart Copeland","Phil Collins","Roger Taylor","Keith Moon","Il suo ritmo veloce e preciso è famosissimo.",""],
+[2,"Quale cantautore inglese esordì nel 1977 con «My Aim Is True»?","Elvis Costello","Elvis Presley","Joe Strummer","Paul Weller","Prese il nome d'arte da Elvis Presley.","Elvis Costello Alison"],
+[2,"Quale stilista inglese inventò il look dei Sex Pistols?","Vivienne Westwood","Mary Quant","Alexander McQueen","Stella McCartney","Aveva un negozio a Londra con il manager della band.",""],
+[2,"Quale band incise «New Rose» (1976), il primo singolo punk inglese?","The Damned","Sex Pistols","The Clash","Buzzcocks","Uscì poche settimane prima dei Sex Pistols.","The Damned New Rose"],
+[2,"Quale film del 1977 con John Travolta fece esplodere la disco music?","La febbre del sabato sera","Grease","Flashdance","Footloose","La colonna sonora era dei Bee Gees.","Bee Gees Stayin' Alive"],
+[2,"Da quale paese veniva Bob Marley, il re del reggae amato anche dai rocker?","Giamaica","Cuba","Haiti","Brasile","Il reggae influenzò Clash e Police.","Bob Marley No Woman No Cry"],
+[2,"Chi cantava «Maggie May» (1971) con la sua voce roca?","Rod Stewart","Elton John","Joe Cocker","Mick Jagger","Fu numero uno nello stesso momento in Inghilterra e in America.","Rod Stewart Maggie May"],
+[2,"Quale chitarrista entrò nei Rolling Stones nel 1975?","Ron Wood","Mick Taylor","Jeff Beck","Eric Clapton","Prima suonava nei Faces con Rod Stewart.",""],
+[2,"Chi incise «Heart of Gold» (1972), con chitarra acustica e armonica?","Neil Young","Bob Dylan","Bruce Springsteen","James Taylor","Neil Young è canadese.","Neil Young Heart of Gold"],
+[2,"In quale supergruppo suonava Neil Young con David Crosby, Stephen Stills e Graham Nash?","Crosby, Stills, Nash & Young","The Traveling Wilburys","The Band","Buffalo Springfield","Erano famosi per le armonie vocali.","Crosby Stills Nash Young Teach Your Children"],
+[2,"Quale canzone di John Lennon del 1971 invita a immaginare un mondo in pace?","«Imagine»","«Give Peace a Chance»","«Woman»","«Instant Karma!»","È tra le canzoni più famose di sempre.","John Lennon Imagine"],
+[2,"Con quale band Paul McCartney incise «Band on the Run» (1973)?","Wings","The Traveling Wilburys","Cream","Plastic Ono Band","Ci suonava anche sua moglie Linda.","Paul McCartney Wings Band on the Run"],
+[2,"Quale fu il primo ex Beatle ad arrivare al numero uno da solista, con «My Sweet Lord» (1970)?","George Harrison","John Lennon","Paul McCartney","Ringo Starr","Era nel triplo album «All Things Must Pass».","George Harrison My Sweet Lord"],
+[2,"Chi organizzò nel 1971 il «Concert for Bangladesh», il primo grande concerto benefico?","George Harrison","John Lennon","Bob Geldof","Bono","Ci suonarono anche Bob Dylan, Eric Clapton e Ringo Starr.",""],
+[2,"Quale canzone degli Who del 1971 inizia con un sintetizzatore che ripete le note?","«Baba O'Riley»","«My Generation»","«Pinball Wizard»","«Substitute»","Molti la chiamano per errore «Teenage Wasteland».","The Who Baba O'Riley"],
+[2,"Quale opera rock degli Who del 1973 racconta un ragazzo «mod»?","Quadrophenia","Tommy","The Wall","Hair","Ne fu tratto un film nel 1979.","The Who Love Reign O'er Me"],
+[2,"Quale album dei Rolling Stones del 1971 aveva in copertina una vera cerniera lampo?","Sticky Fingers","Exile on Main St.","Let It Bleed","Some Girls","L'idea fu di Andy Warhol.","Rolling Stones Wild Horses"],
+[2,"Quale successo dei Santana del 1970 era una cover dei Fleetwood Mac?","«Black Magic Woman»","«Smooth»","«Oye Como Va»","«Europa»","Era nell'album «Abraxas».","Santana Black Magic Woman"],
+[2,"In che anno uscì il primo album dei Van Halen?","1978","1972","1984","1990","Conteneva «Eruption», il famoso assolo di Eddie Van Halen.","Van Halen Eruption"],
+[2,"«A Night at the Opera» (1975) dei Queen fu famoso anche perché era:","L'album più costoso mai registrato fino ad allora","Un album dal vivo","Registrato in una sola notte","Cantato in italiano","Conteneva «Bohemian Rhapsody» e «Love of My Life».","Queen Love of My Life"],
+[2,"Quale cantante incise l'album «Bat Out of Hell» (1977)?","Meat Loaf","Alice Cooper","Bruce Springsteen","Bon Jovi","È uno degli album più venduti della storia.","Meat Loaf Bat Out of Hell"],
+[2,"Come si chiamava la band di Tom Petty?","The Heartbreakers","E Street Band","The Wailers","Crazy Horse","Il loro rock era semplice e diretto.","Tom Petty Breakdown"],
+[2,"Quale fu il primo successo dei Dire Straits (1978)?","«Sultans of Swing»","«Money for Nothing»","«Walk of Life»","«Brothers in Arms»","Racconta una band jazz che suona in un pub.","Dire Straits Sultans of Swing"],
+[2,"Quale band tedesca pioniera dell'elettronica incise «Autobahn» (1974)?","Kraftwerk","Scorpions","Tangerine Dream","Can","Influenzarono rock, pop ed elettronica.","Kraftwerk Autobahn"],
+[2,"Quale cantautore italiano scrisse con Mogol «Il mio canto libero» (1972)?","Lucio Battisti","Lucio Dalla","Fabrizio De André","Francesco Guccini","Battisti e Mogol scrissero decine di successi.","Lucio Battisti Il mio canto libero"],
+[2,"Quale cantante degli Area sapeva produrre più note insieme con la voce?","Demetrio Stratos","Francesco Di Giacomo","Franz Di Cioccio","Lucio Dalla","Studiò la voce come uno strumento.","Area Luglio agosto settembre nero"],
+[2,"Quale gruppo italiano unì rock e orchestra nel «Concerto grosso» (1971)?","New Trolls","PFM","Le Orme","Pooh","L'orchestra era diretta da Luis Bacalov.","New Trolls Concerto grosso"],
+[2,"In che anno uscì il primo album di Vasco Rossi?","1978","1971","1985","1990","Si intitolava «...Ma cosa vuoi che sia una canzone...».","Vasco Rossi Jenny è pazza"],
+[2,"Quale album di Edoardo Bennato del 1977 racconta in chiave rock la storia di Pinocchio?","Burattino senza fili","Sono solo canzonette","La torre di Babele","Io che non sono l'imperatore","Con «Sono solo canzonette» rifece lo stesso con Peter Pan.","Edoardo Bennato Il gatto e la volpe"],
+[2,"Quale cantautore rock incise «Musica ribelle» (1976)?","Eugenio Finardi","Edoardo Bennato","Vasco Rossi","Ivan Graziani","Diventò un inno dei giovani degli anni '70.","Eugenio Finardi Musica ribelle"],
+[2,"Come si chiamava il tour del 1979 che portò Lucio Dalla e Francesco De Gregori negli stadi?","Banana Republic","Notte rosa","Rock Files","Supergiovane","Fu tra i primi concerti negli stadi in Italia.","Dalla De Gregori Banana Republic"],
+[2,"Quale rocker senese incise «America» (1979)?","Gianna Nannini","Loredana Bertè","Patty Pravo","Donatella Rettore","La sua voce graffiante l'ha resa famosa anche in Germania.","Gianna Nannini America"],
+[2,"Quale apparecchio lanciato da Sony nel 1979 permise di ascoltare le cassette in cuffia ovunque?","Il walkman","Il discman","L'iPod","La radiolina","Cambiò il modo di ascoltare la musica.",""],
+[2,"Quale band delle sorelle Wilson incise «Barracuda» (1977)?","Heart","The Runaways","The Bangles","Blondie","Fu tra le prime band hard rock guidate da donne.","Heart Barracuda"],
+[2,"Quale band tutta femminile del 1975 lanciò Joan Jett?","The Runaways","The Go-Go's","The Bangles","Heart","Avevano tutte meno di 18 anni.","The Runaways Cherry Bomb"],
+[2,"Chi è chiamato «il padrino del punk», cantante degli Stooges?","Iggy Pop","Lou Reed","Johnny Rotten","Joey Ramone","Sul palco era scatenato e imprevedibile.","The Stooges Search and Destroy"],
+[2,"Quale trio canadese aveva il batterista Neil Peart?","Rush","Triumph","Bachman–Turner Overdrive","Saga","Peart scriveva anche i testi.","Rush Tom Sawyer"],
+[2,"Quale band aprì il Live Aid nel 1985 con «Rockin' All Over the World» (1977)?","Status Quo","Queen","U2","The Who","Il pezzo era già un loro grande successo degli anni '70.","Status Quo Rockin' All Over the World"],
+[2,"Quale film musicale rock del 1975 è diventato un «cult» da vedere in costume?","The Rocky Horror Picture Show","Grease","Tommy","Hair","Il pubblico partecipa ballando e cantando in sala.","Rocky Horror Time Warp"],
+[2,"Quale film del 1978 con John Travolta e Olivia Newton-John ricorda il rock'n'roll degli anni '50?","Grease","La febbre del sabato sera","Footloose","Dirty Dancing","È ambientato in una scuola americana del 1958.","Grease You're the One That I Want"],
+[2,"Quale canzone di Stevie Wonder del 1972 ha un riff famosissimo suonato con il clavinet?","«Superstition»","«Isn't She Lovely»","«Sir Duke»","«I Just Called to Say I Love You»","Il clavinet è una tastiera dal suono pizzicato.","Stevie Wonder Superstition"],
+[2,"In quale band glam suonava Brian Eno all'inizio degli anni '70?","Roxy Music","T. Rex","Slade","Queen","Poi diventò un produttore famoso, anche per U2 e Coldplay.","Roxy Music Virginia Plain"],
+[2,"Quale band di Paul Weller riportò lo stile «mod» negli anni del punk (1977)?","The Jam","The Who","The Clash","Madness","Vestivano in giacca e cravatta come i mod degli anni '60.","The Jam Town Called Malice"],
+[2,"Quale band americana diventò famosissima con un album dal vivo registrato a Tokyo (1978)?","Cheap Trick","Kiss","Aerosmith","Boston","L'album è «Cheap Trick at Budokan».","Cheap Trick I Want You to Want Me"],
+[2,"Il film sul festival di Woodstock (1970) vinse quale premio?","L'Oscar come miglior documentario","La Palma d'oro","Il Grammy come miglior album","Il Leone d'oro","Fece vedere Woodstock a chi non c'era.",""],
+[2,"Quale festival del 1970, su un'isola inglese, ebbe un pubblico ancora più grande di Woodstock?","Isle of Wight","Glastonbury","Reading","Knebworth","Si parla di circa 600.000 persone.",""],
+[2,"Con quale gruppo Eric Clapton incise «Layla» (1970)?","Derek and the Dominos","Cream","Blind Faith","The Yardbirds","Il famoso finale al pianoforte è lunghissimo.","Derek and the Dominos Layla"],
+[2,"Quale sintetizzatore portatile nato nel 1970 entrò nel rock progressivo?","Il Minimoog","Il Mellotron","L'organo Hammond","Il Fender Rhodes","Rendeva possibili assoli con suoni nuovi.",""],
 [3,"Il Live Aid del 1985 si tenne a Londra e in quale altra città?","Philadelphia","New York","Los Angeles","Sydney","Lo videro in TV circa due miliardi di persone; l'esibizione dei Queen è leggendaria.","Queen Live Aid"],
 [3,"Quale fu il primo videoclip trasmesso da MTV nel 1981?","«Video Killed the Radio Star» – The Buggles","«Thriller» – Michael Jackson","«Take On Me» – a-ha","«Billie Jean» – Michael Jackson","Il titolo diceva già tutto: da allora la musica si guarda anche in TV.","The Buggles Video Killed the Radio Star"],
 [3,"Con quale album del 1980 gli AC/DC tornarono dopo la morte del cantante Bon Scott?","Back in Black","Highway to Hell","For Those About to Rock","Powerage","La copertina nera era un omaggio a Bon Scott; è tra gli album più venduti della storia.","AC/DC Back in Black"],
@@ -261,7 +546,93 @@ const Q=[
 [3,"Come si chiama la band rock fiorentina di Piero Pelù?","Litfiba","Diaframma","CCCP","Timoria","I Litfiba nacquero a Firenze nel 1980.","Litfiba El diablo"],
 [3,"Chi era il chitarrista e cantante dei Dire Straits?","Mark Knopfler","Sting","Peter Gabriel","Phil Collins","Suonava la chitarra con le dita, senza plettro.","Dire Straits Sultans of Swing"],
 [3,"Quale album dei Dire Straits (1985) fu tra i primi a vendere un milione di copie su CD?","Brothers in Arms","Making Movies","Love over Gold","On Every Street","Il video di «Money for Nothing» fu tra i primi in computer grafica.","Dire Straits Money for Nothing"],
-
+[3,"Quale chitarrista suona l'assolo di «Beat It» di Michael Jackson (1983)?","Eddie Van Halen","Slash","Steve Vai","Brian May","Lo registrò gratis, come favore.","Michael Jackson Beat It"],
+[3,"Come si chiama il film e album di Prince del 1984?","Purple Rain","Thriller","Flashdance","Footloose","Prince suonava quasi tutti gli strumenti da solo.","Prince Purple Rain"],
+[3,"Quale band inglese continuò con un batterista che aveva perso un braccio, Rick Allen?","Def Leppard","Iron Maiden","Whitesnake","Saxon","Usava una batteria elettronica con pedali speciali.","Def Leppard Hysteria"],
+[3,"Quale album dei Def Leppard del 1987 contiene «Pour Some Sugar on Me»?","Hysteria","Pyromania","Slippery When Wet","Appetite for Destruction","Ci vollero tre anni per registrarlo.","Def Leppard Pour Some Sugar on Me"],
+[3,"Come si chiama la mascotte zombie che compare su tutte le copertine degli Iron Maiden?","Eddie","Vic","Snaggletooth","Chester","Sul palco compare anche come gigantesco pupazzo.",""],
+[3,"Quale cantante degli Iron Maiden è anche pilota d'aereo?","Bruce Dickinson","Rob Halford","Ozzy Osbourne","Ronnie James Dio","Ha pilotato lui l'aereo della band in tour.","Iron Maiden Run to the Hills"],
+[3,"In che anno uscì il primo album dei Metallica?","1983","1979","1988","1991","Il gruppo era nato a Los Angeles nel 1981.","Metallica Seek and Destroy"],
+[3,"Da quale paese viene Lars Ulrich, batterista dei Metallica?","Danimarca","Svezia","Germania","Norvegia","Fondò i Metallica con James Hetfield.",""],
+[3,"Quale chitarrista fondò i Megadeth dopo essere uscito dai Metallica?","Dave Mustaine","Kirk Hammett","Kerry King","Scott Ian","Le due band furono rivali per anni.","Megadeth Symphony of Destruction"],
+[3,"Quale di queste band NON fa parte dei «Big Four» del thrash metal?","Judas Priest","Metallica","Slayer","Anthrax","Il quarto è Megadeth.",""],
+[3,"Chi è il cantante dei Guns N' Roses?","Axl Rose","Slash","Sebastian Bach","Vince Neil","Il nome d'arte viene da una sua vecchia band, gli AXL.","Guns N Roses Welcome to the Jungle"],
+[3,"Quale chitarrista suona sempre con un cilindro in testa e i ricci sugli occhi?","Slash","Angus Young","Eddie Van Halen","Kirk Hammett","È il chitarrista dei Guns N' Roses.","Guns N Roses Paradise City"],
+[3,"Come veniva chiamato il rock anni '80 con capelli cotonati, trucco e lustrini?","Hair metal","Grunge","Punk","Thrash","Ne facevano parte Bon Jovi, Poison e Mötley Crüe.",""],
+[3,"Quale band tedesca incise «Rock You Like a Hurricane» (1984)?","Scorpions","Accept","Kraftwerk","Rammstein","Sono la band rock tedesca più famosa nel mondo.","Scorpions Rock You Like a Hurricane"],
+[3,"Durante quale canzone dei Queen tutto il pubblico del Live Aid batteva le mani a tempo?","«Radio Ga Ga»","«Bohemian Rhapsody»","«We Are the Champions»","«Hammer to Fall»","Il gesto viene dal video della canzone.","Queen Radio Ga Ga Live Aid"],
+[3,"A chi è dedicata «Pride (In the Name of Love)» degli U2 (1984)?","Martin Luther King","John Lennon","Nelson Mandela","Gandhi","Parla del leader dei diritti civili americani.","U2 Pride In the Name of Love"],
+[3,"In quale album dei Police (1983) c'è «Every Breath You Take»?","Synchronicity","Outlandos d'Amour","Reggatta de Blanc","Ghost in the Machine","Fu il loro ultimo album in studio.","The Police Every Breath You Take"],
+[3,"Quale canzone di Phil Collins del 1981 è famosa per un colpo di batteria esplosivo?","«In the Air Tonight»","«Sussudio»","«Another Day in Paradise»","«Against All Odds»","Quel suono di batteria fece scuola negli anni '80.","Phil Collins In the Air Tonight"],
+[3,"Quale video di Peter Gabriel del 1986, con le animazioni in plastilina, è tra i più trasmessi da MTV?","«Sledgehammer»","«Take On Me»","«Money for Nothing»","«Thriller»","Ogni fotogramma veniva animato a mano.","Peter Gabriel Sledgehammer"],
+[3,"Quale band americana incise «Africa» (1982)?","Toto","Journey","Foreigner","Chicago","I membri erano musicisti di studio molto richiesti.","Toto Africa"],
+[3,"Quale canzone dei Survivor fu la colonna sonora di «Rocky III» (1982)?","«Eye of the Tiger»","«The Final Countdown»","«Danger Zone»","«Don't Stop Believin'»","È diventata la canzone per eccellenza per allenarsi.","Survivor Eye of the Tiger"],
+[3,"Da quale paese vengono gli a-ha di «Take On Me» (1985)?","Norvegia","Svezia","Danimarca","Finlandia","Il video era disegnato a matita sopra le riprese vere.","a-ha Take On Me"],
+[3,"Quale band è guidata da Robert Smith, con rossetto e capelli cotonati?","The Cure","The Smiths","Depeche Mode","Joy Division","Il loro stile ha influenzato il «dark» e il gotico.","The Cure Just Like Heaven"],
+[3,"Quale band di Manchester avevano Morrissey e il chitarrista Johnny Marr?","The Smiths","The Stone Roses","Oasis","Joy Division","Una delle band più influenti dell'indie inglese.","The Smiths There Is a Light That Never Goes Out"],
+[3,"Quale band inglese di synth-pop incise «Just Can't Get Enough» (1981)?","Depeche Mode","Duran Duran","Pet Shop Boys","Tears for Fears","Usavano soprattutto sintetizzatori.","Depeche Mode Just Can't Get Enough"],
+[3,"Quale band inglese girò in Sri Lanka il video di «Hungry Like the Wolf» (1982)?","Duran Duran","Spandau Ballet","Culture Club","Wham!","Erano tra le band più amate di MTV.","Duran Duran Hungry Like the Wolf"],
+[3,"Quale canzone dei Simple Minds è nel film «The Breakfast Club» (1985)?","«Don't You (Forget About Me)»","«Alive and Kicking»","«Take On Me»","«Shout»","Diventò il loro più grande successo in America.","Simple Minds Don't You Forget About Me"],
+[3,"Quale duo inglese incise «Everybody Wants to Rule the World» (1985)?","Tears for Fears","Wham!","Pet Shop Boys","Eurythmics","Il nome del gruppo viene da un libro di psicologia.","Tears for Fears Everybody Wants to Rule the World"],
+[3,"Quale band australiana incise «Need You Tonight» (1987)?","INXS","AC/DC","Midnight Oil","Men at Work","Il cantante era Michael Hutchence.","INXS Need You Tonight"],
+[3,"Da quale città americana vengono i R.E.M.?","Athens, Georgia","Seattle","Boston","Detroit","Erano i re del «college rock».","R.E.M. The One I Love"],
+[3,"Quale band influenzò molto Kurt Cobain, con «Where Is My Mind?» (1988)?","Pixies","Sonic Youth","R.E.M.","Hüsker Dü","Cobain disse di aver cercato di copiare il loro stile «piano-forte».","Pixies Where Is My Mind"],
+[3,"In quale città nacquero i Red Hot Chili Peppers, nel 1983?","Los Angeles","San Francisco","Seattle","New York","Mescolano funk, punk e rock.","Red Hot Chili Peppers Give It Away"],
+[3,"Quale trio di New York passò dal punk al rap, con «(You Gotta) Fight for Your Right» (1986)?","Beastie Boys","Run-DMC","Public Enemy","Rage Against the Machine","Furono tra i primi bianchi ad avere successo col rap.","Beastie Boys Fight for Your Right"],
+[3,"Con quale gruppo rap gli Aerosmith rifecero «Walk This Way» nel 1986?","Run-DMC","Public Enemy","Beastie Boys","N.W.A","Fu il primo grande incontro tra rock e rap.","Run DMC Aerosmith Walk This Way"],
+[3,"Quale cantante canadese incise «Summer of '69» (1984)?","Bryan Adams","Neil Young","Alanis Morissette","Corey Hart","Racconta la sua prima band e la sua prima chitarra.","Bryan Adams Summer of 69"],
+[3,"Quale cantante, chiamata «la regina del rock», tornò al successo con «What's Love Got to Do with It» (1984)?","Tina Turner","Pat Benatar","Cher","Janis Joplin","Fu un ritorno clamoroso a 44 anni.","Tina Turner What's Love Got to Do with It"],
+[3,"Chi incise «I Love Rock 'n' Roll» (1981)?","Joan Jett & the Blackhearts","Blondie","Pat Benatar","The Runaways","Era una cover di una band inglese poco conosciuta.","Joan Jett I Love Rock n Roll"],
+[3,"Chi organizzò il Live Aid del 1985 insieme a Midge Ure?","Bob Geldof","Bono","Freddie Mercury","Sting","Bob Geldof era il cantante dei Boomtown Rats.",""],
+[3,"Come si chiamava il gruppo di star inglesi che incise «Do They Know It's Christmas?» (1984)?","Band Aid","USA for Africa","Live Aid","Artists United","Raccolse fondi contro la carestia in Etiopia.","Band Aid Do They Know It's Christmas"],
+[3,"Chi scrisse «We Are the World» (1985), cantata da tante star americane?","Michael Jackson e Lionel Richie","Bob Dylan e Bruce Springsteen","Stevie Wonder e Ray Charles","Prince e Madonna","Il gruppo si chiamava USA for Africa.","We Are the World"],
+[3,"In che anno arrivò nei negozi il compact disc (CD)?","1982","1975","1990","1995","Il primo album venduto su CD fu di Billy Joel, in Giappone.",""],
+[3,"Con quale cantante lirica Freddie Mercury incise «Barcelona» (1987)?","Montserrat Caballé","Maria Callas","Cecilia Bartoli","Renata Tebaldi","La canzone fu l'inno delle Olimpiadi di Barcellona del 1992.","Freddie Mercury Montserrat Caballe Barcelona"],
+[3,"In quale paese si tenne la prima edizione del festival Rock in Rio, nel 1985?","Brasile","Argentina","Portogallo","Messico","Ci suonarono Queen, AC/DC e Iron Maiden.",""],
+[3,"Come si chiamava il festival metal nato nel 1980 a Castle Donington, in Inghilterra?","Monsters of Rock","Wacken","Download","Gods of Metal","Ospitò AC/DC, Iron Maiden, Metallica e tanti altri.",""],
+[3,"Come si chiama l'album di Vasco Rossi del 1983 che contiene «Vita spericolata»?","Bollicine","Albachiara","Siamo solo noi","C'è chi dice no","Fu uno degli album più venduti di Vasco.","Vasco Rossi Bollicine"],
+[3,"Quale cantante emiliano di blues rock è soprannominato «Sugar»?","Zucchero","Ligabue","Vasco Rossi","Pino Daniele","Il suo album «Blue's» (1987) contiene «Senza una donna».","Zucchero Senza una donna"],
+[3,"Quale canzone di Gianna Nannini del 1986 è uno dei suoi più grandi successi?","«Bello e impossibile»","«Albachiara»","«Sei bellissima»","«Vita spericolata»","Fu un successo anche in Germania e Svizzera.","Gianna Nannini Bello e impossibile"],
+[3,"Quale chitarrista napoletano suonò nel 1981 in Piazza del Plebiscito davanti a circa 200.000 persone?","Pino Daniele","Edoardo Bennato","James Senese","Enzo Avitabile","Univa blues, jazz e musica napoletana.","Pino Daniele Napule è"],
+[3,"Quale artista suonò nel 1980 allo stadio San Siro di Milano davanti a circa 100.000 persone?","Bob Marley","Bruce Springsteen","Queen","Rolling Stones","Fu uno dei concerti più grandi mai visti in Italia fino ad allora.",""],
+[3,"Quale chitarrista incise «Surfing with the Alien» (1987), album strumentale di successo?","Joe Satriani","Steve Vai","Yngwie Malmsteen","Eric Johnson","È stato insegnante di chitarra di Steve Vai e Kirk Hammett.","Joe Satriani Surfing with the Alien"],
+[3,"Quale chitarrista svedese unì il metal alla musica classica, suonando velocissimo?","Yngwie Malmsteen","Joe Satriani","Steve Vai","Ritchie Blackmore","Si ispirava a Paganini e Bach.","Yngwie Malmsteen Far Beyond the Sun"],
+[3,"Quale fu il primo album solista di Ozzy Osbourne (1980), con «Crazy Train»?","Blizzard of Ozz","Paranoid","Bark at the Moon","No More Tears","Il chitarrista era il giovane Randy Rhoads.","Ozzy Osbourne Crazy Train"],
+[3,"Quale cantante rese famoso il gesto delle «corna» con la mano nel metal?","Ronnie James Dio","Ozzy Osbourne","Lemmy","Bruce Dickinson","Diceva di averlo imparato dalla nonna italiana.","Dio Holy Diver"],
+[3,"Quale band incise «Here I Go Again» nella famosa versione del 1987?","Whitesnake","Def Leppard","Bon Jovi","Europe","Il cantante David Coverdale aveva cantato anche nei Deep Purple.","Whitesnake Here I Go Again"],
+[3,"Quale successo dei Van Halen del 1984 si apre con un riff di sintetizzatore?","«Jump»","«Panama»","«Eruption»","«Hot for Teacher»","Fu il loro unico numero uno in America.","Van Halen Jump"],
+[3,"Quale canzone di Huey Lewis and the News è nel film «Ritorno al futuro» (1985)?","«The Power of Love»","«Danger Zone»","«Eye of the Tiger»","«Footloose»","Marty McFly la suona anche con la sua band all'inizio del film.","Huey Lewis The Power of Love"],
+[3,"In «Ritorno al futuro» (1985), quale canzone suona Marty McFly alla festa del 1955?","«Johnny B. Goode»","«Rock Around the Clock»","«Tutti Frutti»","«Hound Dog»","Nel film, il cugino di Chuck Berry lo chiama al telefono per fargliela sentire.","Back to the Future Johnny B Goode"],
+[3,"Quale canzone di Kenny Loggins è nel film «Top Gun» (1986)?","«Danger Zone»","«Footloose»","«Take My Breath Away»","«Highway to the Danger»","Accompagna le scene dei jet in volo.","Kenny Loggins Danger Zone"],
+[3,"Nel 1989 il primo Grammy per il miglior album hard rock/metal andò a sorpresa a:","Jethro Tull","Metallica","AC/DC","Iron Maiden","Tutti si aspettavano i Metallica, che poi lo vinsero negli anni dopo.",""],
+[3,"Quale band di Lemmy incise «Ace of Spades» (1980)?","Motörhead","Saxon","Iron Maiden","Venom","«Asso di picche»: una canzone veloce e potentissima.","Motorhead Ace of Spades"],
+[3,"Quale band di Manchester incise «Love Will Tear Us Apart» (1980)?","Joy Division","The Smiths","New Order","The Cure","È considerata una delle canzoni più belle degli anni '80.","Joy Division Love Will Tear Us Apart"],
+[3,"Quale brano dei New Order (1983) è il disco a 12 pollici più venduto della storia?","«Blue Monday»","«True Faith»","«Regret»","«Enjoy the Silence»","Univa rock ed elettronica da ballare.","New Order Blue Monday"],
+[3,"Quale canzone dei Clash del 1982 chiede se restare o andare?","«Should I Stay or Should I Go»","«London Calling»","«Rock the Casbah»","«Train in Vain»","È tornata famosa grazie alla serie «Stranger Things».","The Clash Should I Stay or Should I Go"],
+[3,"Chi suonò nel 1988 a Berlino Est davanti a centinaia di migliaia di persone, un anno prima della caduta del Muro?","Bruce Springsteen","U2","Queen","David Bowie","Fu uno dei concerti più grandi della storia tedesca.",""],
+[3,"Quale duo, con Annie Lennox, incise «Sweet Dreams (Are Made of This)» (1983)?","Eurythmics","Yazoo","Roxette","Tears for Fears","Annie Lennox aveva i capelli corti arancioni e un look da uomo d'affari.","Eurythmics Sweet Dreams"],
+[3,"Quale band femminile incise «Walk Like an Egyptian» (1986)?","The Bangles","The Go-Go's","Heart","Bananarama","Il video mostra tante persone che camminano come le figure egizie.","The Bangles Walk Like an Egyptian"],
+[3,"Quale band incise «Epic» (1989), mescolando metal e rap?","Faith No More","Living Colour","Red Hot Chili Peppers","Anthrax","Il cantante era Mike Patton.","Faith No More Epic"],
+[3,"Quale chitarrista texano riportò il blues al successo con «Pride and Joy» (1983)?","Stevie Ray Vaughan","Gary Moore","Eric Clapton","Billy Gibbons","Era famoso per il suono potente della sua Stratocaster.","Stevie Ray Vaughan Pride and Joy"],
+[3,"Quale è l'album di debutto più venduto della storia negli Stati Uniti?","«Appetite for Destruction» dei Guns N' Roses","«Boston» dei Boston","«Ten» dei Pearl Jam","«Led Zeppelin I»","Uscì nel 1987 e vendette decine di milioni di copie.","Guns N Roses Sweet Child o Mine"],
+[3,"Quale band incise «I Want to Know What Love Is» (1984) con un coro gospel?","Foreigner","Journey","Toto","REO Speedwagon","Fu il loro unico numero uno sia in Inghilterra che in America.","Foreigner I Want to Know What Love Is"],
+[3,"Come si chiama il film-documentario degli U2 del 1988, girato in America?","Rattle and Hum","Under a Blood Red Sky","Zoo TV","Achtung Baby","Racconta il loro incontro con la musica americana.","U2 Desire"],
+[3,"Quale band irlandese mescolava punk e musica folk, con «Fairytale of New York» (1987)?","The Pogues","U2","Thin Lizzy","The Cranberries","È una delle canzoni di Natale più amate in Inghilterra.","The Pogues Fairytale of New York"],
+[3,"Per quale film i Queen scrissero «A Kind of Magic» (1986)?","Highlander","Flash Gordon","Top Gun","Ritorno al futuro","Il film racconta guerrieri immortali.","Queen A Kind of Magic"],
+[3,"Di quale film del 1980 i Queen scrissero tutta la colonna sonora?","Flash Gordon","Highlander","Star Wars","Superman","Il tema «Flash» è famosissimo.","Queen Flash"],
+[3,"In che anno i Kiss si mostrarono per la prima volta senza trucco, in TV?","1983","1975","1990","1996","Nel 1996 tornarono a truccarsi per una grande reunion.",""],
+[3,"In quale zona degli Stati Uniti nacque il thrash metal di Metallica, Exodus e Testament?","Bay Area di San Francisco","New York","Seattle","Texas","I locali della zona erano pieni di band velocissime.",""],
+[3,"Chi era il cantante della band hardcore punk Black Flag?","Henry Rollins","Jello Biafra","Ian MacKaye","Joey Ramone","Il loro logo erano quattro barre nere.",""],
+[3,"Quale etichetta di Seattle lanciò il grunge alla fine degli anni '80?","Sub Pop","Sun Records","Motown","Def Jam","Pubblicò i primi dischi di Nirvana e Soundgarden.",""],
+[3,"Quale band di Manchester pubblicò nel 1989 un primo album considerato un capolavoro?","The Stone Roses","Oasis","Happy Mondays","Blur","Fu l'inizio della scena «Madchester».","The Stone Roses I Wanna Be Adored"],
+[3,"Quale band australiana incise «Beds Are Burning» (1987)?","Midnight Oil","INXS","AC/DC","Crowded House","Parla dei diritti degli aborigeni australiani.","Midnight Oil Beds Are Burning"],
+[3,"Quale band incise «Don't Dream It's Over» (1986)?","Crowded House","INXS","Simple Minds","Toto","Una ballata tra le più amate degli anni '80.","Crowded House Don't Dream It's Over"],
+[3,"Quale canzone dei Rush del 1981 porta il nome di un personaggio di Mark Twain?","«Tom Sawyer»","«Huckleberry Finn»","«Peter Pan»","«Robinson Crusoe»","È una delle loro canzoni più famose.","Rush Tom Sawyer"],
+[3,"Quale band incise «We're Not Gonna Take It» (1984)?","Twisted Sister","Quiet Riot","Mötley Crüe","Poison","Il video era una specie di cartone animato con attori.","Twisted Sister We're Not Gonna Take It"],
+[3,"Quale fu il primo album heavy metal al numero uno della classifica americana (1983)?","«Metal Health» dei Quiet Riot","«Back in Black» degli AC/DC","«Kill 'Em All» dei Metallica","«Pyromania» dei Def Leppard","Conteneva «Cum On Feel the Noize».","Quiet Riot Metal Health"],
+[3,"Quale album di Vasco Rossi del 1981 ha il titolo di una canzone che è un inno dei suoi fan?","Siamo solo noi","Bollicine","Gli spari sopra","Nessun pericolo... per te","I fan la cantano a tutti i concerti.","Vasco Rossi Siamo solo noi"],
+[3,"Quale band francese dal viso argentato, famosa in Italia, incise «Galactica»?","Rockets","Daft Punk","Kraftwerk","Space","Il loro look era da alieni dello spazio.","Rockets Galactica"],
+[3,"Quale cantante rock italiana incise «Non sono una signora» (1982)?","Loredana Bertè","Gianna Nannini","Donatella Rettore","Patty Pravo","La canzone è di Ivano Fossati.","Loredana Berte Non sono una signora"],
 [4,"Quale band incise «Smells Like Teen Spirit» (1991)?","Nirvana","Pearl Jam","Soundgarden","Alice in Chains","Con l'album «Nevermind» il grunge arrivò in tutto il mondo.","Nirvana Smells Like Teen Spirit"],
 [4,"Da quale città americana veniva il «grunge»?","Seattle","Chicago","Detroit","Austin","Nirvana, Pearl Jam, Soundgarden e Alice in Chains vengono tutti da lì o dai dintorni.",""],
 [4,"Chi è il cantante dei Pearl Jam?","Eddie Vedder","Chris Cornell","Layne Staley","Scott Weiland","Il primo album dei Pearl Jam, «Ten», uscì nel 1991.","Pearl Jam Alive"],
@@ -275,7 +646,93 @@ const Q=[
 [4,"Quale band mescolava rap e metal, con il chitarrista Tom Morello?","Rage Against the Machine","Limp Bizkit","Korn","Beastie Boys","Morello inventava suoni strani con la chitarra, simili a quelli di un DJ.","Rage Against the Machine Killing in the Name"],
 [4,"Quale band irlandese incise «Zombie» (1994)?","The Cranberries","U2","The Corrs","Thin Lizzy","La cantante Dolores O'Riordan aveva una voce unica.","The Cranberries Zombie"],
 [4,"Chi fondò i Foo Fighters nel 1994, dopo aver suonato la batteria nei Nirvana?","Dave Grohl","Krist Novoselic","Taylor Hawkins","Chad Smith","Nel primo disco suonò lui quasi tutti gli strumenti.","Foo Fighters Everlong"],
-
+[4,"Contro quale grande società di biglietti si batterono i Pearl Jam nel 1994, per prezzi più bassi?","Ticketmaster","Spotify","MTV","Live Nation","Rinunciarono a molti concerti pur di tenere bassi i prezzi.","Pearl Jam Even Flow"],
+[4,"Quale band grunge di Seattle aveva il cantante Layne Staley?","Alice in Chains","Pearl Jam","Soundgarden","Mudhoney","Il loro suono era più cupo e metallico.","Alice in Chains Man in the Box"],
+[4,"Quale band di San Diego incise «Plush» (1992)?","Stone Temple Pilots","Pearl Jam","Bush","Live","Furono spesso paragonati ai Pearl Jam.","Stone Temple Pilots Plush"],
+[4,"Quale band di Chicago, con Billy Corgan, pubblicò il doppio album «Mellon Collie and the Infinite Sadness» (1995)?","Smashing Pumpkins","Pearl Jam","Weezer","R.E.M.","Contiene «1979» e «Tonight, Tonight».","Smashing Pumpkins 1979"],
+[4,"Quale festival itinerante nacque nel 1991, ideato da Perry Farrell?","Lollapalooza","Coachella","Ozzfest","Warped Tour","Portò in giro l'alternative rock in tutta l'America.",""],
+[4,"Come si chiamava il festival del 1994 per i 25 anni di Woodstock?","Woodstock '94","Woodstock II","Live Aid","Lollapalooza","Pioveva tanto che fu soprannominato «Mudstock».",""],
+[4,"Come si chiamano i fratelli Gallagher degli Oasis?","Liam e Noel","Ray e Dave","Malcolm e Angus","Eddie e Alex","Litigavano spessissimo, anche sul palco.","Oasis Live Forever"],
+[4,"Dove suonarono gli Oasis nel 1996 davanti a circa 250.000 persone in due sere?","Knebworth","Wembley","Glastonbury","Hyde Park","Più di due milioni di persone avevano chiesto i biglietti.",""],
+[4,"Quale canzone dei Blur del 1997 ha un ritornello urlato «woo-hoo»?","«Song 2»","«Parklife»","«Girls & Boys»","«Coffee & TV»","Dura solo due minuti ed è usata negli stadi e nei videogiochi.","Blur Song 2"],
+[4,"Quale cantante dei Blur creò poi il gruppo a cartoni animati Gorillaz?","Damon Albarn","Liam Gallagher","Thom Yorke","Jarvis Cocker","I Gorillaz sono una band «virtuale» disegnata.","Gorillaz Feel Good Inc"],
+[4,"Quale band, guidata da Jarvis Cocker, incise «Common People» (1995)?","Pulp","Blur","Suede","Oasis","Racconta una ragazza ricca che vuole vivere «come la gente comune».","Pulp Common People"],
+[4,"Quale fu il primo successo dei Radiohead (1992)?","«Creep»","«Karma Police»","«No Surprises»","«Paranoid Android»","All'inizio la band quasi la odiava perché la chiedevano sempre.","Radiohead Creep"],
+[4,"Chi è il cantante dei Radiohead?","Thom Yorke","Chris Martin","Matt Bellamy","Damon Albarn","Ha una voce acuta e malinconica.",""],
+[4,"Quale canzone dei Verve del 1997 usa un campionamento orchestrale di una canzone dei Rolling Stones?","«Bitter Sweet Symphony»","«Wonderwall»","«Song 2»","«Common People»","Per anni i diritti andarono a Jagger e Richards.","The Verve Bitter Sweet Symphony"],
+[4,"Quale ballata acustica dei Green Day (1997) viene suonata a tante feste di fine scuola?","«Good Riddance (Time of Your Life)»","«Basket Case»","«American Idiot»","«Boulevard of Broken Dreams»","È l'opposto del loro punk veloce: solo chitarra e archi.","Green Day Good Riddance"],
+[4,"Quale album degli Offspring (1994) è il più venduto della storia per un'etichetta indipendente?","Smash","Americana","Ignition","Ixnay on the Hombre","Contiene «Self Esteem» e «Come Out and Play».","The Offspring Self Esteem"],
+[4,"Quale band pop punk incise «All the Small Things» (1999)?","Blink-182","Green Day","Sum 41","Good Charlotte","Il video prendeva in giro le boy band.","Blink-182 All the Small Things"],
+[4,"Quale band ambientò il video di «Buddy Holly» (1994) nella serie TV «Happy Days»?","Weezer","Green Day","Beck","Foo Fighters","Il video fu incluso nel CD di installazione di Windows 95.","Weezer Buddy Holly"],
+[4,"Chi incise «Loser» (1994), mescolando rock, folk e rap?","Beck","Eminem","Kid Rock","Moby","Beck registrò il pezzo quasi per gioco.","Beck Loser"],
+[4,"Quale album dei Red Hot Chili Peppers del 1999 segnò il ritorno del chitarrista John Frusciante?","Californication","Blood Sugar Sex Magik","By the Way","One Hot Minute","Contiene «Scar Tissue» e «Otherside».","Red Hot Chili Peppers Californication"],
+[4,"Quale ballata dei Metallica del 1991 conquistò anche chi non ascoltava metal?","«Nothing Else Matters»","«Enter Sandman»","«One»","«Master of Puppets»","Inizia con un arpeggio di chitarra semplice e famosissimo.","Metallica Nothing Else Matters"],
+[4,"Con quale orchestra suonarono i Metallica nell'album dal vivo «S&M» (1999)?","San Francisco Symphony","Berliner Philharmoniker","London Symphony Orchestra","Orchestra della Scala","«S&M» sta per «Symphony and Metallica».","Metallica S&M"],
+[4,"Quali due album dei Guns N' Roses uscirono lo stesso giorno nel 1991?","Use Your Illusion I e II","Appetite e Lies","Chinese Democracy e Spaghetti Incident","Ten e Vs.","Insieme contenevano più di 30 canzoni.","Guns N Roses November Rain"],
+[4,"Quale ballata dei Guns N' Roses dura quasi 9 minuti e ha un video con un matrimonio?","«November Rain»","«Don't Cry»","«Patience»","«Sweet Child o' Mine»","Il video è tra i più visti degli anni '90.","Guns N Roses November Rain"],
+[4,"Quale canzone degli Aerosmith è nel film «Armageddon» (1998)?","«I Don't Want to Miss a Thing»","«Dream On»","«Crazy»","«Walk This Way»","Nel film recitava Liv Tyler, figlia del cantante Steven Tyler.","Aerosmith I Don't Want to Miss a Thing"],
+[4,"Quale canzone di Bryan Adams del 1991 restò 16 settimane al numero uno in Inghilterra?","«(Everything I Do) I Do It for You»","«Summer of '69»","«Heaven»","«Run to You»","Era la colonna sonora del film «Robin Hood».","Bryan Adams Everything I Do"],
+[4,"Quale canzone degli Scorpions (1990), con un famoso fischio, racconta i cambiamenti in Europa dopo la caduta del Muro?","«Wind of Change»","«Still Loving You»","«Rock You Like a Hurricane»","«Send Me an Angel»","È uno dei singoli più venduti di sempre in Germania.","Scorpions Wind of Change"],
+[4,"Dove si tenne nel 1990 il grande concerto «The Wall – Live in Berlin» di Roger Waters?","A Potsdamer Platz, dove prima c'era il Muro","Allo stadio Olimpico","Davanti al Reichstag","All'aeroporto di Tempelhof","Alla fine fu abbattuto un muro gigante sul palco.",""],
+[4,"In quale album dei Queen (1991) c'è «The Show Must Go On»?","Innuendo","The Miracle","A Kind of Magic","Made in Heaven","Freddie Mercury cantò in modo straordinario, pur essendo già malato.","Queen The Show Must Go On"],
+[4,"Dove si tenne nel 1992 il grande concerto in ricordo di Freddie Mercury?","Allo stadio di Wembley","Al Madison Square Garden","A Hyde Park","A Montreux","Suonarono Metallica, Guns N' Roses, David Bowie, Elton John e tanti altri.",""],
+[4,"Quale film comico del 1992 fece tornare «Bohemian Rhapsody» in classifica, con una scena in macchina?","Fusi di testa (Wayne's World)","Scuola di rock","Bill & Ted","Ritorno al futuro","I protagonisti scuotono la testa a tempo nel pezzo hard rock.","Queen Bohemian Rhapsody Wayne's World"],
+[4,"Quale band incise «Losing My Religion» (1991), con un mandolino in primo piano?","R.E.M.","U2","The Cranberries","Counting Crows","Il titolo è un modo di dire americano: «perdere la pazienza».","R.E.M. Losing My Religion"],
+[4,"Quale band di Bakersfield, in California, lanciò il «nu metal» nel 1994?","Korn","Limp Bizkit","Linkin Park","Slipknot","Usavano chitarre a sette corde accordate molto basse.","Korn Freak on a Leash"],
+[4,"Di quale band industrial è la mente Trent Reznor?","Nine Inch Nails","Rammstein","Ministry","Tool","Reznor ha poi vinto anche un Oscar per una colonna sonora.","Nine Inch Nails Hurt"],
+[4,"Quale band texana inventò il «groove metal» con «Cowboys from Hell» (1990)?","Pantera","Slayer","Megadeth","Sepultura","Il chitarrista Dimebag Darrell era un fenomeno.","Pantera Cowboys from Hell"],
+[4,"Da quale paese viene la band metal Sepultura?","Brasile","Portogallo","Argentina","Spagna","Usavano anche ritmi e percussioni brasiliane.","Sepultura Roots Bloody Roots"],
+[4,"Quale band tedesca usa lanciafiamme sul palco e incise «Du hast» (1997)?","Rammstein","Scorpions","Kraftwerk","Accept","Cantano quasi sempre in tedesco.","Rammstein Du hast"],
+[4,"Chi produsse «Nevermind» dei Nirvana e poi suonò la batteria nei Garbage?","Butch Vig","Dave Grohl","Rick Rubin","Steve Albini","I Garbage avevano la cantante scozzese Shirley Manson.","Garbage Stupid Girl"],
+[4,"Quale band, con la cantante Gwen Stefani, incise «Don't Speak» (1996)?","No Doubt","The Cranberries","Garbage","Hole","Partirono dallo ska, poi passarono al pop rock.","No Doubt Don't Speak"],
+[4,"Quale cantante canadese pubblicò «Jagged Little Pill» (1995), con «Ironic»?","Alanis Morissette","Avril Lavigne","Sheryl Crow","Shania Twain","È uno degli album più venduti degli anni '90.","Alanis Morissette Ironic"],
+[4,"Quale cantante rese famosa nel 1994 una cover di «Hallelujah» di Leonard Cohen?","Jeff Buckley","Bono","Rufus Wainwright","Chris Cornell","La sua versione è considerata una delle cover più belle di sempre.","Jeff Buckley Hallelujah"],
+[4,"Quale album di Santana del 1999, con «Smooth», vinse 8 Grammy in una sola sera?","Supernatural","Abraxas","Shaman","Caravanserai","Fu un ritorno incredibile, trent'anni dopo Woodstock.","Santana Smooth"],
+[4,"Chi incise «Are You Gonna Go My Way» (1993)?","Lenny Kravitz","Prince","Ben Harper","Jimi Hendrix","Kravitz suona quasi tutti gli strumenti nei suoi dischi.","Lenny Kravitz Are You Gonna Go My Way"],
+[4,"Quale band hard rock ebbe successo nel 1991 con la ballata acustica «More Than Words»?","Extreme","Mr. Big","Bon Jovi","Skid Row","Bastano una chitarra acustica e due voci.","Extreme More Than Words"],
+[4,"Nel 1990 Vasco Rossi tenne il suo primo grande concerto in quale stadio?","San Siro","Olimpico","Maradona","Dall'Ara","Da allora gli stadi sono diventati la sua casa.","Vasco Rossi Albachiara San Siro"],
+[4,"Quale cantante rock emiliano esordì nel 1990 con «Balliamo sul mondo»?","Luciano Ligabue","Vasco Rossi","Zucchero","Francesco Guccini","Vinse subito con quella canzone un festival per giovani.","Ligabue Balliamo sul mondo"],
+[4,"Quale film del 1998 fu diretto dal cantante Luciano Ligabue?","Radiofreccia","Jack Frusciante è uscito dal gruppo","Marrakech Express","Notte prima degli esami","Racconta una radio libera di provincia negli anni '70.",""],
+[4,"Come si chiama l'album dei Litfiba del 1990 con il brano più famoso della band?","El diablo","17 re","Spirito","Terremoto","Il cantante Piero Pelù è famoso per la sua energia sul palco.","Litfiba El diablo"],
+[4,"Quale band di Manuel Agnelli pubblicò «Hai paura del buio?» (1997)?","Afterhours","Marlene Kuntz","Verdena","Subsonica","È uno degli album più importanti del rock italiano.","Afterhours Male di miele"],
+[4,"Quale band torinese, nata nel 1996, unisce rock ed elettronica?","Subsonica","Negrita","Bluvertigo","Linea 77","Il cantante è Samuel.","Subsonica Tutti i miei sbagli"],
+[4,"Quale band rock comica arrivò seconda a Sanremo 1996 con «La terra dei cachi»?","Elio e le Storie Tese","Articolo 31","Pitura Freska","Skiantos","Sono anche musicisti bravissimi.","Elio e le Storie Tese La terra dei cachi"],
+[4,"Quale band toscana incise «Mama Maé» (1997)?","Negrita","Litfiba","Timoria","Subsonica","Il nome viene da una canzone dei Rolling Stones.","Negrita Mama Mae"],
+[4,"In quale band rock bresciana cantava Francesco Renga negli anni '90?","Timoria","Negrita","Litfiba","Afterhours","«Viaggio senza vento» (1993) è il loro album più famoso.","Timoria Senza vento"],
+[4,"Con quale tenore Zucchero incise «Miserere» (1992)?","Luciano Pavarotti","Andrea Bocelli","Plácido Domingo","José Carreras","La parte cantata da Bocelli nel provino fece nascere la sua carriera.","Zucchero Pavarotti Miserere"],
+[4,"Quale tenore organizzava a Modena concerti con star rock come Bono e Sting?","Luciano Pavarotti","Andrea Bocelli","José Carreras","Plácido Domingo","Si chiamavano «Pavarotti & Friends».",""],
+[4,"Quale programma del 1999 permetteva di scambiare canzoni MP3 su internet, sconvolgendo le case discografiche?","Napster","Spotify","iTunes","YouTube","Fu chiuso dopo le cause dei musicisti, tra cui i Metallica.",""],
+[4,"Quale album dal vivo acustico di Eric Clapton (1992) è tra i più venduti di sempre?","Unplugged","Slowhand","461 Ocean Boulevard","From the Cradle","Fece parte della serie di concerti acustici di MTV.","Eric Clapton Layla Unplugged"],
+[4,"Quale album dei Pink Floyd uscì nel 1994?","The Division Bell","Animals","The Final Cut","A Momentary Lapse of Reason","Contiene il brano «High Hopes».","Pink Floyd High Hopes"],
+[4,"Quale successo degli Oasis del 1996 è cantato da Noel Gallagher invece che da Liam?","«Don't Look Back in Anger»","«Wonderwall»","«Supersonic»","«Live Forever»","Il pubblico la canta sempre in coro.","Oasis Don't Look Back in Anger"],
+[4,"Chi scrive quasi tutte le canzoni degli Oasis?","Noel Gallagher","Liam Gallagher","Paul Arthurs","Gem Archer","Liam è soprattutto la voce.",""],
+[4,"Quale band di Brian Molko incise «Pure Morning» (1998)?","Placebo","Muse","Suede","Garbage","Molko ha una voce acuta inconfondibile.","Placebo Pure Morning"],
+[4,"Come si chiama la cantante calva degli Skunk Anansie?","Skin","Shirley","Dolores","Siouxsie","Ha una voce potentissima.","Skunk Anansie Hedonism"],
+[4,"Quale gruppo elettronico dall'attitudine punk incise «Firestarter» (1996)?","The Prodigy","The Chemical Brothers","Daft Punk","Massive Attack","Univano rave, punk e rock.","The Prodigy Firestarter"],
+[4,"Quale band australiana di ragazzini di 15 anni ebbe successo con «Tomorrow» (1994)?","Silverchair","INXS","Midnight Oil","Powderfinger","Li chiamavano «i Nirvana in miniatura».","Silverchair Tomorrow"],
+[4,"Quale canzone degli Smash Mouth (1999) è diventata famosa grazie al film «Shrek»?","«All Star»","«Walkin' on the Sun»","«I'm a Believer»","«Holiday»","Nel film c'è anche la loro versione di «I'm a Believer».","Smash Mouth All Star"],
+[4,"Quale canzone dei Goo Goo Dolls fu scritta per il film «City of Angels» (1998)?","«Iris»","«Slide»","«Name»","«Black Balloon»","È rimasta in classifica per mesi.","Goo Goo Dolls Iris"],
+[4,"Quale capo d'abbigliamento diventò il simbolo del look grunge?","La camicia di flanella a quadri","Il chiodo di pelle con le borchie","La giacca a frange","Il completo con la cravatta","A Seattle fa freddo, e la flanella era comoda ed economica.",""],
+[4,"Come entrò Kurt Cobain sul palco del Reading Festival nel 1992?","Su una sedia a rotelle, per scherzo","Calato dall'alto con una corda","Su una moto","Da una botola sotto il palco","Prendeva in giro le voci sulla sua salute.","Nirvana Live at Reading"],
+[4,"Quale band scozzese pubblicò «Screamadelica» (1991), unendo rock e musica da ballo?","Primal Scream","Simple Minds","Travis","Franz Ferdinand","È un classico degli anni del «rave».","Primal Scream Movin' On Up"],
+[4,"Quale cantante incise «I'd Do Anything for Love (But I Won't Do That)» (1993)?","Meat Loaf","Bon Jovi","Bryan Adams","Aerosmith","Il video dura quasi otto minuti.","Meat Loaf I'd Do Anything for Love"],
+[4,"In quale città si tenne nel 1991 il gigantesco concerto «Monsters of Rock» con AC/DC e Metallica?","Mosca","Berlino","Varsavia","Praga","Fu un simbolo dell'apertura dopo la guerra fredda.",""],
+[4,"Quale band incise «Been Caught Stealing» (1990)?","Jane's Addiction","Faith No More","Pixies","Living Colour","Il cantante Perry Farrell inventò il Lollapalooza.","Jane's Addiction Been Caught Stealing"],
+[4,"Quale band rock incise nel 1990 una cover di «Hard to Handle» di Otis Redding?","The Black Crowes","Aerosmith","Lynyrd Skynyrd","Guns N' Roses","Il loro rock ricordava i Rolling Stones e i Faces.","The Black Crowes Hard to Handle"],
+[4,"Quale band incise «What's Up?» (1993), con la voce potente di Linda Perry?","4 Non Blondes","The Cranberries","Hole","No Doubt","Fu il loro unico grande successo.","4 Non Blondes What's Up"],
+[4,"Come si chiama il secondo album dei Radiohead (1995)?","The Bends","Pablo Honey","Kid A","Amnesiac","Contiene «High and Dry» e «Fake Plastic Trees».","Radiohead Fake Plastic Trees"],
+[4,"In quale paese si tiene il festival di Glastonbury, uno dei più grandi del mondo?","Inghilterra","Irlanda","Scozia","Stati Uniti","Si svolge in una fattoria del Somerset.",""],
+[4,"Quale festival rock nacque in Italia nel 1998 all'autodromo di Imola?","Heineken Jammin' Festival","Arezzo Wave","Gods of Metal","Rock in Roma","Poi si spostò in altre città.",""],
+[4,"Quale cantautrice siciliana, chiamata «la cantantessa», esordì con «Amore di plastica» (1996)?","Carmen Consoli","Elisa","Gianna Nannini","Irene Grandi","Suona la chitarra elettrica ed è di Catania.","Carmen Consoli Amore di plastica"],
+[4,"Quale cantante pop rock incise «Destinazione Paradiso» (1995)?","Gianluca Grignani","Luciano Ligabue","Max Pezzali","Eros Ramazzotti","Fu un enorme successo in Italia e in Sudamerica.","Gianluca Grignani Destinazione Paradiso"],
+[4,"Quale trio della provincia di Bergamo esordì nel 1999 con il suo primo album?","Verdena","Afterhours","Marlene Kuntz","Prozac+","Due di loro sono fratello e sorella.","Verdena Valvonauta"],
+[4,"Come si chiamava la riunione degli Eagles del 1994, che scherzava sul fatto che non si sarebbero mai riuniti?","Hell Freezes Over","Long Road Out of Eden","The Long Run","Back Together","Avevano detto che si sarebbero riuniti «quando l'inferno gelerà».","Eagles Hotel California Hell Freezes Over"],
+[4,"Quale canzone del 1995 riunì i tre Beatles rimasti su un vecchio provino di John Lennon?","«Free as a Bird»","«Now and Then»","«Let It Be»","«Imagine»","Uscì con il progetto «Anthology».","Beatles Free as a Bird"],
+[4,"Come si chiama l'album del 1994 in cui Jimmy Page e Robert Plant rifecero i Led Zeppelin con musicisti arabi?","No Quarter","Coda","Walking into Clarksdale","Mothership","Fu registrato anche in Marocco.","Page and Plant Kashmir No Quarter"],
+[4,"Quale canzone di Bruce Springsteen vinse l'Oscar nel 1994?","«Streets of Philadelphia»","«Born in the U.S.A.»","«Dancing in the Dark»","«The River»","Era nella colonna sonora del film «Philadelphia».","Bruce Springsteen Streets of Philadelphia"],
+[4,"Quale band di Long Beach mescolava ska, punk e reggae, con «Santeria» (1996)?","Sublime","No Doubt","Sugar Ray","The Offspring","Ebbero grande successo con l'album omonimo.","Sublime Santeria"],
+[4,"Quale festival metal itinerante fondarono Ozzy e Sharon Osbourne nel 1996?","Ozzfest","Lollapalooza","Monsters of Rock","Download","Lanciò molte band metal americane.",""],
+[4,"Quale video dei Beastie Boys del 1994 imitava i telefilm polizieschi anni '70?","«Sabotage»","«Intergalactic»","«Fight for Your Right»","«No Sleep till Brooklyn»","Lo diresse Spike Jonze.","Beastie Boys Sabotage"],
 [5,"Quale band di New York pubblicò «Is This It» (2001), rilanciando il rock chitarristico?","The Strokes","The Killers","Interpol","Yeah Yeah Yeahs","Dopo di loro arrivò un'ondata di nuove band «garage rock».","The Strokes Last Nite"],
 [5,"Quale duo incise «Seven Nation Army» (2003), oggi cantata negli stadi?","The White Stripes","The Black Keys","The Kills","Royal Blood","Il riff sembra suonato da un basso, ma è una chitarra con un effetto.","The White Stripes Seven Nation Army"],
 [5,"«Yellow» (2000) fu il primo grande successo di quale band?","Coldplay","Keane","Snow Patrol","Travis","Faceva parte del primo album dei Coldplay, «Parachutes».","Coldplay Yellow"],
@@ -289,7 +746,93 @@ const Q=[
 [5,"Chi è la cantante degli Evanescence, il gruppo di «Bring Me to Life» (2003)?","Amy Lee","Avril Lavigne","Hayley Williams","Dolores O'Riordan","Unisce rock pesante, pianoforte e voce lirica.","Evanescence Bring Me to Life"],
 [5,"Quale lettore musicale lanciato da Apple nel 2001 cambiò il modo di ascoltare la musica?","iPod","Walkman","Discman","Zune","Prometteva «mille canzoni in tasca».",""],
 [5,"Quale band armeno-americana incise «Chop Suey!» (2001)?","System of a Down","Deftones","Korn","Slipknot","Cambiano ritmo e stile in pochi secondi.","System of a Down Chop Suey"],
-
+[5,"Quale canzone dei Coldplay del 2002 ha un famoso giro di pianoforte che si ripete?","«Clocks»","«Yellow»","«Fix You»","«Paradise»","Vinse il Grammy come registrazione dell'anno.","Coldplay Clocks"],
+[5,"Quale canzone dei Coldplay del 2008, con archi e campane, parla di un re che ha perso il trono?","«Viva la Vida»","«Clocks»","«The Scientist»","«Speed of Sound»","Fu il loro primo numero uno in America.","Coldplay Viva la Vida"],
+[5,"Chi è il cantante dei Coldplay?","Chris Martin","Thom Yorke","Brandon Flowers","Matt Bellamy","Suona anche il pianoforte e la chitarra.",""],
+[5,"Quale canzone dei Muse (2006) è finita nel film «Twilight»?","«Supermassive Black Hole»","«Hysteria»","«Uprising»","«Starlight»","Il suo riff ricorda il funk e l'elettronica.","Muse Supermassive Black Hole"],
+[5,"Chi è il cantante degli Arctic Monkeys?","Alex Turner","Julian Casablancas","Pete Doherty","Liam Gallagher","Scrive testi pieni di ironia e dettagli.",""],
+[5,"Chi è il cantante degli Strokes?","Julian Casablancas","Alex Turner","Jack White","Karen O","Canta con una voce volutamente un po' «sporca».",""],
+[5,"Jack e Meg White dei White Stripes dicevano di essere fratello e sorella. In realtà erano:","Ex marito e moglie","Cugini","Padre e figlia","Due sconosciuti scelti a un provino","Era un gioco per far parlare solo della musica.","The White Stripes Fell in Love with a Girl"],
+[5,"Quale band americana è formata da tre fratelli e un cugino, la famiglia Followill?","Kings of Leon","The Killers","The Strokes","Hanson","Il loro successo più grande è «Use Somebody» (2008).","Kings of Leon Use Somebody"],
+[5,"Quale canzone dei Foo Fighters del 2005 Dave Grohl canta urlando con tutta la voce nel ritornello?","«Best of You»","«Everlong»","«My Hero»","«Learn to Fly»","Dal vivo il pubblico la canta con lui.","Foo Fighters Best of You"],
+[5,"Quale band di Josh Homme incise «No One Knows» (2002), con Dave Grohl alla batteria?","Queens of the Stone Age","Foo Fighters","Eagles of Death Metal","Kyuss","Il loro stile è un rock potente e ipnotico.","Queens of the Stone Age No One Knows"],
+[5,"Quale supergruppo del 2001 unì Chris Cornell ai musicisti dei Rage Against the Machine?","Audioslave","Velvet Revolver","Temple of the Dog","Them Crooked Vultures","Il loro successo più noto è «Like a Stone».","Audioslave Like a Stone"],
+[5,"Quale band univa Slash e altri ex Guns N' Roses al cantante Scott Weiland?","Velvet Revolver","Audioslave","Slash's Snakepit","Loaded","Il primo album uscì nel 2004.","Velvet Revolver Slither"],
+[5,"Quale canzone dei Green Day vinse il Grammy come registrazione dell'anno nel 2006?","«Boulevard of Broken Dreams»","«American Idiot»","«Wake Me Up When September Ends»","«Basket Case»","Racconta la solitudine di chi cammina da solo in città.","Green Day Boulevard of Broken Dreams"],
+[5,"Quale band emo pubblicò l'album «The Black Parade» (2006)?","My Chemical Romance","Fall Out Boy","Paramore","Panic! at the Disco","Era un concept album teatrale, quasi un'opera rock.","My Chemical Romance Welcome to the Black Parade"],
+[5,"Quale band incise «Sugar, We're Goin Down» (2005)?","Fall Out Boy","My Chemical Romance","Blink-182","Simple Plan","Sono di Chicago.","Fall Out Boy Sugar We're Goin Down"],
+[5,"Chi è la cantante dai capelli colorati dei Paramore?","Hayley Williams","Avril Lavigne","Amy Lee","Gwen Stefani","Il loro primo grande successo fu «Misery Business» (2007).","Paramore Misery Business"],
+[5,"Quale cantante canadese esordì con «Complicated» (2002) e «Sk8er Boi»?","Avril Lavigne","Alanis Morissette","Hayley Williams","Shania Twain","Portava la cravatta con la canottiera, un look copiato da tante ragazze.","Avril Lavigne Complicated"],
+[5,"Con quale rapper i Linkin Park incisero l'album «Collision Course» (2004)?","Jay-Z","Eminem","Kanye West","50 Cent","Mescolarono le loro canzoni con quelle del rapper.","Linkin Park Jay-Z Numb Encore"],
+[5,"Quale canzone dei Nickelback fu la più trasmessa dalle radio americane negli anni 2000?","«How You Remind Me»","«Photograph»","«Rockstar»","«Far Away»","I Nickelback sono canadesi.","Nickelback How You Remind Me"],
+[5,"Quale band metal dell'Iowa suona con maschere spaventose?","Slipknot","Korn","Mudvayne","Disturbed","Sono in nove sul palco.","Slipknot Duality"],
+[5,"Quale band inglese incise «I Believe in a Thing Called Love» (2003), con un falsetto altissimo?","The Darkness","Muse","Kaiser Chiefs","Franz Ferdinand","Riportarono il glam rock anni '70.","The Darkness I Believe in a Thing Called Love"],
+[5,"Da quale città vengono i Kaiser Chiefs?","Leeds","Londra","Glasgow","Dublino","Presero il nome da una squadra di calcio sudafricana.","Kaiser Chiefs Ruby"],
+[5,"Quale band londinese avevano Pete Doherty e Carl Barât?","The Libertines","Arctic Monkeys","Razorlight","Babyshambles","Il loro rock sgangherato influenzò tante band inglesi.","The Libertines Can't Stand Me Now"],
+[5,"Quale band incise «Chasing Cars» (2006)?","Snow Patrol","Keane","Coldplay","Travis","È una delle canzoni più trasmesse dalle radio inglesi del secolo.","Snow Patrol Chasing Cars"],
+[5,"Quale band inglese suonava rock senza chitarre, solo pianoforte, batteria e voce?","Keane","Coldplay","Muse","Snow Patrol","Il loro successo più noto è «Somewhere Only We Know».","Keane Somewhere Only We Know"],
+[5,"Da quale città inglese vengono i Kasabian?","Leicester","Manchester","Sheffield","Bristol","Il loro rock mescola elettronica e ritmi da stadio.","Kasabian Fire"],
+[5,"Come si chiama la cantante degli Yeah Yeah Yeahs, il gruppo di «Maps» (2003)?","Karen O","Debbie Harry","Hayley Williams","Shirley Manson","Sul palco è famosa per i costumi stravaganti.","Yeah Yeah Yeahs Maps"],
+[5,"Da quale città vengono gli Arcade Fire, autori di «Funeral» (2004)?","Montréal","Toronto","Vancouver","New York","Suonano con violini, fisarmoniche e tanti strumenti.","Arcade Fire Wake Up"],
+[5,"Chi è il cantante dei Killers?","Brandon Flowers","Chris Martin","Alex Turner","Caleb Followill","È nato a Las Vegas come la band.","The Killers Somebody Told Me"],
+[5,"Quale band australiana diventò famosa con «Are You Gonna Be My Girl» in una pubblicità dell'iPod?","Jet","Wolfmother","INXS","Silverchair","Il pezzo ricorda il rock anni '60.","Jet Are You Gonna Be My Girl"],
+[5,"Quale album degli AC/DC del 2008 arrivò al numero uno in mezzo mondo?","Black Ice","Stiff Upper Lip","Ballbreaker","Power Up","Era venduto in America solo in una catena di supermercati.","AC/DC Rock n Roll Train"],
+[5,"Quale album dei Metallica del 2003 è famoso perché non ha assoli di chitarra?","St. Anger","Load","Death Magnetic","Reload","Il suono del rullante divise molto i fan.","Metallica St Anger"],
+[5,"Quale canzone degli U2 del 2004 fu usata in una famosa pubblicità dell'iPod?","«Vertigo»","«Beautiful Day»","«One»","«Elevation»","Apple fece anche un iPod speciale degli U2.","U2 Vertigo"],
+[5,"Quale canzone degli U2 vinse il Grammy come canzone dell'anno nel 2001?","«Beautiful Day»","«Vertigo»","«With or Without You»","«Walk On»","Segnò il ritorno a un suono più semplice.","U2 Beautiful Day"],
+[5,"Quale successo dei Bon Jovi del 2000 è diventato un inno da stadio?","«It's My Life»","«Livin' on a Prayer»","«Always»","«Bed of Roses»","Nel testo citano Frank Sinatra.","Bon Jovi It's My Life"],
+[5,"Quale doppio album dei Red Hot Chili Peppers (2006) fu il loro primo numero uno in America?","Stadium Arcadium","By the Way","Californication","I'm with You","Contiene «Dani California» e «Snow (Hey Oh)».","Red Hot Chili Peppers Dani California"],
+[5,"Quale album dei Radiohead del 2000 sorprese tutti con un suono elettronico?","Kid A","OK Computer","The Bends","Pablo Honey","Lo pubblicarono quasi senza singoli e video.","Radiohead Everything in Its Right Place"],
+[5,"Come vendettero i Radiohead l'album «In Rainbows» nel 2007?","Ognuno pagava quanto voleva per scaricarlo","Solo su vinile","Solo ai concerti","Era gratis solo per un'ora","Fu una mossa rivoluzionaria per l'industria musicale.","Radiohead Nude"],
+[5,"In quale città gli Oasis si sciolsero nel 2009, dopo una lite nel camerino?","Parigi","Londra","Manchester","Milano","Noel annunciò che non poteva più lavorare con Liam.",""],
+[5,"Quale band inglese tornò in tour nel 2007-2008, dopo oltre vent'anni?","The Police","The Smiths","The Jam","Joy Division","Il tour fu tra i più ricchi di quegli anni.",""],
+[5,"Come si chiamavano i concerti del 2005 in tutto il mondo contro la povertà, vent'anni dopo il Live Aid?","Live 8","Band Aid 20","Live Earth","Concert for Africa","Si suonò anche al Circo Massimo di Roma.",""],
+[5,"Come si chiama il videogioco del 2005 in cui si suona con una chitarra di plastica?","Guitar Hero","Rock Band","SingStar","Just Dance","Ha fatto scoprire il rock classico a tantissimi ragazzi.",""],
+[5,"In quale film del 2003 Jack Black finge di essere un maestro e forma una band con i suoi alunni?","School of Rock","Tenacious D","Almost Famous","Rock Star","Alla fine i ragazzi suonano in un vero concorso tra band.",""],
+[5,"In che anno aprì il negozio di musica digitale iTunes Store?","2003","1999","2008","2012","Le canzoni costavano 99 centesimi l'una.",""],
+[5,"In che anno nacque YouTube?","2005","2001","2009","2012","Oggi è uno dei modi più usati per ascoltare musica.",""],
+[5,"Quale social network dei primi anni 2000 era usato dalle band per farsi conoscere?","MySpace","Instagram","TikTok","Snapchat","Ogni band aveva la sua pagina con le canzoni da ascoltare.",""],
+[5,"Dove tenne Ligabue nel 2005 un concerto con circa 165.000 persone paganti?","Campovolo, a Reggio Emilia","San Siro","Imola","Circo Massimo","Fu un record per un singolo artista in Italia.",""],
+[5,"Quale band milanese incise «Dedicato a te» (2003)?","Le Vibrazioni","Negramaro","Modà","Negrita","Fu uno dei tormentoni di quell'estate.","Le Vibrazioni Dedicato a te"],
+[5,"Quale cantante tornò nei Litfiba nel 2009, dopo dieci anni?","Piero Pelù","Ghigo Renzulli","Gianluca Grignani","Federico Fiumani","La reunion fece felici tantissimi fan.",""],
+[5,"Quale cantautrice rock vinse Sanremo 2001 con «Luce (tramonti a nord est)»?","Elisa","Carmen Consoli","Gianna Nannini","Irene Grandi","Prima cantava quasi solo in inglese.","Elisa Luce tramonti a nord est"],
+[5,"Quale band rock partecipò a Sanremo 2009 con «Il paese è reale»?","Afterhours","Subsonica","Marlene Kuntz","Verdena","Vinsero il premio della critica.","Afterhours Il paese è reale"],
+[5,"Da quale paese vengono The Hives, autori di «Hate to Say I Told You So» (2000)?","Svezia","Norvegia","Danimarca","Finlandia","Suonano sempre vestiti in bianco e nero.","The Hives Hate to Say I Told You So"],
+[5,"Quale band a cartoni animati incise «Clint Eastwood» (2001)?","Gorillaz","The Archies","Alvin Superstar","Daft Punk","I membri sono personaggi disegnati da Jamie Hewlett.","Gorillaz Clint Eastwood"],
+[5,"Con quale cantante i Queen tornarono in tour nel 2005?","Paul Rodgers","Adam Lambert","George Michael","Robbie Williams","Poi, dal 2012, il cantante è diventato Adam Lambert.",""],
+[5,"Dove tennero i Rolling Stones nel 2006 un concerto gratuito per circa un milione e mezzo di persone?","Sulla spiaggia di Copacabana, a Rio","A Hyde Park, Londra","Al Circo Massimo, Roma","A Central Park, New York","È uno dei concerti più affollati della storia.",""],
+[5,"In quale famosa piazza suonò Paul McCartney nel 2003?","La Piazza Rossa di Mosca","Piazza San Marco a Venezia","Times Square a New York","Piazza del Popolo a Roma","Negli anni '60 i dischi dei Beatles erano vietati in Unione Sovietica.",""],
+[5,"Di quale band è la canzone «Hurt», rifatta da Johnny Cash nel 2002?","Nine Inch Nails","Pearl Jam","Soundgarden","R.E.M.","Il video di Johnny Cash è considerato uno dei più toccanti di sempre.","Johnny Cash Hurt"],
+[5,"Quale supergruppo del 2009 unì Dave Grohl, Josh Homme e John Paul Jones dei Led Zeppelin?","Them Crooked Vultures","Audioslave","Velvet Revolver","The Raconteurs","Vinsero un Grammy con il loro unico album.","Them Crooked Vultures New Fang"],
+[5,"Quale attore premio Oscar è anche il cantante dei 30 Seconds to Mars?","Jared Leto","Johnny Depp","Keanu Reeves","Jack Black","La band fa un rock epico ed elettronico.","30 Seconds to Mars The Kill"],
+[5,"Come si chiama l'aereo degli Iron Maiden, pilotato dal cantante Bruce Dickinson?","Ed Force One","Air Force One","Maiden Jet","Eddie Express","Portava la band, la troupe e gli strumenti in giro per il mondo.",""],
+[5,"Quale reality show di MTV del 2002 raccontava la famiglia di un famoso rocker?","The Osbournes","Gene Simmons Family Jewels","Rock of Love","Newlyweds","Mostrava Ozzy come un papà buffo e confuso.",""],
+[5,"Quale festival rock nacque nel 2003 a Donington, al posto dei Monsters of Rock?","Download Festival","Reading","Glastonbury","Wacken Open Air","È uno dei festival metal più grandi d'Europa.",""],
+[5,"Come venne chiamato lo stile anni 2000 con frangia, trucco scuro e testi pieni di emozioni?","Emo","Grunge","Glam","Mod","Il nome viene da «emotional hardcore».",""],
+[5,"Quale fu la prima band a suonare nel nuovo stadio di Wembley, nel 2007?","Muse","Oasis","Coldplay","U2","Ne uscì anche un album dal vivo, «HAARP».","Muse Knights of Cydonia Wembley"],
+[5,"Come si chiama il documentario del 2008 in cui Jimmy Page, The Edge e Jack White parlano di chitarra?","It Might Get Loud","Shine a Light","Some Kind of Monster","Searching for Sugar Man","Alla fine suonano insieme «The Weight».",""],
+[5,"Quale band australiana vinse un Grammy nel 2007 con «Woman», dal suono anni '70?","Wolfmother","Jet","Airbourne","AC/DC","Il loro rock ricorda Black Sabbath e Led Zeppelin.","Wolfmother Woman"],
+[5,"Quale band formò Jack White nel 2006, oltre ai White Stripes?","The Raconteurs","The Dead Weather","The Black Keys","The Kills","Il primo singolo era «Steady, As She Goes».","The Raconteurs Steady As She Goes"],
+[5,"Quale canzone dei Fratellis (2006) è diventata un coro da stadio?","«Chelsea Dagger»","«Seven Nation Army»","«Song 2»","«Mr. Brightside»","Il ritornello si canta senza parole.","The Fratellis Chelsea Dagger"],
+[5,"Quale ballata dei Coldplay del 2005 inizia con un organo e diventa una cavalcata rock?","«Fix You»","«Yellow»","«Clocks»","«Paradise»","Chris Martin la scrisse per consolare una persona cara.","Coldplay Fix You"],
+[5,"Quale film del 2005 racconta la vita di Johnny Cash?","Quando l'amore brucia l'anima (Walk the Line)","Ray","Bohemian Rhapsody","Rocketman","Joaquin Phoenix cantava davvero le canzoni.",""],
+[5,"Quale attore vinse l'Oscar nel 2005 interpretando Ray Charles nel film «Ray»?","Jamie Foxx","Will Smith","Denzel Washington","Eddie Murphy","Jamie Foxx suona anche il pianoforte.",""],
+[5,"Quale film del 2000 racconta un ragazzo che segue in tour una band rock per una rivista?","Quasi famosi (Almost Famous)","School of Rock","Rock Star","Ritorno al futuro","Il regista Cameron Crowe lo fece davvero da giovane.",""],
+[5,"Quale band è famosa per «Through the Fire and Flames», la canzone più difficile di Guitar Hero III?","DragonForce","Metallica","Slayer","Iron Maiden","Suonano velocissimi, quasi impossibili da seguire.","DragonForce Through the Fire and Flames"],
+[5,"Quale telefono del 2007 mise musica, internet e telefono in un solo apparecchio?","L'iPhone","Il BlackBerry","Il Nokia 3310","Il Motorola Razr","Lo presentò Steve Jobs.",""],
+[5,"Quale band salentina riempì lo stadio San Siro nel 2008?","Negramaro","Le Vibrazioni","Modà","Sud Sound System","Fu un traguardo storico per un gruppo italiano.","Negramaro Estate"],
+[5,"Quale band metal milanese, con la cantante Cristina Scabbia, ebbe successo anche in America?","Lacuna Coil","Rhapsody","Linea 77","Elvenking","Furono tra le band metal italiane più famose all'estero.","Lacuna Coil Our Truth"],
+[5,"Quale successo di Gianna Nannini è del 2006?","«Sei nell'anima»","«Bello e impossibile»","«America»","«Fotoromanza»","È una delle sue canzoni più amate.","Gianna Nannini Sei nell'anima"],
+[5,"Quale successo di Zucchero del 2001 fu cantato anche in spagnolo e inglese?","«Baila (Sexy Thing)»","«Senza una donna»","«Diamante»","«Il volo»","Fu un tormentone in tutta Europa.","Zucchero Baila Morena"],
+[5,"Quale band svedese incise «Dance with Somebody» (2009)?","Mando Diao","The Hives","Europe","The Cardigans","Fu un grande successo in Germania e nel Nord Europa.","Mando Diao Dance with Somebody"],
+[5,"Quale band californiana incise «Drive» (2000)?","Incubus","Linkin Park","Train","Sublime","Una canzone acustica sul non farsi guidare dalla paura.","Incubus Drive"],
+[5,"Quale band incise «Drops of Jupiter» (2001)?","Train","Coldplay","Matchbox Twenty","Lifehouse","Vinse due Grammy.","Train Drops of Jupiter"],
+[5,"In quale film del 2007 sei attori diversi interpretano Bob Dylan?","Io non sono qui (I'm Not There)","A Complete Unknown","Walk the Line","Ray","Tra loro c'era anche un'attrice, Cate Blanchett.",""],
+[5,"Quale album dei Coldplay del 2002 contiene «Clocks» e «The Scientist»?","A Rush of Blood to the Head","Parachutes","X&Y","Viva la Vida","Fu il loro secondo album.","Coldplay The Scientist"],
+[5,"Quale canzone dei Muse del 2009 ha un ritmo che fa battere le mani a tutto lo stadio?","«Uprising»","«Hysteria»","«Starlight»","«Plug In Baby»","Il riff ricorda la sigla di una vecchia serie TV.","Muse Uprising"],
+[5,"Quali due membri dei Led Zeppelin salirono sul palco con i Foo Fighters a Wembley nel 2008?","Jimmy Page e John Paul Jones","Robert Plant e Jimmy Page","Robert Plant e John Paul Jones","Jason Bonham e Robert Plant","Suonarono insieme «Rock and Roll» e «Ramble On».",""],
+[5,"Quale regista girò il film-concerto dei Rolling Stones «Shine a Light» (2008)?","Martin Scorsese","Steven Spielberg","Quentin Tarantino","Ridley Scott","Scorsese usa spesso le canzoni degli Stones nei suoi film.",""],
+[5,"Quale band tedesca di ragazzi ebbe un enorme successo nel 2005 con «Durch den Monsun»?","Tokio Hotel","Rammstein","Scorpions","Die Toten Hosen","Il cantante Bill Kaulitz ha un gemello, Tom, chitarrista.","Tokio Hotel Durch den Monsun"],
 [6,"Con quale canzone i Måneskin vinsero l'Eurovision 2021?","«Zitti e buoni»","«Beggin'»","«I Wanna Be Your Slave»","«Coraline»","Prima avevano vinto anche il Festival di Sanremo con la stessa canzone.","Maneskin Zitti e buoni"],
 [6,"Quale band di Las Vegas incise «Radioactive» (2012)?","Imagine Dragons","The Killers","Panic! at the Disco","OneRepublic","È tra le canzoni rimaste più a lungo nella classifica americana.","Imagine Dragons Radioactive"],
 [6,"Quale servizio di streaming nato in Svezia è oggi tra i più usati per ascoltare musica?","Spotify","YouTube","Napster","Deezer","Lo streaming ha sostituito CD e download.",""],
@@ -302,7 +845,94 @@ const Q=[
 [6,"Come si chiama la canzone del 2023 presentata come «l'ultima canzone dei Beatles»?","«Now and Then»","«Free as a Bird»","«Real Love»","«Let It Be»","La voce di John Lennon fu separata da una vecchia cassetta con l'aiuto di un software.","Beatles Now and Then"],
 [6,"In quale città si trova la Rock and Roll Hall of Fame?","Cleveland","Nashville","Memphis","New York","È il museo che celebra le leggende del rock.",""],
 [6,"Quale album dei Metallica è uscito nel 2023?","72 Seasons","Hardwired... to Self-Destruct","Death Magnetic","St. Anger","I Metallica suonano dal 1981.","Metallica Lux Aeterna"],
-[6,"Per chi aprirono il concerto i Måneskin a Las Vegas nel 2021?","The Rolling Stones","Metallica","Foo Fighters","U2","Fu una consacrazione mondiale per la band romana.","Maneskin Beggin"]
+[6,"Per chi aprirono il concerto i Måneskin a Las Vegas nel 2021?","The Rolling Stones","Metallica","Foo Fighters","U2","Fu una consacrazione mondiale per la band romana.","Maneskin Beggin"],
+[6,"Quale canzone degli Imagine Dragons del 2017 ha un ritmo martellante e un ritornello urlato?","«Believer»","«Radioactive»","«Demons»","«It's Time»","È tra le canzoni rock più ascoltate in streaming.","Imagine Dragons Believer"],
+[6,"Il video di «Lonely Boy» dei Black Keys (2011) mostra:","Un uomo che balla da solo in un'unica ripresa","Una band di cartoni animati","Un concerto sulla Luna","Un'orchestra sinfonica","Il «ballerino», Derrick T. Tuggle, diventò famosissimo grazie a quel video.","The Black Keys Lonely Boy"],
+[6,"Da quale città americana viene il duo The Black Keys?","Akron, Ohio","Detroit, Michigan","Austin, Texas","Seattle, Washington","Sono Dan Auerbach (chitarra e voce) e Patrick Carney (batteria).","The Black Keys Gold on the Ceiling"],
+[6,"Quale album degli Arctic Monkeys del 2018 immagina un hotel sulla Luna?","Tranquility Base Hotel & Casino","AM","Humbug","The Car","Fu una sorpresa: più pianoforte e meno chitarre.","Arctic Monkeys Four Out of Five"],
+[6,"Per il progetto «Sonic Highways» (2014) i Foo Fighters registrarono ogni canzone in:","Una città americana diversa","Un paese europeo diverso","Uno studio sott'acqua","Una sola notte","Ne nacque anche una serie TV sulla storia musicale di quelle città.","Foo Fighters Something from Nothing"],
+[6,"Come continuò il tour Dave Grohl dopo essersi rotto una gamba sul palco nel 2015?","Seduto su un trono di chitarre costruito apposta","In collegamento video","Facendo cantare il pubblico al suo posto","Suonando solo la batteria","Il trono aveva luci e manici di chitarra.","Foo Fighters Everlong"],
+[6,"Nel 2015 a Cesena mille musicisti suonarono insieme «Learn to Fly» per invitare quale band?","Foo Fighters","Metallica","U2","Coldplay","Il progetto si chiama Rockin'1000 e la band arrivò davvero a Cesena.","Rockin 1000 Learn to Fly"],
+[6,"Quale canzone dei Muse del 2012 ha un basso elettronico e un assolo alla Queen?","«Madness»","«Uprising»","«Hysteria»","«Starlight»","Matt Bellamy suona un basso speciale con lo schermo tattile.","Muse Madness"],
+[6,"Da quale città inglese vengono i Bring Me the Horizon?","Sheffield","Londra","Liverpool","Leeds","Sono passati dal metalcore a un rock più elettronico.","Bring Me the Horizon Throne"],
+[6,"Quale band svedese suona con maschere e un cantante vestito da papa scheletrico?","Ghost","Sabaton","Europe","Opeth","Il cantante cambia personaggio a ogni album.","Ghost Square Hammer"],
+[6,"Quale progetto australiano di Kevin Parker incise «The Less I Know the Better» (2015)?","Tame Impala","Wolfmother","Royal Blood","Gang of Youths","Kevin Parker registra quasi tutto da solo.","Tame Impala The Less I Know the Better"],
+[6,"Quale cantautore irlandese ebbe un successo mondiale con «Take Me to Church» (2013)?","Hozier","Ed Sheeran","Niall Horan","Dermot Kennedy","Ha una voce profonda e blues.","Hozier Take Me to Church"],
+[6,"Quale band folk rock inglese, con il banjo, vinse il Grammy per l'album dell'anno nel 2013?","Mumford & Sons","The Lumineers","Of Monsters and Men","Arcade Fire","L'album era «Babel».","Mumford and Sons I Will Wait"],
+[6,"Quale band incise «Ho Hey» (2012), con il coro battuto a mani?","The Lumineers","Mumford & Sons","Of Monsters and Men","The Head and the Heart","Suonano folk con strumenti acustici.","The Lumineers Ho Hey"],
+[6,"Da quale paese vengono gli Of Monsters and Men, autori di «Little Talks»?","Islanda","Norvegia","Irlanda","Canada","Hanno due voci, una maschile e una femminile.","Of Monsters and Men Little Talks"],
+[6,"Quale cantante inglese, con la sua «Machine», incise «Dog Days Are Over»?","Florence Welch","Adele","Amy Winehouse","Lily Allen","Ha una voce potentissima e suona con l'arpa.","Florence and the Machine Dog Days Are Over"],
+[6,"Con quale batterista Machine Gun Kelly riportò il pop punk nel 2020?","Travis Barker","Dave Grohl","Tré Cool","Josh Dun","Travis Barker è il batterista dei Blink-182.","Machine Gun Kelly my ex's best friend"],
+[6,"Quale cantante del 2021 riportò il pop punk in classifica con «good 4 u»?","Olivia Rodrigo","Billie Eilish","Avril Lavigne","Taylor Swift","Si ispira a band come Paramore.","Olivia Rodrigo good 4 u"],
+[6,"Quale band femminile dell'Isola di Wight vinse un Grammy nel 2023 con il primo album?","Wet Leg","The Last Dinner Party","boygenius","Haim","Il loro primo successo fu «Chaise Longue».","Wet Leg Chaise Longue"],
+[6,"Da quale città vengono i Fontaines D.C.?","Dublino","Belfast","Glasgow","Cork","«D.C.» sta per Dublin City.","Fontaines D.C. Boys in the Better Land"],
+[6,"Quale canzone dei Metallica tornò famosa nel 2022 grazie alla serie «Stranger Things»?","«Master of Puppets»","«Enter Sandman»","«Nothing Else Matters»","«One»","Nella serie la suona il personaggio Eddie Munson.","Metallica Master of Puppets"],
+[6,"Quale canzone di Kate Bush del 1985 tornò in cima alle classifiche nel 2022 grazie a «Stranger Things»?","«Running Up That Hill»","«Wuthering Heights»","«Babooshka»","«This Woman's Work»","Fu numero uno 37 anni dopo la sua uscita.","Kate Bush Running Up That Hill"],
+[6,"Come si chiamava il tour del 2016 che riunì Axl Rose e Slash nei Guns N' Roses?","Not in This Lifetime","Use Your Illusion","Appetite for Destruction","Chinese Democracy","Il nome scherzava su una frase di Axl: «non in questa vita».",""],
+[6,"Come si chiama l'album degli AC/DC del 2020?","Power Up","Black Ice","Rock or Bust","Back in Black","Fu dedicato al chitarrista Malcolm Young.","AC/DC Shot in the Dark"],
+[6,"Quale cantante sostituì Brian Johnson negli AC/DC durante il tour del 2016?","Axl Rose","Dave Grohl","Ozzy Osbourne","Steven Tyler","Brian Johnson doveva fermarsi per problemi all'udito.",""],
+[6,"Con quale cantante suonano i Queen dal 2012?","Adam Lambert","Paul Rodgers","George Michael","Robbie Williams","Si era fatto conoscere in un talent show americano.",""],
+[6,"Quale film del 2019 racconta la vita di Elton John?","Rocketman","Bohemian Rhapsody","Yesterday","Elvis","Il protagonista Taron Egerton canta davvero le canzoni.",""],
+[6,"Quale attore interpreta Elvis nel film «Elvis» (2022)?","Austin Butler","Timothée Chalamet","Rami Malek","Harry Styles","Per il ruolo studiò a lungo la voce e i movimenti di Elvis.",""],
+[6,"Quale attore interpreta il giovane Bob Dylan nel film «A Complete Unknown» (2024)?","Timothée Chalamet","Austin Butler","Tom Holland","Jacob Elordi","Il film racconta la «svolta elettrica» di Dylan nel 1965.",""],
+[6,"Quale premio vinse Bob Dylan nel 2016, unico musicista nella storia?","Il Nobel per la letteratura","L'Oscar alla carriera","Il Pallone d'oro","Il Pulitzer per la musica","Alla cerimonia cantò per lui Patti Smith.",""],
+[6,"A quale festival Paul McCartney suonò da protagonista nel 2022, appena compiuti 80 anni?","Glastonbury","Coachella","Woodstock","Lollapalooza","Fu il più anziano a guidare il festival.",""],
+[6,"Quale regista curò il documentario «Get Back» (2021) sui Beatles?","Peter Jackson","Martin Scorsese","Steven Spielberg","Ron Howard","Restaurò ore di filmati del 1969.",""],
+[6,"Come si chiamava il lungo tour di addio di Elton John, finito nel 2023?","Farewell Yellow Brick Road","Rocket Man Forever","Goodbye England","The Final Countdown","Durò cinque anni e incassò cifre da record.",""],
+[6,"Dove si tenne nel 2025 «Back to the Beginning», ultimo concerto di Ozzy Osbourne con i Black Sabbath?","A Birmingham","A Londra","A Los Angeles","A Wembley","Birmingham è la città dove nacque la band.",""],
+[6,"Come si chiama la nuova cantante dei Linkin Park, arrivata nel 2024?","Emily Armstrong","Hayley Williams","Amy Lee","Lzzy Hale","Il nuovo album si chiama «From Zero».","Linkin Park The Emptiness Machine"],
+[6,"Nel 2020, negli Stati Uniti, i dischi in vinile vendettero più di cosa, per la prima volta dagli anni '80?","Dei CD","Delle cassette","Delle radio","Dello streaming","Il vinile è tornato di moda anche tra i ragazzi.",""],
+[6,"Quale festival rock nacque a Firenze nel 2017?","Firenze Rocks","Rock in Roma","I-Days","Heineken Jammin' Festival","Ci hanno suonato Foo Fighters, Guns N' Roses e Pearl Jam.",""],
+[6,"Quale record fece Vasco Rossi al Modena Park nel 2017?","Il concerto con più biglietti venduti per un solo artista","Il concerto più lungo della storia","Il primo concerto trasmesso nello spazio","Il concerto con più chitarristi sul palco","Erano più di 220.000 persone.","Vasco Rossi Modena Park"],
+[6,"Quale cantautore toscano, secondo a Sanremo 2025, rappresentò l'Italia all'Eurovision?","Lucio Corsi","Damiano David","Olly","Diodato","Il suo pezzo era «Volevo essere un duro».","Lucio Corsi Volevo essere un duro"],
+[6,"Quale membro dei Måneskin pubblicò nel 2024 i primi singoli da solista?","Damiano David","Victoria De Angelis","Thomas Raggi","Ethan Torchio","Il suo primo album solista si chiama «Funny Little Fears».",""],
+[6,"In quale città si tenne l'Eurovision 2022, grazie alla vittoria dei Måneskin?","Torino","Roma","Milano","Sanremo","Chi vince l'Eurovision ospita l'edizione dell'anno dopo.",""],
+[6,"Quale band metal francese suonò sulla Conciergerie alla cerimonia di apertura delle Olimpiadi di Parigi 2024?","Gojira","Rammstein","Ghost","Iron Maiden","Con quell'esibizione vinsero anche un Grammy.","Gojira Mea Culpa"],
+[6,"Quale canzone cantò Paul McCartney alla cerimonia di apertura delle Olimpiadi di Londra 2012?","«Hey Jude»","«Let It Be»","«Yesterday»","«Live and Let Die»","Tutto lo stadio cantò il finale insieme a lui.","Paul McCartney Hey Jude Olympics 2012"],
+[6,"Con quale DJ i Coldplay produssero «A Sky Full of Stars» (2014)?","Avicii","David Guetta","Calvin Harris","Martin Garrix","Unisce rock ed elettronica da ballare.","Coldplay A Sky Full of Stars"],
+[6,"Quale band pop punk tornò in tour nel 2023 con il chitarrista Tom DeLonge?","Blink-182","Green Day","The Offspring","Sum 41","Fu la reunion della formazione più amata.","Blink-182 Edging"],
+[6,"Quale band inglese annunciò nel 2024 la reunion dopo 15 anni, con concerti nel 2025?","Oasis","Blur","The Smiths","Pulp","I biglietti finirono in pochissime ore.",""],
+[6,"Come si chiamava l'ultimo tour dei Black Sabbath (2016-2017)?","The End","Back to the Beginning","Never Say Die","Heaven and Hell","L'ultimo concerto fu nella loro Birmingham.",""],
+[6,"Come proseguono i Kiss dopo l'ultimo concerto del 2023 al Madison Square Garden?","Come avatar digitali","Con una nuova formazione di ragazzi","Solo in radio","Come band di cartoni animati in TV","Alla fine del concerto apparvero le loro versioni virtuali.",""],
+[6,"Quale canzone dei Toto rifecero i Weezer nel 2018, dopo una campagna dei fan su internet?","«Africa»","«Rosanna»","«Hold the Line»","«99»","L'idea venne da una ragazza di 14 anni su Twitter.","Weezer Africa"],
+[6,"Quale band incise «High Hopes» (2018), con fiati e un ritornello da stadio?","Panic! at the Disco","Fall Out Boy","Imagine Dragons","Twenty One Pilots","Il cantante Brendon Urie ha un'estensione vocale enorme.","Panic! at the Disco High Hopes"],
+[6,"Quale band incise «Centuries» (2014), con un coro preso da una canzone degli anni '80?","Fall Out Boy","Imagine Dragons","My Chemical Romance","Paramore","È diventata una canzone da palazzetti e stadi.","Fall Out Boy Centuries"],
+[6,"Per quale serie animata gli Imagine Dragons scrissero «Enemy» (2021)?","Arcane","One Piece","Spider-Verse","Love, Death & Robots","La serie è tratta da un videogioco.","Imagine Dragons Enemy"],
+[6,"Quale cantautore inglese di Newcastle incise «Seventeen Going Under» (2021)?","Sam Fender","Ed Sheeran","Tom Grennan","Lewis Capaldi","Viene paragonato a Bruce Springsteen.","Sam Fender Seventeen Going Under"],
+[6,"Come si chiama l'ultimo album di David Bowie, uscito due giorni prima della sua scomparsa nel 2016?","Blackstar","Heroes","Let's Dance","The Next Day","Fu il suo saluto finale, pieno di sperimentazione.","David Bowie Blackstar"],
+[6,"Quale canzone punk degli anni '80 tornò famosa grazie al ballo di Mercoledì nella serie «Wednesday» (2022)?","«Goo Goo Muck» dei Cramps","«Blitzkrieg Bop» dei Ramones","«Anarchy in the U.K.»","«Should I Stay or Should I Go»","Milioni di persone hanno rifatto il ballo sui social.","The Cramps Goo Goo Muck"],
+[6,"In quale film del 2014 il protagonista ascolta una cassetta chiamata «Awesome Mix», piena di successi anni '70?","Guardiani della Galassia","Baby Driver","Ritorno al futuro","Iron Man","La colonna sonora arrivò al numero uno.",""],
+[6,"Di chi è «Red Right Hand», la sigla della serie «Peaky Blinders»?","Nick Cave and the Bad Seeds","Arctic Monkeys","The White Stripes","Johnny Cash","Nella serie si sentono tantissime canzoni rock.","Nick Cave Red Right Hand"],
+[6,"Quale album degli Strokes vinse il Grammy come miglior album rock nel 2021?","The New Abnormal","Is This It","Room on Fire","Angles","Era il primo album della band dopo sette anni.","The Strokes The Adults Are Talking"],
+[6,"Quale chitarrista texano ha vinto diversi Grammy portando il blues rock tra i giovani?","Gary Clark Jr.","Stevie Ray Vaughan","Billy Gibbons","John Mayer","Lo chiamano l'erede di Jimi Hendrix.","Gary Clark Jr Bright Lights"],
+[6,"Quale band, con la cantante Lzzy Hale, fu la prima con una donna alla voce a vincere il Grammy hard rock/metal (2013)?","Halestorm","Evanescence","Paramore","Lacuna Coil","Lzzy Hale suona anche la chitarra.","Halestorm Love Bites"],
+[6,"Come si chiamava il tour dei Rolling Stones del 2022 per i 60 anni della band?","Sixty","No Filter","Voodoo Lounge","A Bigger Bang","Toccò anche Milano, a San Siro.",""],
+[6,"Quale spettacolo tenne Bruce Springsteen a Broadway nel 2017-2018?","Un concerto-racconto da solo, con chitarra e pianoforte","Un musical con 50 ballerini","Uno spettacolo di magia","Una commedia comica","Raccontava la sua vita come in un'autobiografia.",""],
+[6,"Cosa successe alle vendite di chitarre durante il lockdown del 2020?","Aumentarono moltissimo","Si fermarono del tutto","Calarono della metà","Restarono uguali","Tantissime persone usarono il tempo a casa per imparare a suonare.",""],
+[6,"Quale band suonò «You Can't Always Get What You Want» ognuno da casa sua, nel concerto online «One World» (2020)?","The Rolling Stones","U2","Coldplay","Metallica","Ognuno suonava a casa propria, durante il lockdown.",""],
+[6,"Quale batterista famoso sfidò nel 2020 una bambina inglese di 10 anni, Nandi Bushell, in una «battaglia» di batteria?","Dave Grohl","Lars Ulrich","Travis Barker","Ringo Starr","Alla fine scrisse una canzone per lei e la invitò sul palco.",""],
+[6,"In quale luogo storico di Roma suonarono i Måneskin nel 2022?","Il Circo Massimo","Il Colosseo","Piazza San Pietro","Le Terme di Caracalla","Erano circa 70.000 persone.",""],
+[6,"Come si chiamava il tour d'addio dei Litfiba nel 2022?","L'ultimo girone","El diablo","Terremoto","Spirito","Il nome viene dall'Inferno di Dante.",""],
+[6,"Quale premio vinsero i Måneskin agli MTV Europe Music Awards 2021?","Miglior gruppo rock","Miglior video","Miglior artista pop","Miglior canzone dell'anno","Fu un riconoscimento europeo dopo l'Eurovision.",""],
+[6,"Quale band messicana di tre sorelle diventò famosa con una cover di «Enter Sandman» su YouTube?","The Warning","The Linda Lindas","Haim","The Bangles","Quando la suonarono erano ancora ragazzine.","The Warning Enter Sandman"],
+[6,"Quale band giapponese unisce heavy metal e musica pop per ragazze?","Babymetal","X Japan","Band-Maid","Loudness","Hanno suonato con Metallica e Judas Priest.","Babymetal Gimme Chocolate"],
+[6,"Nel 2019 il video di «Bohemian Rhapsody» dei Queen fu il primo di un brano anteriore agli anni '90 a superare:","Un miliardo di visualizzazioni su YouTube","Un milione di like su Instagram","100 milioni di copie vendute","10 premi Grammy","Il video era del 1975.","Queen Bohemian Rhapsody"],
+[6,"Quale video degli anni '80 fu il primo di quel decennio a superare un miliardo di visualizzazioni su YouTube (2019)?","«Sweet Child o' Mine» dei Guns N' Roses","«Take On Me» degli a-ha","«Thriller» di Michael Jackson","«Livin' on a Prayer» dei Bon Jovi","Il riff di Slash continua a conquistare nuovi fan.","Guns N Roses Sweet Child o' Mine"],
+[6,"Quale serie TV del 2023 racconta una band rock immaginaria degli anni '70?","Daisy Jones & The Six","Stranger Things","Vinyl","Mercoledì","È tratta da un romanzo e la band ha inciso davvero un album.",""],
+[6,"Quale canzone dei Led Zeppelin si sente nelle scene di battaglia di «Thor: Ragnarok» (2017)?","«Immigrant Song»","«Whole Lotta Love»","«Kashmir»","«Black Dog»","Parla di vichinghi, proprio come il dio Thor.","Led Zeppelin Immigrant Song"],
+[6,"Quale canzone dei Nirvana accompagna il film «The Batman» (2022)?","«Something in the Way»","«Smells Like Teen Spirit»","«Come as You Are»","«Lithium»","Dopo il film tornò in classifica.","Nirvana Something in the Way"],
+[6,"Dove suonarono i Metallica nel 2013, diventando la prima band a esibirsi in tutti e sette i continenti in un anno?","In Antartide","Sull'Everest","Su una nave nel Pacifico","Nel deserto del Sahara","Il pubblico ascoltava in cuffia, per non disturbare l'ambiente.",""],
+[6,"Quale band, con Hayley Williams, vinse il Grammy come miglior album rock nel 2024?","Paramore","Foo Fighters","Queens of the Stone Age","Metallica","L'album era «This Is Why».","Paramore This Is Why"],
+[6,"Quale album vinse il Grammy come miglior album rock nel 2025?","«Hackney Diamonds» dei Rolling Stones","«72 Seasons» dei Metallica","«Rush!» dei Måneskin","«From Zero» dei Linkin Park","Gli Stones vinsero oltre 60 anni dopo la loro nascita.","Rolling Stones Mess It Up"],
+[6,"Quale canzone vinse nel 2025 il Grammy come miglior performance rock?","«Now and Then» dei Beatles","«Angry» dei Rolling Stones","«Lux Æterna» dei Metallica","«Emptiness Machine» dei Linkin Park","I Beatles vinsero un Grammy più di 50 anni dopo lo scioglimento.","Beatles Now and Then"],
+[6,"Nei concerti dei Coldplay dal 2022, cosa fa il pubblico per aiutare a produrre energia?","Balla su un pavimento speciale e pedala su biciclette","Porta le batterie da casa","Spegne i telefoni","Canta in un microfono collegato alle luci","Il tour è stato pensato per inquinare meno.",""],
+[6,"Di quale band è il cantante Elijah Hewson, figlio di Bono degli U2?","Inhaler","Fontaines D.C.","Kodaline","The Script","La band è irlandese, di Dublino.","Inhaler It Won't Always Be Like This"],
+[6,"Come si chiama la band di Wolfgang Van Halen, figlio di Eddie?","Mammoth WVH","Van Halen Jr.","Eruption","Hot for Teacher","Wolfgang suona tutti gli strumenti nei dischi.","Mammoth WVH Distance"],
+[6,"Come si chiama la modalità del videogioco Fortnite, uscita nel 2023, in cui si suonano canzoni famose?","Fortnite Festival","Fortnite Rock Band","Guitar Royale","Battle Band","È nata dagli stessi creatori di «Rock Band».",""],
+[6,"Quale cantante croato arrivò secondo all'Eurovision 2024 con un pezzo rock?","Baby Lasagna","Käärijä","Måneskin","Lordi","Il pezzo era «Rim Tim Tagi Dim».","Baby Lasagna Rim Tim Tagi Dim"],
+[6,"Quale album dei Green Day diventò un musical a Broadway nel 2010?","American Idiot","Dookie","Nimrod","21st Century Breakdown","Vinse due premi Tony.","Green Day American Idiot musical"],
+[6,"Chi cantò una canzone di Bob Dylan alla cerimonia del Nobel 2016, al suo posto?","Patti Smith","Joan Baez","Bruce Springsteen","Neil Young","Per l'emozione si fermò un attimo e ricominciò.",""],
+[6,"Perché gli Aerosmith annunciarono nel 2024 di smettere con i tour?","Per un problema alla voce di Steven Tyler","Perché la band si era sciolta per litigi","Per diventare attori","Per suonare solo in radio","Avevano suonato dal vivo per oltre 50 anni.",""]
 ];
 const ERE=["Anni '50","Anni '60","Anni '70","Anni '80","Anni '90","Anni 2000","Dal 2010 a oggi"];
 const ERS=["'50","'60","'70","'80","'90","2000","2010+"];
@@ -466,7 +1096,11 @@ const ico=k=>`<svg viewBox="0 0 24 24" class="ico">${INS[k].s}</svg>`;
 // riff originali (note sul pentagramma; suonano un'ottava sotto, come la chitarra)
 const RIFF=[[64,64,67,69,64,71,69,67,64,62],[64,67,69,70,69,67,64,62,64,64],[69,72,74,72,69,67,69,64,67,69],[64,76,74,71,69,67,69,71,67,64]];
 const STEP={62:-1,64:0,65:1,67:2,69:3,70:4,71:4,72:5,74:6,76:7,77:8};
-const KEY='pentagramma-rock-v1';
+const KEY='pentagramma-rock-v1',VKEY='pentagramma-rock-visti',AKEY='pentagramma-rock-albo';
+const hid=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+Q.forEach(q=>q.id=hid(q[1]));for(const k in BANDS)BANDS[k].q.forEach(q=>q.id=hid(k+q[0]));
+function vLoad(){try{const v=JSON.parse(localStorage[VKEY]);if(v&&v.q)return v}catch{}return{q:[],b:{}}}
+function vSave(v){try{localStorage[VKEY]=JSON.stringify(v)}catch{}}
 let S;
 function def(){return{pl:[{n:'Giocatore 1',a:'chitarra',k:0},{n:'Giocatore 2',a:'batteria',k:0}],cur:0,len:8,timer:0,voice:true,used:{},ph:'play',fin:null,win:null}}
 function load(){try{const s=JSON.parse(localStorage[KEY]);if(s&&s.pl)return s}catch{}return null}
@@ -542,8 +1176,10 @@ function render(){const n=S.pl.length;$('staffs').style.setProperty('--n',n);
 
 /* ===== domande ===== */
 let QS=null,TIM=null;
-function askEra(e){const used=S.used[e]||(S.used[e]=[]);let pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===e&&!used.includes(i));if(!pool.length){S.used[e]=[];pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===e)}
- const qi=pool[rnd(pool.length)];S.used[e].push(qi);save();const q=Q[qi];
+// sceglie una domanda mai uscita (anche nelle partite precedenti); finite quelle dell'epoca, si ricomincia
+function askEra(e){const v=vLoad(),seen=new Set(v.q),era=Q.filter(q=>q[0]===e);let pool=era.filter(q=>!seen.has(q.id));
+ if(!pool.length){const ids=new Set(era.map(q=>q.id));v.q=v.q.filter(x=>!ids.has(x));pool=era}
+ const q=pool[rnd(pool.length)];v.q.push(q.id);vSave(v);
  openQ({badge:ERE[e],bc:ECOL[e],who:'Domanda per '+S.pl[S.cur].n,q:q[1],opts:q.slice(2,6),exp:q[6],lis:q[7],mode:'turn'})}
 function openQ(o){QS=o;const order=shuf([0,1,2,3]);o.order=order;o.done=false;
  $('qb').textContent=o.badge;$('qb').style.setProperty('--bc',o.bc);$('qw').textContent=o.who;$('qtx').textContent=o.q;
@@ -559,13 +1195,13 @@ function answer(k){const o=QS;if(o.done)return;o.done=true;clearInterval(TIM);hu
  const t=$('fbt');t.className=ok?'ok':'ko';
  if(o.mode==='turn'){t.textContent=ok?'Giusto! Una nota per te':k<0?'Tempo scaduto!':'Sbagliato!';}else{t.textContent=ok?'Giusto!':k<0?'Tempo scaduto!':'Sbagliato!'}
  $('fbx').textContent=(ok?'':'La risposta era: '+o.opts[0]+'. ')+o.exp;
- const l=$('fbl');if(o.lis){l.style.display='';l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(o.lis)}else l.style.display='none';
+ const l=$('fbl');pvStop();if(o.lis){l.hidden=false;pvMount(l,o.lis)}else{l.hidden=true;l.innerHTML=''}
  $('fb').classList.add('on');$('qnext').focus({preventScroll:true});
  if(ok)SFX.ok();else SFX.ko();
  if(o.mode==='turn'&&ok){const p=S.pl[S.cur];p.k=Math.min(S.len,p.k+1);save();render();const el=document.querySelector(`.pl:nth-child(${S.cur+1}) .n${p.k-1}`);if(el)el.classList.add('pop');setTimeout(()=>noteSnd(RIFF[S.cur%4][p.k-1]),350)}
  if(o.mode==='final'){S.fin.res[S.fin.i]=ok?1:0;save();$('qprog').innerHTML=S.fin.res.map(r=>`<i class="${r===1?'ok':r===0?'ko':''}"></i>`).join('')}
  say(ok?'Giusto!':'La risposta era '+o.opts[0])}
-$('qnext').onclick=()=>{hush();const o=QS;if(o.mode==='turn'){$('qd').close();const p=S.pl[S.cur];if(p.k>=S.len){staffDone(S.cur);return}S.cur=(S.cur+1)%S.pl.length;save();render()}else{S.fin.i++;save();if(S.fin.i>=10){$('qd').close();finalEnd()}else finalQ()}};
+$('qnext').onclick=()=>{hush();pvStop();const o=QS;if(o.mode==='turn'){$('qd').close();const p=S.pl[S.cur];if(p.k>=S.len){staffDone(S.cur);return}S.cur=(S.cur+1)%S.pl.length;save();render()}else{S.fin.i++;save();if(S.fin.i>=10){$('qd').close();finalEnd()}else finalQ()}};
 $('qd').addEventListener('cancel',e=>e.preventDefault());
 
 /* ===== pentagramma completato e sfida finale ===== */
@@ -582,10 +1218,13 @@ function openPick(){S.ph='pick';if(!S.fin||!S.fin.opts)S.fin={opts:shuf(Object.k
  $('pks').textContent=S.pl[S.win].n+', scegli un gruppo o un artista: 10 domande. Se le indovini tutte vinci la sua maglietta!';
  $('bands').innerHTML=S.fin.opts.map(k=>{const b=BANDS[k];return`<button class="bc" data-b="${k}" style="--c:${b.c}">${vinyl(b.c)}<span><span class="bn">${esc(b.n)}</span><br><span class="by">${esc(b.y)} · ${esc(b.g)}</span></span></button>`}).join('');
  $('pick').showModal();say(S.pl[S.win].n+', scegli il tuo gruppo per la sfida finale.')}
-$('bands').onclick=e=>{const b=e.target.closest('.bc');if(!b)return;const k=b.dataset.b;S.ph='final';S.fin={opts:S.fin.opts,b:k,qs:shuf(BANDS[k].q.map((q,i)=>i)).slice(0,10),i:0,res:Array(10).fill(-1)};save();$('pick').close();render();finalQ()};
+$('bands').onclick=e=>{const b=e.target.closest('.bc');if(!b)return;const k=b.dataset.b;S.ph='final';S.fin={opts:S.fin.opts,b:k,qs:bandPick(k),i:0,res:Array(10).fill(-1)};save();$('pick').close();render();finalQ()};
 $('pick').addEventListener('cancel',e=>e.preventDefault());
+function bandPick(k){const v=vLoad(),bq=BANDS[k].q,seen=new Set(v.b[k]||[]);let fresh=shuf(bq.map((q,i)=>i).filter(i=>!seen.has(bq[i].id)));
+ if(fresh.length<10){const old=shuf(bq.map((q,i)=>i).filter(i=>seen.has(bq[i].id)));fresh=fresh.concat(old).slice(0,10);v.b[k]=[]}else fresh=fresh.slice(0,10);
+ v.b[k]=(v.b[k]||[]).concat(fresh.map(i=>bq[i].id));vSave(v);return fresh}
 function finalQ(){const b=BANDS[S.fin.b],q=b.q[S.fin.qs[S.fin.i]];openQ({badge:b.n,bc:b.c,who:`${S.pl[S.win].n} · domanda ${S.fin.i+1} di 10`,q:q[0],opts:q.slice(1,5),exp:q[5],lis:'',mode:'final'})}
-function finalEnd(){const ok=S.fin.res.filter(r=>r===1).length;S.fin.score=ok;S.ph='over';save();render();
+function finalEnd(){const ok=S.fin.res.filter(r=>r===1).length;S.fin.score=ok;S.ph='over';save();render();albAdd(S.pl[S.win].n,S.fin.b,ok);
  if(ok===10){const b=BANDS[S.fin.b];$('prs').textContent=`${S.pl[S.win].n} ha risposto giusto a tutte le 10 domande su ${b.n}!`;$('tee').innerHTML=teeSVG(b);$('prize').showModal();confetti();setTimeout(()=>playRiff(RIFF[S.win%4],S.len,true),700);say('Complimenti '+S.pl[S.win].n+'! Hai vinto la maglietta di '+b.n)}
  else showEnd()}
 $('prr').onclick=()=>playRiff(RIFF[S.win%4],S.len,true);
@@ -609,6 +1248,18 @@ function teeSVG(b){const c=b.c,nm=b.n.toUpperCase(),fs=nm.length>14?15:nm.length
  <text y="90" text-anchor="middle" font-family="rooText,sans-serif" font-weight="800" font-size="9" fill="#fff" opacity=".85">ESPERTO 10/10 · PENTAGRAMMA ROCK</text>`}
 function confetti(){const c=$('conf');c.innerHTML='';const cols=[...PC,'#fff','#ff8a00'];for(let i=0;i<90;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%cols.length];e.style.animationDuration=2.5+Math.random()*2.5+'s';e.style.animationDelay=Math.random()*1.2+'s';c.appendChild(e)}setTimeout(()=>c.innerHTML='',7000)}
 
+/* ===== albo delle magliette ===== */
+function albLoad(){try{const a=JSON.parse(localStorage[AKEY]);if(Array.isArray(a))return a}catch{}return[]}
+function albAdd(n,b,s){const a=albLoad();const d=new Date();a.push({n:n.trim(),b,s,d:`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`});try{localStorage[AKEY]=JSON.stringify(a.slice(-300))}catch{}}
+const miniTee=c=>`<svg viewBox="-110 -100 220 205" class="mt" aria-hidden="true"><path d="M-62-96Q0-74 62-96L104-70 86-26 64-36V100H-64V-36L-86-26-104-70Z" fill="${c}" stroke="#0006" stroke-width="6"/><circle cy="6" r="40" fill="#14101c"/><path d="M8-26-12 6h12L-6 34 16 0H4z" fill="#ffc93c"/></svg>`;
+function drawAlbo(){const a=albLoad(),P={};a.forEach(x=>{const k=x.n.toLowerCase();const p=P[k]||(P[k]={n:x.n,w:[],best:0,t:0});p.t++;p.best=Math.max(p.best,x.s);if(x.s===10&&!p.w.includes(x.b))p.w.push(x.b)});
+ const L=Object.values(P).sort((x,y)=>y.w.length-x.w.length||y.best-x.best||x.n.localeCompare(y.n));
+ $('albr').innerHTML=L.length?L.map((p,i)=>`<li><span class="pos">${i+1}</span><span class="an">${esc(p.n)}<small>${p.w.length} ${p.w.length===1?'maglietta':'magliette'} · record ${p.best}/10 · ${p.t} ${p.t===1?'sfida':'sfide'}</small></span><span class="tees">${p.w.map(b=>BANDS[b]?`<span title="${esc(BANDS[b].n)}">${miniTee(BANDS[b].c)}</span>`:'').join('')}</span></li>`).join(''):'<li class="empty">Ancora nessuna sfida finale giocata. Il primo che completa il pentagramma può scrivere qui il suo nome!</li>';
+ $('albh').innerHTML=a.slice(-12).reverse().map(x=>`<li><span>${esc(x.d)}</span><b>${esc(x.n)}</b><span>${BANDS[x.b]?esc(BANDS[x.b].n):''}</span><span class="${x.s===10?'w':''}">${x.s}/10</span></li>`).join('');
+ $('albz').textContent='Azzera l\'albo';$('albz').dataset.c='';$('albz').hidden=!a.length}
+$('bAlbo').onclick=()=>{drawAlbo();$('albo').showModal()};
+$('albz').onclick=()=>{const b=$('albz');if(!b.dataset.c){b.dataset.c=1;b.textContent='Sicuro? Tocca di nuovo per cancellare tutto';return}try{localStorage.removeItem(AKEY)}catch{}drawAlbo()};
+$('ena').onclick=()=>{drawAlbo();$('albo').showModal()};
 /* ===== impostazioni ===== */
 let D=null;
 function seg(id,vals,cur,lab,on){$(id).innerHTML=vals.map((v,i)=>`<button aria-pressed="${v===cur}" data-v="${i}">${lab[i]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;on(vals[+b.dataset.v]);openSetDraw()}}
@@ -625,11 +1276,29 @@ $('sGo').onclick=()=>{syncNames();S.pl=D.pl.map((p,i)=>({n:p.n.trim()||'Giocator
 function newGame(){S.pl.forEach(p=>p.k=0);S.cur=0;S.ph='play';S.fin=null;S.win=null;save();render();say('Si comincia! Tocca a '+S.pl[0].n)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
+/* ===== anteprime di 30 secondi (Apple Music), senza uscire dal gioco ===== */
+const PV={cache:{},audio:null,cur:null};
+const PLAY='<svg viewBox="0 0 24 24" class="ico"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>',STOP='<svg viewBox="0 0 24 24" class="ico"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+function itunes(term){if(term in PV.cache)return Promise.resolve(PV.cache[term]);return new Promise(res=>{const cb='rk'+Math.random().toString(36).slice(2),s=document.createElement('script');let done=false;
+ const fin=v=>{if(done)return;done=true;clearTimeout(t);try{delete window[cb]}catch{}s.remove();PV.cache[term]=v;res(v)},t=setTimeout(()=>fin(null),8000);
+ window[cb]=d=>{const r=((d&&d.results)||[]).filter(x=>x.previewUrl),low=term.toLowerCase(),best=r.find(x=>low.includes(String(x.artistName||'').toLowerCase().split(/ & | and |, /)[0]))||r[0];fin(best?{u:best.previewUrl,t:best.trackName,a:best.artistName,l:best.trackViewUrl}:null)};
+ s.onerror=()=>fin(null);s.src='https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&media=music&entity=song&limit=8&country=IT&callback='+cb;document.head.appendChild(s)})}
+const yt=term=>'https://www.youtube.com/results?search_query='+encodeURIComponent(term);
+function pvMount(el,term){const sp=el.classList.contains('sp')?'sp ':'';el.className=sp+'pv';el._term=term;el._info=null;el.innerHTML=`<button class="pvb" aria-label="Ascolta un'anteprima">${PLAY}</button><span class="pvm"><span class="pvt">Anteprima di 30 secondi</span><span class="pvbar"><i></i></span></span>`;
+ el.querySelector('.pvb').onclick=()=>pvToggle(el);
+ itunes(term).then(info=>{if(el._term!==term)return;if(!info){el.className=sp+'pv no';el.innerHTML=`<a class="lis" target="_blank" rel="noopener" href="${yt(term)}">${PLAY}Ascolta su YouTube</a>`;return}
+  el._info=info;el.querySelector('.pvt').innerHTML=`${esc(info.t)} · ${esc(info.a)} <a href="${esc(info.l||'#')}" target="_blank" rel="noopener" class="am">Apple Music</a>`})}
+function pvStop(){if(PV.audio)PV.audio.pause();if(PV.cur){PV.cur.classList.remove('on');const b=PV.cur.querySelector('.pvb');if(b)b.innerHTML=PLAY;const i=PV.cur.querySelector('.pvbar i');if(i)i.style.width='0'}PV.cur=null}
+function pvToggle(el){if(PV.cur===el){pvStop();return}pvStop();hush();
+ if(!PV.audio){PV.audio=new Audio();PV.audio.preload='auto';PV.audio.ontimeupdate=()=>{if(PV.cur&&PV.audio.duration){const i=PV.cur.querySelector('.pvbar i');if(i)i.style.width=(PV.audio.currentTime/PV.audio.duration*100)+'%'}};PV.audio.onended=pvStop}
+ PV.cur=el;el.classList.add('on');el.querySelector('.pvb').innerHTML=STOP;
+ const go=info=>{if(PV.cur!==el)return;if(!info){pvStop();return}PV.audio.src=info.u;PV.audio.volume=SON?1:0;PV.audio.play().catch(()=>pvStop())};
+ if(el._info)go(el._info);else{PV.audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';PV.audio.play().catch(()=>{});itunes(el._term).then(go)}}
 /* ===== ripasso ===== */
 let ST=0;function drawStudy(){$('etabs').innerHTML=ERE.map((e,i)=>`<button aria-pressed="${i===ST}" data-e="${i}">${e}</button>`).join('');
- $('elist').innerHTML=STUDIO[ST].map(([t,a,y,w])=>`<div class="sit"><span class="yr">${y}</span><span class="tt">«${esc(t)}» <span class="ar">· ${esc(a)}</span></span><a class="lis" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a+' '+t)}" aria-label="Ascolta ${esc(t)}"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a><span class="wh">${esc(w)}</span></div>`).join('')}
+ pvStop();$('elist').innerHTML=STUDIO[ST].map(([t,a,y,w])=>`<div class="sit"><span class="yr">${y}</span><span class="tt">«${esc(t)}» <span class="ar">· ${esc(a)}</span></span><span class="sp" data-t="${esc(a+' '+t)}"></span><span class="wh">${esc(w)}</span></div>`).join('');document.querySelectorAll('#elist .sp').forEach(e=>pvMount(e,e.dataset.t))}
 $('etabs').onclick=e=>{const b=e.target.closest('button');if(b){ST=+b.dataset.e;drawStudy()}};
-$('bStudy').onclick=()=>{drawStudy();$('study').showModal()};
+$('bStudy').onclick=()=>{drawStudy();$('study').showModal()};$('study').addEventListener('close',pvStop);
 
 /* ===== comandi ===== */
 $('spin').onclick=spin;$('bSet').onclick=openSet;
