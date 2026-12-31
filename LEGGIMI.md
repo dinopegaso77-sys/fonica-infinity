@@ -19,6 +19,7 @@ Compare l'icona di rooMusic come una vera app.
 | `intro-roomusic-chiaro.mp4`, `intro-roomusic-scuro.mp4` | animazione di apertura |
 | `tombola.html` | gioco della tombola (Menu → Giochi) |
 | `giungla.html` | gioco «Giungla delle Sfide» (Menu → Giochi) |
+| `rock.html` | gioco «Pentagramma Rock», quiz sulla storia del rock (Menu → Giochi) |
 | `feste.js` | banner di auguri: si accende da solo dal 21 dicembre al 7 gennaio |
 | `gira.html` | gioco «Gira e indovina» (Menu → Giochi) |
 | `presentazione.html` | pagina che presenta l'app |

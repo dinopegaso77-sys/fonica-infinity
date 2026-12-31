@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pentagramma Rock</title>
+<style>
+@font-face{font-family:"rooText";src:url("rm-text.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--d:"rooText",system-ui,sans-serif;--t:"rooText",system-ui,sans-serif;--ink:#fff6e6;--mut:#c9b9d8;--gold:#ffc93c;--bg:#120a1c;--card:#21142f;--line:#ffffff22}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:500 16px/1.35 var(--t);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* palco */
+#bgx{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#3a1f5c 0%,#1a0f2a 55%,#0c0614 100%)}
+#bgx::after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;height:24%;background:linear-gradient(#2a1a12,#120a07);border-top:3px solid #4a2e1c;box-shadow:0 -30px 60px #000a inset;transform:perspective(500px) rotateX(35deg);transform-origin:bottom}
+.spot{position:absolute;top:-12%;width:36vmax;height:120vh;background:linear-gradient(#fff6 0%,#fff1 45%,transparent 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(6px);mix-blend-mode:screen;transform-origin:50% 0;animation:sweep 9s ease-in-out infinite alternate;opacity:.55}
+.spot.a{left:-6%;background:linear-gradient(#ff4d9d88,#ff4d9d11 50%,transparent 80%)}.spot.b{right:-6%;animation-delay:-4s;background:linear-gradient(#3ec1ff88,#3ec1ff11 50%,transparent 80%)}.spot.c{left:35%;animation-duration:12s;background:linear-gradient(#ffd23f77,#ffd23f11 50%,transparent 80%)}
+@keyframes sweep{0%{transform:rotate(-18deg)}100%{transform:rotate(18deg)}}
+.amp{position:absolute;bottom:6%;width:12vmin;height:24vmin;border-radius:6px;background:#161016;border:4px solid #2c2228;box-shadow:0 10px 20px #000c}
+.amp::before{content:'';position:absolute;inset:10% 8% 8%;border-radius:4px;background:radial-gradient(circle,#3a3036 30%,#0e0a0d 32%) 0 0/10px 10px}
+.amp::after{content:'';position:absolute;top:3%;left:30%;width:40%;height:4%;background:var(--gold);border-radius:2px;opacity:.8}
+.amp.l{left:1.5%}.amp.r{right:1.5%}
+.lt{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px currentColor;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.spot,.lt,#rec .groove{animation:none!important}}
+/* testata */
+header{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0009,#0000)}
+.logo{display:flex;align-items:center;gap:8px;font:900 clamp(16px,2.6vw,26px)/1 var(--d);color:var(--gold);text-shadow:0 2px 0 #7a2b00,0 0 14px #ff8a0055;white-space:nowrap}
+.logo svg{width:1.4em;height:1.4em}
+#turn{flex:1;text-align:center;font-weight:800;font-size:clamp(14px,2vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#ffffff12}
+.hb:hover{background:#ffffff22}.hb .off{display:none}.hb.mute .on{display:none}.hb.mute .off{display:block}
+.tools{display:flex;gap:6px}
+/* palcoscenico */
+main{position:relative;z-index:1;height:calc(100dvh - 58px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(8px,2vw,28px);padding:4px clamp(10px,2.5vw,36px) max(12px,env(safe-area-inset-bottom));align-items:center}
+#deck{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,18px);min-height:0}
+#recw{position:relative;width:min(58vh,40vw,520px);aspect-ratio:220/232}
+#rec{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 24px #000c)}
+#rot{transition:transform 3.2s cubic-bezier(.15,.7,.2,1);transform-origin:0 0}
+#arm{position:absolute;right:-7%;top:-9%;width:44%;pointer-events:none;filter:drop-shadow(0 8px 6px #0009);transform-origin:80% 16%;transition:transform .6s}
+#recw.play #arm{transform:rotate(6deg)}
+#spin{font:900 clamp(16px,2.4vw,24px)/1 var(--d);letter-spacing:.02em;padding:.7em 1.4em;border:0;border-radius:999px;color:#2a1300;background:linear-gradient(#ffe27a,#ffb320);box-shadow:0 5px 0 #a85d00,0 10px 24px #ffb32055;transition:transform .1s}
+#spin:active{transform:translateY(3px);box-shadow:0 2px 0 #a85d00}
+#spin:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
+#hint{color:var(--mut);font-size:clamp(12px,1.6vw,15px);text-align:center;max-width:32em}
+#staffs{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,14px);min-height:0;max-height:100%;justify-content:center}
+.pl{position:relative;border-radius:16px;padding:8px 12px 6px;background:linear-gradient(#2b1c3dcc,#1a1027cc);border:2px solid #ffffff14;box-shadow:0 8px 20px #0007;transition:border-color .3s,transform .3s;min-height:0}
+.pl.cur{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 35%,transparent),0 10px 26px #000a;transform:scale(1.01)}
+.plh{display:flex;align-items:center;gap:8px;font-weight:800}
+.plh .av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pc);color:#1a0f22}
+.plh .av svg{width:20px;height:20px}
+.plh .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plh .ct{font:900 14px/1 var(--d);color:var(--pc)}
+.pl svg.st{display:block;width:100%;height:auto;max-height:calc((100dvh - 120px) / var(--n) - 40px)}
+.nh{transform-box:fill-box;transform-origin:center}
+.nh.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.nh.ring{animation:ring .35s ease-out}@keyframes ring{50%{transform:scale(1.5)}}
+/* finestre */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:#07030dcc;backdrop-filter:blur(3px)}
+.card{width:min(720px,94vw);max-height:92dvh;overflow:auto;border-radius:22px;padding:clamp(14px,3vw,28px);background:linear-gradient(160deg,#2d1b42,#1b1029);border:1px solid #ffffff22;box-shadow:0 30px 70px #000c}
+.card h2{margin:0 0 12px;font:900 clamp(20px,3.4vw,32px)/1.1 var(--d);color:var(--gold)}
+.x{float:right;margin:-4px -4px 0 8px}
+.btn{border:0;border-radius:14px;padding:.75em 1.2em;font-weight:800;background:#ffffff1c;border:1px solid var(--line)}
+.btn.p{background:linear-gradient(#ffe27a,#ffb320);color:#2a1300;border:0;box-shadow:0 4px 0 #a85d00}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lab{font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.seg button{padding:.5em .95em;border-radius:10px;border:1px solid var(--line);background:#ffffff10;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1300;border-color:var(--gold)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:8px;border-radius:12px;background:#ffffff0a;margin-bottom:6px}
+.prow .dot{width:16px;height:16px;border-radius:50%}
+.prow input{width:100%;padding:.55em .7em;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit}
+.prow .ins{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.ins button{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#ffffff0c}
+.ins button svg{width:24px;height:24px}
+.ins button[aria-pressed=true]{background:var(--pc);color:#1a0f22;border-color:var(--pc)}
+.rules{font-size:14px;color:var(--mut);background:#ffffff0a;border-radius:12px;padding:10px 12px;margin:0}
+/* domanda */
+#qd .card{width:min(820px,95vw)}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font:900 13px/1 var(--d);padding:.45em .8em;border-radius:999px;background:var(--bc,#ff4d6d);color:#1a0f22}
+.who{font-weight:800;color:var(--mut)}
+#qprog{margin-left:auto;display:flex;gap:4px}
+#qprog i{width:12px;height:12px;border-radius:50%;background:#ffffff22}#qprog i.ok{background:#3ddc84}#qprog i.ko{background:#ff4d6d}#qprog i.now{outline:2px solid var(--gold)}
+#qtx{font:800 clamp(19px,3.2vw,30px)/1.25 var(--t);margin:6px 0 14px}
+#tbar{height:6px;border-radius:3px;background:#ffffff18;overflow:hidden;margin-bottom:12px}#tbar i{display:block;height:100%;background:var(--gold);transform-origin:left}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#opts button{text-align:left;padding:.85em 1em;border-radius:14px;border:2px solid #ffffff22;background:#ffffff10;font-weight:800;font-size:clamp(15px,2.1vw,19px);display:flex;gap:10px;align-items:center;transition:background .2s,border-color .2s,transform .1s}
+#opts button b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#ffffff1c;font:900 14px/1 var(--d)}
+#opts button:hover:not(:disabled){background:#ffffff1c}
+#opts button.ok{background:#1f8f55;border-color:#3ddc84}#opts button.ko{background:#a3243f;border-color:#ff4d6d}
+#opts button:disabled{cursor:default}#opts button.dim{opacity:.45}
+#fb{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:#ffffff0d}
+#fb.on{display:block;animation:fin .3s}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+#fbt{font:900 clamp(16px,2.4vw,22px)/1.1 var(--d);margin-bottom:6px}
+#fbt.ok{color:#3ddc84}#fbt.ko{color:#ff6b86}
+#fbx{margin:0 0 8px;color:#eadff3}#fbx::before{content:'Lo sapevi? ';font-weight:800;color:var(--gold)}
+.lis{display:inline-flex;align-items:center;gap:6px;color:#ff8f8f;font-weight:800;text-decoration:none}
+#qnext{margin-top:10px;float:right}
+/* completato, scelta gruppo, maglietta */
+#fx .card,#prize .card,#end .card{text-align:center}
+#fxst{width:100%;max-width:640px;margin:6px auto 12px;display:block}
+.big{font:900 clamp(22px,4vw,40px)/1.1 var(--d);color:var(--gold);margin:4px 0 8px;text-shadow:0 3px 0 #7a2b00}
+#bands{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.bc{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:16px;border:2px solid #ffffff1c;background:#ffffff0c;transition:transform .15s,border-color .15s}
+.bc:hover{transform:translateY(-3px);border-color:var(--c)}
+.bc svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 4px 6px #0008)}
+.bc .bn{font:900 clamp(15px,2.2vw,20px)/1.1 var(--d)}.bc .by{font-size:13px;color:var(--mut)}
+#tee{width:min(300px,60vw,40dvh);display:block;margin:0 auto;filter:drop-shadow(0 16px 20px #000c);animation:tee 2.4s ease-in-out infinite}
+@keyframes tee{50%{transform:translateY(-8px) rotate(2deg)}}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.rank{list-style:none;padding:0;margin:12px auto;max-width:420px;text-align:left}
+.rank li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#ffffff0c;margin-bottom:6px;font-weight:800}
+.rank li span{margin-left:auto;color:var(--mut)}
+/* ripasso */
+#study .card{width:min(860px,95vw)}
+#etabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+#etabs button{flex:none;padding:.5em .9em;border-radius:999px;border:1px solid var(--line);background:#ffffff10;font:900 14px/1 var(--d)}
+#etabs button[aria-pressed=true]{background:var(--gold);color:#2a1300}
+.sit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:#ffffff0a;margin-bottom:8px}
+.sit .yr{font:900 15px/1 var(--d);color:var(--gold);grid-row:span 2}
+.sit .tt{font-weight:800}.sit .ar{color:var(--mut);font-weight:500}.sit .wh{grid-column:2;font-size:14px;color:#e2d6ee}
+.sit a{grid-row:span 2;grid-column:3}
+/* layout verticale */
+@media (max-aspect-ratio:5/6){
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:10px}
+ #recw{width:min(64vw,34dvh)}
+ #deck{gap:8px}
+ #hint{display:none}
+ .pl svg.st{max-height:calc((100dvh - 58px - 34dvh - 120px) / var(--n) - 36px)}
+ .amp{display:none}
+}
+@media (max-width:560px){.rmh{display:none}#home{padding:0 7px!important}#opts{grid-template-columns:1fr}#bands{grid-template-columns:1fr}.logo span{display:none}.hb{width:38px;height:38px}#turn{text-align:left}}
+@media (max-height:500px) and (min-aspect-ratio:5/6){
+ header{padding-top:4px;padding-bottom:4px}main{height:calc(100dvh - 50px)}#recw{width:min(60vh,38vw)}#hint{display:none}#spin{padding:.55em 1.1em}
+ .pl{padding:4px 10px 2px}.plh .av{width:24px;height:24px}.pl svg.st{max-height:calc((100dvh - 60px) / var(--n) - 34px)}
+ #qd .card{padding:10px 14px;width:min(900px,96vw);max-height:96dvh}#qtx{margin:2px 0 6px;font-size:18px}#opts{gap:6px}#opts button{padding:.4em .7em;font-size:14px}#opts button b{width:22px;height:22px}.qtop{margin-bottom:4px}#fb{margin-top:6px;padding:6px 10px}#fbt{font-size:15px;margin-bottom:2px}#fbx{font-size:13px;margin:0 0 2px}#qnext{margin-top:-28px;padding:.5em 1em}
+}
+@media (min-width:1700px) and (min-height:950px){.card{width:min(1000px,60vw)}#qd .card{width:min(1150px,64vw)}#qtx{font-size:36px}#opts button{font-size:24px}#fbx{font-size:20px}.bc .bn{font-size:24px}.sit{font-size:19px}}
+</style></head>
+<body>
+<div id="bgx"><div class="spot a"></div><div class="spot c"></div><div class="spot b"></div><div class="amp l"></div><div class="amp r"></div></div>
+<header>
+ <button class="hb" id="home" title="Torna alla home di rooMusic" aria-label="Torna alla home di rooMusic" style="width:auto;padding:0 10px;gap:6px;display:flex;align-items:center;color:var(--gold);font-weight:800"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="rmh">rooMusic</span></button>
+ <div class="logo"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg><span>Pentagramma Rock</span></div>
+ <div id="turn"></div>
+ <div class="tools">
+  <button class="hb" id="bStudy" title="Ripassa la storia del rock" aria-label="Ripassa"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></button>
+  <button class="hb" id="bSet" title="Giocatori e impostazioni" aria-label="Impostazioni"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="hb" id="bSnd" title="Audio" aria-label="Audio"><svg class="ico on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="ico off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
+  <button class="hb" id="bFs" title="Schermo intero" aria-label="Schermo intero"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="deck">
+  <div id="recw"><svg id="rec" viewBox="-110 -122 220 232" aria-label="Disco delle epoche"></svg>
+</div>
+  <button id="spin">Gira il disco</button>
+  <div id="hint">Gira il disco: esce un'epoca del rock. Rispondi giusto e una nota entra nel tuo pentagramma. Chi lo completa per primo affronta la sfida finale.</div>
+ </section>
+ <section id="staffs"></section>
+</main>
+
+<dialog id="set"><div class="card">
+ <button class="hb x" data-close aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ <h2>Giocatori</h2>
+ <p class="rules">Gira il disco e rispondi alla domanda dell'epoca uscita. Ogni risposta giusta aggiunge una nota al tuo pentagramma. Il primo che lo completa sente il suo riff rock e sceglie uno dei 4 gruppi della sfida finale: 10 domande su quel gruppo. Tutte giuste? Vince la maglietta!</p>
+ <div class="lab">Quanti giocatori</div><div class="seg row" id="sN"></div>
+ <div class="lab">Nomi e strumento</div><div id="sP"></div>
+ <div class="lab">Note del pentagramma</div><div class="seg row" id="sL"></div>
+ <div class="lab">Tempo per rispondere</div><div class="seg row" id="sT"></div>
+ <div class="lab">Voce che legge le domande</div><div class="seg row" id="sV"></div>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-close>Chiudi</button><button class="btn p" id="sGo">Nuova partita</button></div>
+</div></dialog>
+
+<dialog id="qd"><div class="card">
+ <div class="qtop"><span class="badge" id="qb"></span><span class="who" id="qw"></span><span id="qprog"></span></div>
+ <div id="qtx"></div><div id="tbar"><i></i></div>
+ <div id="opts"></div>
+ <div id="fb"><div id="fbt"></div><p id="fbx"></p><a class="lis" id="fbl" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Ascolta il brano</a>
+ <button class="btn p" id="qnext">Avanti</button><div style="clear:both"></div></div>
+</div></dialog>
+
+<dialog id="fx"><div class="card"><div class="big" id="fxt"></div><p id="fxs" style="margin:0;color:var(--mut)"></p><svg id="fxst" class="st"></svg>
+ <div class="row" style="justify-content:center"><button class="btn" id="fxr">Risuona il riff</button><button class="btn p" id="fxg">Vai alla sfida finale</button></div></div></dialog>
+
+<dialog id="pick"><div class="card"><h2>Sfida finale</h2><p id="pks" style="margin:0 0 6px;color:var(--mut)"></p><div id="bands"></div></div></dialog>
+
+<dialog id="prize"><div class="card"><div class="big">Maglietta vinta!</div><p id="prs" style="margin:0 0 10px;color:var(--mut)"></p><svg id="tee" viewBox="-120 -120 240 230"></svg>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="prr">Risuona il rock</button><button class="btn p" id="prn">Classifica</button></div></div></dialog>
+
+<dialog id="end"><div class="card"><div class="big" id="ent"></div><p id="ens" style="margin:0;color:var(--mut)"></p><ol class="rank" id="enr"></ol>
+ <div class="row" style="justify-content:center"><button class="btn" id="enb">Guarda i pentagrammi</button><button class="btn p" id="enn">Nuova partita</button></div></div></dialog>
+
+<dialog id="study"><div class="card">
+ <button class="hb x" data-close aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ <h2>I brani che hanno cambiato le epoche</h2><div id="etabs"></div><div id="elist"></div>
+</div></dialog>
+<div class="conf" id="conf"></div>
+<script>
+// [epoca, domanda, giusta, sbagliata1, sbagliata2, sbagliata3, spiegazione, ascolta]
+const Q=[
+[0,"Chi è soprannominato «il Re del Rock and Roll»?","Elvis Presley","Chuck Berry","Little Richard","Buddy Holly","Elvis divenne una star mondiale nel 1956; «Heartbreak Hotel» fu il suo primo numero uno.","Elvis Presley Heartbreak Hotel"],
+[0,"Chi incise «Rock Around the Clock» (1954)?","Bill Haley & His Comets","Elvis Presley","Jerry Lee Lewis","The Platters","Diventò un successo mondiale nel 1955 grazie al film «Il seme della violenza».","Bill Haley Rock Around the Clock"],
+[0,"Di chi è «Johnny B. Goode» (1958)?","Chuck Berry","Fats Domino","Bo Diddley","Carl Perkins","Il riff d'apertura di Chuck Berry ha ispirato generazioni di chitarristi.","Chuck Berry Johnny B. Goode"],
+[0,"Chi cantava «Tutti Frutti» (1955)?","Little Richard","Elvis Presley","Ray Charles","Bill Haley","Le urla e l'energia di Little Richard diventarono un modello per il rock.","Little Richard Tutti Frutti"],
+[0,"Quale pianista scatenato cantava «Great Balls of Fire» (1957)?","Jerry Lee Lewis","Fats Domino","Little Richard","Ray Charles","Jerry Lee Lewis suonava il pianoforte in piedi, a volte anche con i piedi.","Jerry Lee Lewis Great Balls of Fire"],
+[0,"Come viene ricordato il 3 febbraio 1959, quando morì Buddy Holly in un incidente aereo?","Il giorno in cui morì la musica","Il lunedì nero del rock","La notte delle chitarre","L'ultimo ballo","Con lui morirono anche Ritchie Valens e The Big Bopper.","Buddy Holly That'll Be the Day"],
+[0,"In quale casa discografica di Memphis Elvis fece i suoi primi dischi?","Sun Records","Motown","Atlantic","Capitol","Il proprietario, Sam Phillips, scoprì anche Johnny Cash e Jerry Lee Lewis.",""],
+[0,"In che anno Fender lanciò la chitarra Stratocaster?","1954","1964","1948","1972","È ancora oggi una delle chitarre elettriche più usate al mondo.",""],
+[0,"Chi incise per primo «Hound Dog», poi resa famosa da Elvis?","Big Mama Thornton","Aretha Franklin","Bessie Smith","Ella Fitzgerald","Big Mama Thornton la incise nel 1953; Elvis ne fece un successo nel 1956.","Big Mama Thornton Hound Dog"],
+[0,"Quale DJ americano rese popolare il nome «rock and roll»?","Alan Freed","Dick Clark","Wolfman Jack","Casey Kasem","Alan Freed lo usava nei suoi programmi radio dei primi anni '50.",""],
+[0,"Chi scrisse e incise per primo «Blue Suede Shoes» (1956)?","Carl Perkins","Elvis Presley","Johnny Cash","Roy Orbison","La versione di Carl Perkins fu un grande successo, prima ancora di quella di Elvis.","Carl Perkins Blue Suede Shoes"],
+[0,"Quale giovane cantante di «La Bamba» morì nello stesso incidente di Buddy Holly?","Ritchie Valens","Eddie Cochran","Gene Vincent","Bobby Darin","Ritchie Valens aveva solo 17 anni e portò la musica messicana nel rock.","Ritchie Valens La Bamba"],
+[0,"Chi era «il molleggiato», tra i primi rocker italiani?","Adriano Celentano","Domenico Modugno","Little Tony","Gianni Morandi","Celentano iniziò a fine anni '50 ballando il rock'n'roll in modo tutto suo.","Celentano Il tuo bacio è come un rock"],
+[0,"«Jailhouse Rock» (1957) è una canzone e anche un film con:","Elvis Presley","Chuck Berry","Bill Haley","Buddy Holly","La scena del ballo in prigione è una delle più famose della storia del rock.","Elvis Jailhouse Rock"],
+
+[1,"In che anno i Beatles suonarono all'Ed Sullivan Show, dando il via all'«invasione britannica» in America?","1964","1960","1968","1971","Il 9 febbraio 1964 li videro circa 73 milioni di americani.","Beatles I Want to Hold Your Hand"],
+[1,"Chi suonava «(I Can't Get No) Satisfaction» (1965)?","The Rolling Stones","The Beatles","The Who","The Kinks","Il riff di chitarra con l'effetto «fuzz» è di Keith Richards.","Rolling Stones Satisfaction"],
+[1,"Come si chiamava il grande festival del 1969, «tre giorni di pace e musica»?","Woodstock","Live Aid","Isle of Wight","Monterey Pop","Si tenne in una fattoria nello stato di New York con circa 400.000 persone.",""],
+[1,"Chi suonò l'inno americano con la chitarra elettrica a Woodstock?","Jimi Hendrix","Eric Clapton","Carlos Santana","Pete Townshend","Hendrix è considerato da molti il più grande chitarrista rock di sempre.","Jimi Hendrix Star Spangled Banner Woodstock"],
+[1,"Perché Bob Dylan scandalizzò i fan del folk a Newport nel 1965?","Suonò con la chitarra elettrica","Arrivò in ritardo di tre ore","Cantò in francese","Suonò solo strumentali","Da allora il rock poté avere testi poetici come quelli del folk.","Bob Dylan Like a Rolling Stone"],
+[1,"Quale band suonava «My Generation» e distruggeva gli strumenti sul palco?","The Who","The Animals","The Doors","The Byrds","Il chitarrista Pete Townshend rompeva la chitarra alla fine dei concerti.","The Who My Generation"],
+[1,"«Sgt. Pepper's Lonely Hearts Club Band» (1967) è un album di:","The Beatles","Pink Floyd","The Beach Boys","The Rolling Stones","È considerato uno dei primi «concept album» e cambiò il modo di fare dischi.","Beatles Sgt Pepper"],
+[1,"Chi era il cantante dei Doors, il gruppo di «Light My Fire»?","Jim Morrison","Mick Jagger","Roger Daltrey","Eric Burdon","I Doors si distinguevano per i lunghi assoli di organo psichedelici.","The Doors Light My Fire"],
+[1,"Quale band californiana incise «Good Vibrations» (1966)?","The Beach Boys","The Byrds","The Doors","Jefferson Airplane","Brian Wilson la registrò in diversi studi, una cosa rivoluzionaria per l'epoca.","Beach Boys Good Vibrations"],
+[1,"Chi incise «The House of the Rising Sun» nel 1964?","The Animals","The Kinks","The Yardbirds","The Zombies","Una vecchia canzone folk americana trasformata in un successo rock.","The Animals House of the Rising Sun"],
+[1,"Chi era la cantante texana dalla voce graffiante, tra le star di Woodstock?","Janis Joplin","Grace Slick","Joan Baez","Aretha Franklin","Janis Joplin portò il blues più intenso dentro il rock.","Janis Joplin Piece of My Heart"],
+[1,"Quale band suonava «You Really Got Me» (1964), con un riff distorto antenato dell'hard rock?","The Kinks","The Who","The Beatles","The Hollies","Il suono distorto venne ottenuto tagliando il cono dell'amplificatore.","The Kinks You Really Got Me"],
+[1,"Quale gruppo beat italiano incise «29 settembre» (1967), scritta da Battisti e Mogol?","Equipe 84","I Nomadi","I Camaleonti","I Pooh","Usava effetti da studio nuovi per l'epoca, come un finto notiziario alla radio.","Equipe 84 29 settembre"],
+[1,"In quale città nacque la «Summer of Love» del 1967?","San Francisco","Londra","New York","Los Angeles","Il quartiere di Haight-Ashbury divenne il cuore della musica psichedelica.",""],
+
+[2,"Chi incise «Stairway to Heaven» (1971)?","Led Zeppelin","Deep Purple","Black Sabbath","Pink Floyd","Dura otto minuti e parte acustica per finire in un'esplosione rock.","Led Zeppelin Stairway to Heaven"],
+[2,"Di quale band è «Bohemian Rhapsody» (1975)?","Queen","Genesis","Yes","Electric Light Orchestra","Sei minuti tra ballata, opera e hard rock: all'inizio nessuno voleva farla uscire come singolo.","Queen Bohemian Rhapsody"],
+[2,"«The Dark Side of the Moon» (1973) è l'album più famoso di:","Pink Floyd","Led Zeppelin","The Who","Genesis","È rimasto nella classifica americana per oltre 900 settimane.","Pink Floyd Money"],
+[2,"«Smoke on the Water» dei Deep Purple racconta l'incendio di un casinò in quale città?","Montreux","Las Vegas","Monte Carlo","Sanremo","Il casinò di Montreux, in Svizzera, bruciò nel 1971 durante un concerto di Frank Zappa.","Deep Purple Smoke on the Water"],
+[2,"Quale band di Birmingham è considerata la madre dell'heavy metal?","Black Sabbath","Judas Priest","Iron Maiden","Motörhead","Il loro album «Paranoid» (1970) aveva la voce di Ozzy Osbourne.","Black Sabbath Paranoid"],
+[2,"Quale band era il simbolo del punk inglese, con Johnny Rotten alla voce?","Sex Pistols","The Clash","The Damned","Buzzcocks","Pubblicarono un solo album in studio, ma cambiarono la musica per sempre.","Sex Pistols Anarchy in the UK"],
+[2,"Quale band punk di New York usava lo stesso cognome finto per tutti i membri?","Ramones","Blondie","Talking Heads","Television","Canzoni velocissime di due minuti, con pochi accordi: la base del punk.","Ramones Blitzkrieg Bop"],
+[2,"Chi incise «Hotel California» (1976)?","Eagles","Fleetwood Mac","The Doobie Brothers","Lynyrd Skynyrd","L'assolo finale a due chitarre è tra i più famosi di sempre.","Eagles Hotel California"],
+[2,"Come si chiamava l'alter ego spaziale di David Bowie nel 1972?","Ziggy Stardust","Major Tom","Starman Joe","Captain Rock","Bowie cambiava personaggio e look a ogni album.","David Bowie Starman"],
+[2,"Chi è soprannominato «The Boss», autore di «Born to Run» (1975)?","Bruce Springsteen","Bob Seger","Tom Petty","Billy Joel","Springsteen racconta la vita dei lavoratori americani.","Bruce Springsteen Born to Run"],
+[2,"Da quale paese vengono gli AC/DC di «Highway to Hell» (1979)?","Australia","Inghilterra","Canada","Stati Uniti","La band fu fondata a Sydney nel 1973 dai fratelli Malcolm e Angus Young.","AC/DC Highway to Hell"],
+[2,"Chi incise l'album «London Calling» (1979)?","The Clash","The Police","The Jam","Sex Pistols","I Clash mescolavano punk, reggae, ska e rockabilly.","The Clash London Calling"],
+[2,"«Another Brick in the Wall» (1979) fa parte dell'album «The Wall» di:","Pink Floyd","Supertramp","Genesis","Queen","Nel ritornello canta un coro di ragazzi di una scuola di Londra.","Pink Floyd Another Brick in the Wall"],
+[2,"Quale gruppo italiano di rock progressivo è famoso anche all'estero, con «Impressioni di settembre»?","PFM – Premiata Forneria Marconi","Banco del Mutuo Soccorso","Le Orme","New Trolls","La PFM suonò anche in America e in Giappone negli anni '70.","PFM Impressioni di settembre"],
+[2,"Quale album dei Fleetwood Mac (1977) è tra i più venduti di sempre?","Rumours","Tusk","Tango in the Night","Mirage","Fu registrato mentre la band viveva separazioni e litigi.","Fleetwood Mac Dreams"],
+
+[3,"Il Live Aid del 1985 si tenne a Londra e in quale altra città?","Philadelphia","New York","Los Angeles","Sydney","Lo videro in TV circa due miliardi di persone; l'esibizione dei Queen è leggendaria.","Queen Live Aid"],
+[3,"Quale fu il primo videoclip trasmesso da MTV nel 1981?","«Video Killed the Radio Star» – The Buggles","«Thriller» – Michael Jackson","«Take On Me» – a-ha","«Billie Jean» – Michael Jackson","Il titolo diceva già tutto: da allora la musica si guarda anche in TV.","The Buggles Video Killed the Radio Star"],
+[3,"Con quale album del 1980 gli AC/DC tornarono dopo la morte del cantante Bon Scott?","Back in Black","Highway to Hell","For Those About to Rock","Powerage","La copertina nera era un omaggio a Bon Scott; è tra gli album più venduti della storia.","AC/DC Back in Black"],
+[3,"Chi incise «Sweet Child o' Mine» (1987)?","Guns N' Roses","Bon Jovi","Def Leppard","Mötley Crüe","Il celebre riff di Slash nacque quasi per gioco durante una prova.","Guns N' Roses Sweet Child o' Mine"],
+[3,"Di quale band del New Jersey è «Livin' on a Prayer» (1986)?","Bon Jovi","Journey","Aerosmith","Toto","Il cantante Jon Bon Jovi dà il nome al gruppo.","Bon Jovi Livin' on a Prayer"],
+[3,"«With or Without You» (1987) fa parte di quale album degli U2?","The Joshua Tree","Achtung Baby","War","The Unforgettable Fire","Con «The Joshua Tree» gli U2 diventarono la band più famosa del mondo.","U2 With or Without You"],
+[3,"«Master of Puppets» (1986) è un album di:","Metallica","Megadeth","Slayer","Iron Maiden","È uno dei capolavori del «thrash metal».","Metallica Master of Puppets"],
+[3,"Quale chitarrista rese famosa la tecnica del «tapping», con due mani sul manico?","Eddie Van Halen","Slash","Angus Young","The Edge","Il suo assolo «Eruption» (1978) cambiò il modo di suonare la chitarra.","Van Halen Jump"],
+[3,"Chi cantava «Born in the U.S.A.» (1984)?","Bruce Springsteen","John Mellencamp","Bryan Adams","Tom Petty","Sembra un inno patriottico, ma il testo parla dei reduci del Vietnam.","Bruce Springsteen Born in the USA"],
+[3,"Quale band svedese incise «The Final Countdown» (1986)?","Europe","Roxette","Scorpions","ABBA","Il riff di tastiera è ancora oggi suonato negli stadi.","Europe The Final Countdown"],
+[3,"Con quale brano Vasco Rossi partecipò a Sanremo nel 1983?","«Vita spericolata»","«Albachiara»","«Sally»","«Siamo solo noi»","Arrivò penultimo, ma diventò il suo inno più famoso.","Vasco Rossi Vita spericolata"],
+[3,"Come si chiama la band rock fiorentina di Piero Pelù?","Litfiba","Diaframma","CCCP","Timoria","I Litfiba nacquero a Firenze nel 1980.","Litfiba El diablo"],
+[3,"Chi era il chitarrista e cantante dei Dire Straits?","Mark Knopfler","Sting","Peter Gabriel","Phil Collins","Suonava la chitarra con le dita, senza plettro.","Dire Straits Sultans of Swing"],
+[3,"Quale album dei Dire Straits (1985) fu tra i primi a vendere un milione di copie su CD?","Brothers in Arms","Making Movies","Love over Gold","On Every Street","Il video di «Money for Nothing» fu tra i primi in computer grafica.","Dire Straits Money for Nothing"],
+
+[4,"Quale band incise «Smells Like Teen Spirit» (1991)?","Nirvana","Pearl Jam","Soundgarden","Alice in Chains","Con l'album «Nevermind» il grunge arrivò in tutto il mondo.","Nirvana Smells Like Teen Spirit"],
+[4,"Da quale città americana veniva il «grunge»?","Seattle","Chicago","Detroit","Austin","Nirvana, Pearl Jam, Soundgarden e Alice in Chains vengono tutti da lì o dai dintorni.",""],
+[4,"Chi è il cantante dei Pearl Jam?","Eddie Vedder","Chris Cornell","Layne Staley","Scott Weiland","Il primo album dei Pearl Jam, «Ten», uscì nel 1991.","Pearl Jam Alive"],
+[4,"Chi erano i rivali degli Oasis nella «battaglia del Britpop» del 1995?","Blur","Pulp","Suede","Radiohead","Le due band fecero uscire un singolo nello stesso giorno: vinsero i Blur.","Oasis Wonderwall"],
+[4,"Chi è il bassista dei Red Hot Chili Peppers?","Flea","Les Claypool","Krist Novoselic","Mike Dirnt","Il suo basso «slap» mescola funk e rock.","Red Hot Chili Peppers Under the Bridge"],
+[4,"«OK Computer» (1997) è un album di:","Radiohead","Muse","Coldplay","Blur","Parla di tecnologia e solitudine moderna, ed è considerato uno dei migliori album degli anni '90.","Radiohead Paranoid Android"],
+[4,"Quale band pop punk pubblicò l'album «Dookie» (1994)?","Green Day","The Offspring","Blink-182","Sum 41","«Basket Case» fece scoprire il punk a una nuova generazione.","Green Day Basket Case"],
+[4,"Quale canzone apre il «Black Album» dei Metallica (1991)?","«Enter Sandman»","«One»","«Fade to Black»","«Battery»","Il «Black Album» portò il metal nelle classifiche di tutto il mondo.","Metallica Enter Sandman"],
+[4,"Chi cantava «Black Hole Sun» (1994) con i Soundgarden?","Chris Cornell","Eddie Vedder","Kurt Cobain","Scott Weiland","Aveva una voce potentissima che arrivava a note altissime.","Soundgarden Black Hole Sun"],
+[4,"Quale cantante emiliano canta «Certe notti» (1995)?","Luciano Ligabue","Vasco Rossi","Zucchero","Francesco Guccini","La canzone è nell'album «Buon compleanno Elvis».","Ligabue Certe notti"],
+[4,"Quale band mescolava rap e metal, con il chitarrista Tom Morello?","Rage Against the Machine","Limp Bizkit","Korn","Beastie Boys","Morello inventava suoni strani con la chitarra, simili a quelli di un DJ.","Rage Against the Machine Killing in the Name"],
+[4,"Quale band irlandese incise «Zombie» (1994)?","The Cranberries","U2","The Corrs","Thin Lizzy","La cantante Dolores O'Riordan aveva una voce unica.","The Cranberries Zombie"],
+[4,"Chi fondò i Foo Fighters nel 1994, dopo aver suonato la batteria nei Nirvana?","Dave Grohl","Krist Novoselic","Taylor Hawkins","Chad Smith","Nel primo disco suonò lui quasi tutti gli strumenti.","Foo Fighters Everlong"],
+
+[5,"Quale band di New York pubblicò «Is This It» (2001), rilanciando il rock chitarristico?","The Strokes","The Killers","Interpol","Yeah Yeah Yeahs","Dopo di loro arrivò un'ondata di nuove band «garage rock».","The Strokes Last Nite"],
+[5,"Quale duo incise «Seven Nation Army» (2003), oggi cantata negli stadi?","The White Stripes","The Black Keys","The Kills","Royal Blood","Il riff sembra suonato da un basso, ma è una chitarra con un effetto.","The White Stripes Seven Nation Army"],
+[5,"«Yellow» (2000) fu il primo grande successo di quale band?","Coldplay","Keane","Snow Patrol","Travis","Faceva parte del primo album dei Coldplay, «Parachutes».","Coldplay Yellow"],
+[5,"Quale band pubblicò «Hybrid Theory» (2000), con la canzone «In the End»?","Linkin Park","Evanescence","Limp Bizkit","System of a Down","Mescolavano rock, rap ed elettronica.","Linkin Park In the End"],
+[5,"«American Idiot» (2004), un'opera rock, è un album di:","Green Day","The Offspring","My Chemical Romance","Blink-182","Dall'album nacque anche un musical a Broadway.","Green Day American Idiot"],
+[5,"Chi è il cantante e chitarrista dei Muse?","Matt Bellamy","Chris Martin","Thom Yorke","Brandon Flowers","I Muse uniscono rock, musica classica ed elettronica.","Muse Hysteria"],
+[5,"Da quale città inglese vengono gli Arctic Monkeys?","Sheffield","Manchester","Liverpool","Birmingham","Diventarono famosi grazie alle canzoni condivise su internet.","Arctic Monkeys I Bet You Look Good on the Dancefloor"],
+[5,"Da quale città americana vengono The Killers di «Mr. Brightside»?","Las Vegas","Los Angeles","Seattle","New York","«Mr. Brightside» è una delle canzoni rock più ascoltate in streaming.","The Killers Mr. Brightside"],
+[5,"Quale band scozzese incise «Take Me Out» (2004)?","Franz Ferdinand","Biffy Clyro","Travis","Simple Minds","Si chiamano come l'arciduca austriaco del 1914.","Franz Ferdinand Take Me Out"],
+[5,"Quale gruppo salentino si fece conoscere con «Mentre tutto scorre» (2005)?","Negramaro","Subsonica","Modà","Le Vibrazioni","La voce è quella di Giuliano Sangiorgi.","Negramaro Mentre tutto scorre"],
+[5,"Chi è la cantante degli Evanescence, il gruppo di «Bring Me to Life» (2003)?","Amy Lee","Avril Lavigne","Hayley Williams","Dolores O'Riordan","Unisce rock pesante, pianoforte e voce lirica.","Evanescence Bring Me to Life"],
+[5,"Quale lettore musicale lanciato da Apple nel 2001 cambiò il modo di ascoltare la musica?","iPod","Walkman","Discman","Zune","Prometteva «mille canzoni in tasca».",""],
+[5,"Quale band armeno-americana incise «Chop Suey!» (2001)?","System of a Down","Deftones","Korn","Slipknot","Cambiano ritmo e stile in pochi secondi.","System of a Down Chop Suey"],
+
+[6,"Con quale canzone i Måneskin vinsero l'Eurovision 2021?","«Zitti e buoni»","«Beggin'»","«I Wanna Be Your Slave»","«Coraline»","Prima avevano vinto anche il Festival di Sanremo con la stessa canzone.","Maneskin Zitti e buoni"],
+[6,"Quale band di Las Vegas incise «Radioactive» (2012)?","Imagine Dragons","The Killers","Panic! at the Disco","OneRepublic","È tra le canzoni rimaste più a lungo nella classifica americana.","Imagine Dragons Radioactive"],
+[6,"Quale servizio di streaming nato in Svezia è oggi tra i più usati per ascoltare musica?","Spotify","YouTube","Napster","Deezer","Lo streaming ha sostituito CD e download.",""],
+[6,"Quale band del Michigan, paragonata ai Led Zeppelin, vinse il Grammy per il miglior album rock nel 2019?","Greta Van Fleet","The Black Keys","Royal Blood","Wolfmother","Il premio fu per l'EP «From the Fires».","Greta Van Fleet Highway Tune"],
+[6,"I Royal Blood sono un duo inglese senza chitarra: con quali strumenti?","Basso e batteria","Tastiera e batteria","Due bassi","Voce e violino","Il basso passa negli effetti e suona come una chitarra.","Royal Blood Figure It Out"],
+[6,"«AM» (2013), con «Do I Wanna Know?», è un album di:","Arctic Monkeys","The Strokes","Kings of Leon","Foals","Hanno unito rock, hip hop e soul.","Arctic Monkeys Do I Wanna Know"],
+[6,"Quale duo dell'Ohio incise «Stressed Out» (2015)?","Twenty One Pilots","The Black Keys","Imagine Dragons","Fall Out Boy","Mescolano rock, rap, pianoforte e ukulele.","Twenty One Pilots Stressed Out"],
+[6,"Quale attore vinse l'Oscar interpretando Freddie Mercury nel film «Bohemian Rhapsody» (2018)?","Rami Malek","Sacha Baron Cohen","Taron Egerton","Austin Butler","Il film fece scoprire i Queen a milioni di ragazzi.","Queen Bohemian Rhapsody"],
+[6,"Come si chiama l'album dei Rolling Stones del 2023, il primo di canzoni nuove dopo 18 anni?","Hackney Diamonds","Blue & Lonesome","A Bigger Bang","Voodoo Lounge","Tra gli ospiti ci sono Paul McCartney e Lady Gaga.","Rolling Stones Angry"],
+[6,"Come si chiama la canzone del 2023 presentata come «l'ultima canzone dei Beatles»?","«Now and Then»","«Free as a Bird»","«Real Love»","«Let It Be»","La voce di John Lennon fu separata da una vecchia cassetta con l'aiuto di un software.","Beatles Now and Then"],
+[6,"In quale città si trova la Rock and Roll Hall of Fame?","Cleveland","Nashville","Memphis","New York","È il museo che celebra le leggende del rock.",""],
+[6,"Quale album dei Metallica è uscito nel 2023?","72 Seasons","Hardwired... to Self-Destruct","Death Magnetic","St. Anger","I Metallica suonano dal 1981.","Metallica Lux Aeterna"],
+[6,"Per chi aprirono il concerto i Måneskin a Las Vegas nel 2021?","The Rolling Stones","Metallica","Foo Fighters","U2","Fu una consacrazione mondiale per la band romana.","Maneskin Beggin"]
+];
+const ERE=["Anni '50","Anni '60","Anni '70","Anni '80","Anni '90","Anni 2000","Dal 2010 a oggi"];
+const ERS=["'50","'60","'70","'80","'90","2000","2010+"];
+// [titolo, artista, anno, perché ha cambiato l'epoca]
+const STUDIO=[
+[["Rock Around the Clock","Bill Haley & His Comets",1954,"Grazie a un film porta il rock'n'roll in tutto il mondo."],["Tutti Frutti","Little Richard",1955,"Energia e urla che diventano il modello del cantante rock."],["Heartbreak Hotel","Elvis Presley",1956,"Primo numero uno di Elvis: nasce la prima superstar."],["Great Balls of Fire","Jerry Lee Lewis",1957,"Il pianoforte diventa uno strumento scatenato."],["That'll Be the Day","Buddy Holly & The Crickets",1957,"Due chitarre, basso e batteria: la formazione che ispirerà i Beatles."],["Johnny B. Goode","Chuck Berry",1958,"Il riff di chitarra che tutti i chitarristi hanno imparato."]],
+[["I Want to Hold Your Hand","The Beatles",1963,"Primo numero uno in America: inizia l'invasione britannica."],["You Really Got Me","The Kinks",1964,"Un riff distorto: è l'antenato dell'hard rock."],["Like a Rolling Stone","Bob Dylan",1965,"I testi poetici entrano nel rock."],["(I Can't Get No) Satisfaction","The Rolling Stones",1965,"Il riff fuzz più famoso degli anni '60."],["Purple Haze","The Jimi Hendrix Experience",1967,"La chitarra elettrica diventa un mondo di suoni nuovi."],["Light My Fire","The Doors",1967,"Lunghi viaggi psichedelici con l'organo."]],
+[["Paranoid","Black Sabbath",1970,"Nasce l'heavy metal."],["Stairway to Heaven","Led Zeppelin",1971,"Da acustica a esplosione rock in otto minuti."],["Smoke on the Water","Deep Purple",1972,"Il riff che ogni principiante impara per primo."],["Bohemian Rhapsody","Queen",1975,"Opera e rock insieme in sei minuti."],["Anarchy in the U.K.","Sex Pistols",1976,"Esplode il punk: bastano pochi accordi e tanta rabbia."],["Hotel California","Eagles",1976,"Il duello di chitarre più famoso."]],
+[["Back in Black","AC/DC",1980,"L'hard rock nella sua forma più pura."],["Vita spericolata","Vasco Rossi",1983,"L'inno del rock italiano."],["Money for Nothing","Dire Straits",1985,"Il rock incontra la computer grafica su MTV."],["Livin' on a Prayer","Bon Jovi",1986,"Il rock da stadio dei ritornelli da cantare tutti insieme."],["Master of Puppets","Metallica",1986,"Il thrash metal diventa arte."],["With or Without You","U2",1987,"Gli U2 diventano la band più grande del mondo."]],
+[["Smells Like Teen Spirit","Nirvana",1991,"Il grunge spazza via il rock patinato degli anni '80."],["Under the Bridge","Red Hot Chili Peppers",1992,"Funk e rock in una ballata."],["Basket Case","Green Day",1994,"Il punk torna per una nuova generazione."],["Zombie","The Cranberries",1994,"Una voce unica e una chitarra potente."],["Wonderwall","Oasis",1995,"L'apice del Britpop."],["Certe notti","Ligabue",1995,"Il rock italiano dei grandi concerti."],["Paranoid Android","Radiohead",1997,"Il rock diventa sperimentale e moderno."]],
+[["Last Nite","The Strokes",2001,"Ritorna il rock delle chitarre semplici."],["In the End","Linkin Park",2001,"Rock, rap ed elettronica insieme."],["Seven Nation Army","The White Stripes",2003,"Un riff diventato un coro da stadio."],["Mr. Brightside","The Killers",2004,"L'inno dell'indie rock."],["American Idiot","Green Day",2004,"Il ritorno dell'opera rock."],["I Bet You Look Good on the Dancefloor","Arctic Monkeys",2005,"Una band lanciata da internet."]],
+[["Radioactive","Imagine Dragons",2012,"Il rock incontra l'elettronica e il pop."],["Do I Wanna Know?","Arctic Monkeys",2013,"Rock lento e potente, tra i più ascoltati in streaming."],["Stressed Out","Twenty One Pilots",2015,"Rock, rap e ukulele per una nuova generazione."],["Highway Tune","Greta Van Fleet",2017,"Il suono degli anni '70 torna giovane."],["Zitti e buoni","Måneskin",2021,"Una band italiana conquista l'Europa e il mondo."],["Now and Then","The Beatles",2023,"La tecnologia riporta in vita la voce di John Lennon."]]
+];
+// gruppi della sfida finale: [domanda, giusta, sbagliate..., spiegazione]
+const BANDS={
+beatles:{n:"The Beatles",y:"1960 – 1970",g:"Pop rock · Liverpool",c:"#3f6fd8",q:[
+["Da quale città vengono i Beatles?","Liverpool","Londra","Manchester","Birmingham","A Liverpool suonavano spesso al Cavern Club."],
+["Chi era il batterista dei Beatles?","Ringo Starr","Pete Best","Charlie Watts","Keith Moon","Ringo entrò nel 1962, al posto di Pete Best."],
+["Qual è stato il primo singolo dei Beatles (1962)?","«Love Me Do»","«Help!»","«Yesterday»","«Let It Be»","Arrivò al 17° posto nella classifica inglese."],
+["Quale album ha la copertina con i quattro sulle strisce pedonali?","Abbey Road","Let It Be","Revolver","Help!","Le strisce sono davanti agli studi di registrazione di Abbey Road, a Londra."],
+["Dove si tenne l'ultimo concerto dal vivo dei Beatles, nel 1969?","Sul tetto della loro casa discografica a Londra","Allo stadio di Wembley","Al Cavern Club","Al Madison Square Garden","Suonarono a sorpresa sul tetto della Apple, finché arrivò la polizia."],
+["Chi era il produttore chiamato «il quinto Beatle»?","George Martin","Brian Epstein","Phil Spector","Quincy Jones","George Martin portò orchestre e idee nuove nei loro dischi."],
+["Chi compose «Yesterday»?","Paul McCartney","John Lennon","George Harrison","Ringo Starr","Paul la sognò e per giorni pensò di averla copiata da qualcuno."],
+["Come si chiama il film d'animazione dei Beatles del 1968?","Yellow Submarine","A Hard Day's Night","Help!","Magical Mystery Tour","Il sottomarino giallo è diventato uno dei loro simboli."],
+["In quale città tedesca si fecero le ossa prima del successo?","Amburgo","Berlino","Monaco","Colonia","Suonavano ore ogni sera nei locali di Amburgo."],
+["In che anno si sciolsero i Beatles?","1970","1966","1974","1980","Ognuno poi proseguì con la carriera da solista."],
+["Chi suonava la chitarra solista e scrisse «Here Comes the Sun»?","George Harrison","John Lennon","Paul McCartney","Ringo Starr","George portò anche il sitar indiano nel rock."],
+["In che anno è uscita «Now and Then», presentata come l'ultima canzone dei Beatles?","2023","2013","1995","2019","Fu completata partendo da un vecchio provino di John Lennon."]]},
+stones:{n:"The Rolling Stones",y:"dal 1962",g:"Rock blues · Londra",c:"#d8323c",q:[
+["Chi è il cantante dei Rolling Stones?","Mick Jagger","Keith Richards","Ron Wood","Roger Daltrey","Mick Jagger è famoso per la sua energia sul palco."],
+["Chi è il chitarrista che scrive i riff con Mick Jagger?","Keith Richards","Ron Wood","Jimmy Page","Brian May","La coppia Jagger-Richards ha scritto quasi tutte le loro canzoni."],
+["Da quale canzone blues prendono il nome?","«Rollin' Stone» di Muddy Waters","«Like a Rolling Stone» di Bob Dylan","«Rock Around the Clock»","«Hound Dog»","Muddy Waters era un grande bluesman di Chicago."],
+["In che anno nacquero i Rolling Stones?","1962","1958","1968","1972","Sono una delle band più longeve della storia."],
+["Cosa rappresenta il famoso simbolo dei Rolling Stones?","Una bocca con la lingua fuori","Un fulmine","Una chitarra in fiamme","Un teschio","È uno dei simboli più conosciuti del rock."],
+["Chi era il batterista storico, scomparso nel 2021?","Charlie Watts","Ringo Starr","Bill Wyman","John Bonham","Suonò con gli Stones per quasi sessant'anni."],
+["In quale album del 1968 c'è «Sympathy for the Devil»?","Beggars Banquet","Let It Bleed","Sticky Fingers","Exile on Main St.","Con questo album tornarono al rock blues."],
+["In che anno uscì «Satisfaction»?","1965","1961","1969","1973","Il riff venne in mente a Keith Richards nel sonno."],
+["Quale fondatore della band morì nel 1969?","Brian Jones","Bill Wyman","Mick Taylor","Ian Stewart","Fu lui a dare il nome al gruppo."],
+["Come si chiama l'album del 2023?","Hackney Diamonds","A Bigger Bang","Voodoo Lounge","Tattoo You","Era il primo con canzoni nuove dopo 18 anni."],
+["In quale stato americano si tenne il concerto di Altamont nel 1969?","California","Texas","New York","Florida","Doveva essere una festa ma finì tragicamente."],
+["Quale ballata dei Rolling Stones del 1973 ha un nome di donna?","«Angie»","«Ruby Tuesday»","«Lady Jane»","«Maria»","Fu un successo in tutto il mondo."]]},
+queen:{n:"Queen",y:"dal 1970",g:"Rock · Londra",c:"#c9a227",q:[
+["Chi era il cantante dei Queen?","Freddie Mercury","Brian May","Roger Taylor","John Deacon","Aveva un'estensione vocale di quasi quattro ottave."],
+["Quale membro dei Queen è anche astrofisico?","Brian May","Roger Taylor","John Deacon","Freddie Mercury","Ha completato il dottorato in astrofisica nel 2007."],
+["Chi scrisse «Another One Bites the Dust»?","John Deacon","Freddie Mercury","Brian May","Roger Taylor","Il bassista John Deacon si ispirò alla musica funk."],
+["In che anno uscì «Bohemian Rhapsody»?","1975","1970","1980","1985","Il video è considerato uno dei primi videoclip moderni."],
+["In quale album ci sono «We Will Rock You» e «We Are the Champions»?","News of the World","A Night at the Opera","The Game","Jazz","Oggi si cantano in tutti gli stadi del mondo."],
+["In quale stadio suonarono al Live Aid del 1985?","Wembley","Old Trafford","San Siro","Madison Square Garden","In venti minuti fecero il concerto più famoso della storia."],
+["Dove nacque Freddie Mercury?","Zanzibar","Londra","Bombay","Il Cairo","Il suo vero nome era Farrokh Bulsara."],
+["Come si chiama la chitarra costruita da Brian May con suo padre?","Red Special","Black Beauty","Blackie","Lucille","La costruì da ragazzo, usando anche il legno di un vecchio camino."],
+["Con quale artista i Queen incisero «Under Pressure» (1981)?","David Bowie","Elton John","Michael Jackson","Rod Stewart","Il giro di basso è famosissimo."],
+["Come si chiama il film del 2018 sulla storia dei Queen?","Bohemian Rhapsody","Rocketman","Killer Queen","We Are the Champions","Fu un enorme successo al cinema."],
+["Chi è il batterista dei Queen?","Roger Taylor","John Deacon","Brian May","Phil Collins","Canta anche le note altissime nei cori."],
+["In che anno morì Freddie Mercury?","1991","1985","1997","2001","Il suo ricordo è celebrato ogni anno dai fan."]]},
+zeppelin:{n:"Led Zeppelin",y:"1968 – 1980",g:"Hard rock · Londra",c:"#8a5cf0",q:[
+["Chi era il cantante dei Led Zeppelin?","Robert Plant","Ozzy Osbourne","Ian Gillan","Paul Rodgers","Con la sua voce acuta definì il canto hard rock."],
+["Chi era il chitarrista dei Led Zeppelin?","Jimmy Page","Eric Clapton","Jeff Beck","Ritchie Blackmore","Prima aveva suonato negli Yardbirds."],
+["In quale band suonava Jimmy Page prima dei Led Zeppelin?","The Yardbirds","Cream","The Who","Deep Purple","Dagli Yardbirds passarono anche Eric Clapton e Jeff Beck."],
+["In quale album c'è «Stairway to Heaven»?","Il quarto album, senza titolo (1971)","Led Zeppelin II","Physical Graffiti","Houses of the Holy","Il disco non aveva nome, ma solo quattro simboli."],
+["In quale album c'è «Whole Lotta Love»?","Led Zeppelin II","Led Zeppelin I","Presence","In Through the Out Door","Il riff è tra i più famosi del rock."],
+["Perché i Led Zeppelin si sciolsero nel 1980?","Morì il batterista John Bonham","Litigarono per i soldi","Il cantante perse la voce","Furono cacciati dalla casa discografica","Decisero che senza Bonham non potevano continuare."],
+["Cosa mostra la copertina del primo album?","Un dirigibile in fiamme","Una scala verso il cielo","Una tigre","Un aereo","È il dirigibile Hindenburg, da cui viene il nome «Zeppelin»."],
+["Che particolarità aveva la chitarra di Page per suonare «Stairway» dal vivo?","Aveva due manici","Era senza corde","Era di vetro","Era a forma di stella","Un manico a 12 corde e uno a 6."],
+["In quale album c'è «Kashmir»?","Physical Graffiti","Led Zeppelin III","Coda","Led Zeppelin I","Ha un suono orientale con orchestra."],
+["Chi suonava basso e tastiere?","John Paul Jones","John Deacon","Geezer Butler","Roger Glover","Era anche arrangiatore e polistrumentista."],
+["Di cosa parla «Immigrant Song» (1970)?","Dei vichinghi","Dello spazio","Del mare dei Caraibi","Di un treno","Inizia con un urlo famosissimo di Robert Plant."],
+["Dove si riunirono per un grande concerto nel 2007?","All'O2 Arena di Londra","A Woodstock","Al Live Aid","A Monaco","Al posto di Bonham suonò suo figlio Jason."]]},
+floyd:{n:"Pink Floyd",y:"1965 – 2014",g:"Rock psichedelico · Londra",c:"#20b7c9",q:[
+["Chi fondò i Pink Floyd ed era la loro prima mente creativa?","Syd Barrett","Roger Waters","David Gilmour","Nick Mason","Lasciò la band nel 1968."],
+["Cosa c'è sulla copertina di «The Dark Side of the Moon»?","Un prisma che scompone la luce","Un muro di mattoni","Una mucca","Un maiale volante","È una delle copertine più famose di sempre."],
+["A chi è dedicato «Wish You Were Here» (1975)?","A Syd Barrett","A John Lennon","Alla regina","A Jimi Hendrix","Contiene «Shine On You Crazy Diamond»."],
+["Chi era il bassista e principale autore negli anni '70?","Roger Waters","Richard Wright","David Gilmour","Nick Mason","Scrisse quasi tutti i testi di «The Wall»."],
+["Chi è il chitarrista dei Pink Floyd?","David Gilmour","Syd Barrett","Mark Knopfler","Jimmy Page","I suoi assoli lenti e melodici sono inconfondibili."],
+["In quale città italiana suonarono nel 1989 su un palco galleggiante?","Venezia","Roma","Napoli","Genova","Il palco era nel bacino di San Marco."],
+["Dove girarono il film-concerto del 1972, senza pubblico?","Nell'anfiteatro di Pompei","Nel Colosseo","All'Arena di Verona","A Stonehenge","Suonarono tra le rovine romane."],
+["Cosa vola sopra la centrale elettrica nella copertina di «Animals»?","Un maiale gonfiabile","Un dirigibile","Un aquilone","Un aereo","Il maiale si staccò davvero e volò via."],
+["Da dove viene il nome Pink Floyd?","Da due bluesman, Pink Anderson e Floyd Council","Da un cartone animato","Da un fiore rosa","Da una via di Londra","Syd Barrett unì i nomi di due suoi bluesman preferiti."],
+["In che anno uscì «The Wall»?","1979","1973","1983","1969","Ne fu tratto anche un film nel 1982."],
+["Chi è il batterista dei Pink Floyd?","Nick Mason","Roger Taylor","Phil Collins","Stewart Copeland","È l'unico presente in tutti i loro album."],
+["In quale tempo musicale insolito è scritta «Money»?","In 7/4","In 4/4","In 3/4","In 6/8","Si apre con il suono di monete e registratori di cassa."]]},
+acdc:{n:"AC/DC",y:"dal 1973",g:"Hard rock · Sydney",c:"#e06a1b",q:[
+["In quale paese nacquero gli AC/DC?","Australia","Inghilterra","Stati Uniti","Nuova Zelanda","Furono fondati a Sydney nel 1973."],
+["Come si veste sul palco il chitarrista Angus Young?","Con la divisa da scolaro","Da cowboy","Da pirata","Da astronauta","Lo fa fin dagli anni '70."],
+["Chi erano i fratelli che fondarono la band?","Malcolm e Angus Young","Liam e Noel Gallagher","Eddie e Alex Van Halen","Ray e Dave Davies","Malcolm suonava la chitarra ritmica, Angus la solista."],
+["Chi era il primo grande cantante degli AC/DC, morto nel 1980?","Bon Scott","Brian Johnson","Axl Rose","Ronnie James Dio","Cantò in «Highway to Hell»."],
+["Chi prese il posto di Bon Scott nel 1980?","Brian Johnson","Ozzy Osbourne","David Coverdale","Bruce Dickinson","Debuttò con «Back in Black»."],
+["Cosa vuol dire «AC/DC»?","Corrente alternata / corrente continua","Australian Classic Drum Club","Angus e Cliff Dei Club","Niente, è un nome inventato","Lo lessero su una macchina da cucire."],
+["Con quale suono si apre l'album «Back in Black»?","Una campana che rintocca","Un tuono","Un motore","Un applauso","È l'inizio di «Hells Bells»."],
+["Da chi prese ispirazione Angus Young per il suo passo «a papera» sul palco?","Chuck Berry","Elvis Presley","Jimi Hendrix","Mick Jagger","Il «duckwalk» è un omaggio al rock'n'roll."],
+["Quale chitarra suona Angus Young?","Gibson SG","Fender Stratocaster","Gibson Les Paul","Fender Telecaster","La SG ha le due punte a forma di corna."],
+["In quale album c'è «Thunderstruck» (1990)?","The Razors Edge","Back in Black","Black Ice","Stiff Upper Lip","Inizia con una velocissima nota ripetuta."],
+["In che anno uscì «Highway to Hell»?","1979","1975","1983","1990","Fu l'ultimo album con Bon Scott."],
+["«Back in Black» è famoso per essere:","Uno degli album più venduti della storia","Il primo CD della storia","Un album dal vivo","Un album di cover","Ha venduto decine di milioni di copie."]]},
+nirvana:{n:"Nirvana",y:"1987 – 1994",g:"Grunge · Aberdeen",c:"#7cc242",q:[
+["In quale stato americano nacquero i Nirvana?","Washington","California","Texas","New York","Ad Aberdeen, non lontano da Seattle."],
+["Chi era il cantante e chitarrista dei Nirvana?","Kurt Cobain","Eddie Vedder","Chris Cornell","Dave Grohl","Scriveva quasi tutte le canzoni."],
+["Chi era il batterista dei Nirvana?","Dave Grohl","Chad Channing","Taylor Hawkins","Matt Cameron","Poi fondò i Foo Fighters."],
+["Chi suonava il basso nei Nirvana?","Krist Novoselic","Flea","Jeff Ament","Mike Dirnt","Era amico di Kurt Cobain dai tempi di Aberdeen."],
+["Come si chiama il loro primo album (1989)?","Bleach","Nevermind","In Utero","Incesticide","Uscì per la piccola etichetta Sub Pop di Seattle."],
+["Cosa c'è sulla copertina di «Nevermind»?","Un neonato in piscina con una banconota","Un angelo","Un teschio","Una chitarra rotta","È una delle copertine più famose degli anni '90."],
+["Quale album tolse «Nevermind» dal primo posto della classifica americana nel 1992?","«Dangerous» di Michael Jackson","«Thriller» di Michael Jackson","«Bad» di Michael Jackson","«Ten» dei Pearl Jam","Fu il segnale che il grunge era esploso."],
+["Da dove viene il titolo «Smells Like Teen Spirit»?","Da un deodorante","Da un film","Da un libro di scuola","Da un videogioco","Un'amica scrisse la frase sul muro, e Kurt la usò come titolo."],
+["Come si chiama il loro concerto acustico registrato per MTV nel 1993?","MTV Unplugged in New York","Live at Reading","From the Muddy Banks","Live in Seattle","Suonarono tra candele e gigli."],
+["Come si chiama il loro ultimo album in studio (1993)?","In Utero","Bleach","Nevermind","Incesticide","Aveva un suono più crudo e ruvido."],
+["Che genere musicale rappresentano i Nirvana?","Grunge","Britpop","Heavy metal","Punk inglese","Il grunge univa punk e metal con testi malinconici."],
+["In che anno entrarono nella Rock and Roll Hall of Fame?","2014","2004","1999","2020","Al primo anno in cui potevano essere scelti."]]},
+u2:{n:"U2",y:"dal 1976",g:"Rock · Dublino",c:"#3fbf8f",q:[
+["Da quale città vengono gli U2?","Dublino","Belfast","Londra","Glasgow","Nacquero nel 1976 in una scuola di Dublino."],
+["Come si chiama il cantante degli U2?","Bono","The Edge","Sting","Adam Clayton","È noto anche per il suo impegno umanitario."],
+["Come si chiama il chitarrista degli U2?","The Edge","Slash","The Boss","Flea","Il suo vero nome è David Evans."],
+["Quale effetto rende inconfondibile la chitarra di The Edge?","L'eco ritardata (delay)","La distorsione fuzz","Il wah-wah","Il talk box","Il delay fa sembrare che suonino più chitarre insieme."],
+["In quale album del 1987 c'è «With or Without You»?","The Joshua Tree","Achtung Baby","Boy","Pop","Prende il nome da un albero del deserto americano."],
+["In quale città fu registrato in parte «Achtung Baby» (1991)?","Berlino","Parigi","Roma","Tokyo","Ci arrivarono poco dopo la caduta del Muro."],
+["Quale album regalarono a tutti gli utenti iTunes nel 2014?","Songs of Innocence","No Line on the Horizon","Songs of Experience","Zooropa","Lo trovarono sul telefono circa 500 milioni di persone."],
+["Chi fondò la band appendendo un annuncio a scuola?","Larry Mullen Jr.","Bono","The Edge","Adam Clayton","Il batterista cercava musicisti nella sua scuola."],
+["Come si chiamava il grande tour del 2009–2011 con il palco «ad artiglio»?","360° Tour","Zoo TV Tour","Joshua Tree Tour","Elevation Tour","Fu il tour che incassò di più fino ad allora."],
+["In quale nuova arena di Las Vegas suonarono nel 2023?","La Sphere","Il Caesars Palace","L'MGM Grand","Il Madison Square Garden","Una cupola con uno schermo gigante tutto intorno."],
+["Chi è il bassista degli U2?","Adam Clayton","Larry Mullen Jr.","Bill Wyman","John Deacon","È nella band dall'inizio."],
+["Come si chiamava il tour del 1992–93 pieno di schermi televisivi?","Zoo TV","Popmart","Vertigo","Innocence + Experience","Parlava di televisione e informazione."]]},
+elvis:{n:"Elvis Presley",y:"1954 – 1977",g:"Rock'n'roll · Memphis",c:"#e8457a",q:[
+["In quale città nacque Elvis Presley?","Tupelo, Mississippi","Memphis, Tennessee","Nashville, Tennessee","New Orleans, Louisiana","Nacque nel 1935; poi la famiglia si trasferì a Memphis."],
+["Come si chiama la villa di Elvis a Memphis?","Graceland","Neverland","Sunset Manor","Paisley Park","Oggi è un museo visitato da migliaia di fan."],
+["Qual è stato il primo numero uno di Elvis (1956)?","«Heartbreak Hotel»","«Hound Dog»","«Love Me Tender»","«Suspicious Minds»","Uscì appena passato alla RCA."],
+["In quale paese fece il servizio militare tra il 1958 e il 1960?","Germania","Corea","Giappone","Italia","Fu un evento seguito da tutti i giornali."],
+["Come si chiamava il suo famoso manager?","Il «Colonnello» Tom Parker","Brian Epstein","Sam Phillips","Andrew Oldham","Gestì tutta la carriera di Elvis."],
+["Come si chiama lo speciale TV del 1968 che lo riportò al successo?","'68 Comeback Special","Aloha from Hawaii","Elvis Live","Viva Las Vegas","Tornò vestito di pelle nera."],
+["Come si chiama il concerto del 1973 trasmesso via satellite in tutto il mondo?","Aloha from Hawaii","Live Aid","Elvis in Memphis","Blue Hawaii","Fu visto in decine di paesi."],
+["Quale soprannome gli diedero per il suo modo di muovere i fianchi?","Elvis the Pelvis","Elvis the King","Mister Rock","Little Elvis","All'epoca i suoi balli scandalizzavano gli adulti."],
+["Con quale casa discografica incise i primi dischi?","Sun Records","RCA","Capitol","Decca","A Memphis, con il produttore Sam Phillips."],
+["In quale film del 1961 canta «Can't Help Falling in Love»?","Blue Hawaii","Jailhouse Rock","Love Me Tender","Viva Las Vegas","È una delle sue canzoni d'amore più famose."],
+["In che anno morì Elvis?","1977","1969","1985","1972","Aveva 42 anni."],
+["In quale film del 1957 balla in una prigione?","Jailhouse Rock","King Creole","Loving You","G.I. Blues","La coreografia è entrata nella storia."]]},
+maneskin:{n:"Måneskin",y:"dal 2016",g:"Rock · Roma",c:"#d43aa8",q:[
+["Da quale città vengono i Måneskin?","Roma","Milano","Torino","Napoli","Iniziarono suonando per strada in via del Corso."],
+["Con quale canzone vinsero Sanremo nel 2021?","«Zitti e buoni»","«Coraline»","«Beggin'»","«Supermodel»","Poi vinsero anche l'Eurovision con la stessa canzone."],
+["In quale città si tenne l'Eurovision che vinsero nel 2021?","Rotterdam","Torino","Stoccolma","Liverpool","L'Italia non vinceva da più di trent'anni."],
+["In quale programma TV si fecero conoscere nel 2017?","X Factor","Amici","The Voice","Italia's Got Talent","Arrivarono secondi."],
+["Cosa vuol dire «Måneskin»?","Chiaro di luna, in danese","Fuoco, in norvegese","Rock, in svedese","Notte, in islandese","La bassista Victoria ha origini danesi."],
+["Chi suona il basso nei Måneskin?","Victoria De Angelis","Thomas Raggi","Ethan Torchio","Damiano David","È diventata un'icona per molti ragazzi."],
+["Chi è il cantante dei Måneskin?","Damiano David","Ethan Torchio","Thomas Raggi","Achille Lauro","Ha una voce graffiante e una grande presenza sul palco."],
+["Chi è il chitarrista dei Måneskin?","Thomas Raggi","Ethan Torchio","Victoria De Angelis","Damiano David","Si ispira ai grandi chitarristi degli anni '70."],
+["«Beggin'» è una cover di un brano del 1967 di quale gruppo?","The Four Seasons","The Beatles","The Doors","The Supremes","La loro versione è diventata un successo mondiale."],
+["Per quale band aprirono il concerto a Las Vegas nel 2021?","The Rolling Stones","Metallica","Coldplay","U2","Per loro fu un sogno che si avverava."],
+["Per quale premio Grammy furono candidati nel 2023?","Miglior nuovo artista","Miglior album dell'anno","Miglior video","Miglior canzone rock","Una cosa rarissima per una band italiana."],
+["Come si chiama il loro album del 2023?","Rush!","Teatro d'ira – Vol. I","Il ballo della vita","Chosen","È in gran parte cantato in inglese."]]}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=n=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]%n};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const PC=['#ff5a7a','#3ec1ff','#ffd23f','#7ae582'];
+const ECOL=['#ff7a59','#ffd23f','#7ae582','#3ec1ff','#b47cff','#ff5ab4','#35e0d0'];
+const INS={
+ chitarra:{n:'Chitarra',s:'<path d="m14 10 6-6M19 3l2 2"/><path d="M13.5 10.5a3 3 0 0 0-4.2-.3L8 11.5a2.5 2.5 0 0 1-2.2.7 3.5 3.5 0 0 0-3 5.8l3.2 3.2a3.5 3.5 0 0 0 5.8-3 2.5 2.5 0 0 1 .7-2.2l1.3-1.3a3 3 0 0 0-.3-4.2z"/><circle cx="9" cy="15" r="1.3"/>'},
+ basso:{n:'Basso',s:'<path d="m13 11 8-8"/><path d="M12.5 11.5a3 3 0 0 0-4-.5L7 12a2.6 2.6 0 0 1-2.4.4A3 3 0 0 0 1.8 17l5.2 5.2A3 3 0 0 0 11.6 19.4a2.6 2.6 0 0 1 .4-2.4l1-1.5a3 3 0 0 0-.5-4z"/><path d="M5 17l2 2"/>'},
+ batteria:{n:'Batteria',s:'<ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="m4 3 6 5M20 3l-6 5"/>'},
+ tastiera:{n:'Tastiera',s:'<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M7 6v8M12 6v8M17 6v8M7 14v5M12 14v5M17 14v5"/>'},
+ voce:{n:'Microfono',s:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>'}
+};
+const ico=k=>`<svg viewBox="0 0 24 24" class="ico">${INS[k].s}</svg>`;
+// riff originali (note sul pentagramma; suonano un'ottava sotto, come la chitarra)
+const RIFF=[[64,64,67,69,64,71,69,67,64,62],[64,67,69,70,69,67,64,62,64,64],[69,72,74,72,69,67,69,64,67,69],[64,76,74,71,69,67,69,71,67,64]];
+const STEP={62:-1,64:0,65:1,67:2,69:3,70:4,71:4,72:5,74:6,76:7,77:8};
+const KEY='pentagramma-rock-v1';
+let S;
+function def(){return{pl:[{n:'Giocatore 1',a:'chitarra',k:0},{n:'Giocatore 2',a:'batteria',k:0}],cur:0,len:8,timer:0,voice:true,used:{},ph:'play',fin:null,win:null}}
+function load(){try{const s=JSON.parse(localStorage[KEY]);if(s&&s.pl)return s}catch{}return null}
+function save(){try{localStorage[KEY]=JSON.stringify(S)}catch{}}
+let SON=true;try{SON=localStorage[KEY+'-snd']!=='0'}catch{}
+
+/* ===== audio ===== */
+let AC=null,MASTER=null,DIST=null;
+function ac(){if(!AC){try{AC=new(self.AudioContext||self.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.8;MASTER.connect(AC.destination)}catch{}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,t,d,o={}){const a=ac();if(!a||!SON)return;t+=a.currentTime;const os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v||.15,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(g).connect(MASTER);os.start(t);os.stop(t+d+.05)}
+function noiseBuf(a,d){const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return b}
+function curve(k){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(3+k)*x*20*Math.PI/180/(Math.PI+k*Math.abs(x))}return c}
+function amp(a){if(DIST&&DIST.ctx===a)return DIST.in;const i=a.createGain(),w=a.createWaveShaper(),lp=a.createBiquadFilter(),o=a.createGain();w.curve=curve(60);w.oversample='4x';lp.type='lowpass';lp.frequency.value=3200;o.gain.value=.22;i.connect(w).connect(lp).connect(o).connect(MASTER);DIST={ctx:a,in:i};return i}
+function gtr(notes,t,d,v=.5){const a=ac();if(!a||!SON)return;const inp=amp(a);notes.forEach(m=>[-6,6].forEach(dt=>{const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.setTargetAtTime(v*.5,t+.05,.15);g.gain.setTargetAtTime(0,t+d,.04);o.connect(g).connect(inp);o.start(t);o.stop(t+d+.3)}))}
+function kick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(MASTER);o.start(t);o.stop(t+.35)}
+function snare(t){const a=AC,n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();n.buffer=noiseBuf(a,.2);f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);n.connect(f).connect(g).connect(MASTER);n.start(t);const o=a.createOscillator(),og=a.createGain();o.frequency.value=190;og.gain.setValueAtTime(.3,t);og.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(og).connect(MASTER);o.start(t);o.stop(t+.1)}
+function hat(t,v=.12,d=.04){const a=AC,n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();n.buffer=noiseBuf(a,d+.02);f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(MASTER);n.start(t)}
+const crash=t=>hat(t,.35,1.2);
+function beat(t0,bars,e){for(let b=0;b<bars*8;b++){const t=t0+b*e;hat(t,b%2?.07:.12);if(b%8===0||b%8===5)kick(t);if(b%8===3)kick(t);if(b%4===2)snare(t)}}
+// riff: note del pentagramma con batteria e accordi
+function playRiff(r,n,full){const a=ac();if(!a||!SON)return 0;const e=60/138/2,t0=a.currentTime+.1;let t=t0;
+ if(full){crash(t);const prog=[40,40,45,45,47,47,45,47];for(let k=0;k<16;k++){const ro=prog[(k>>1)%8];gtr([ro,ro+7,ro+12],t+k*e*2,e*1.7,.35)}beat(t,4,e);t+=16*e*2}
+ const notes=r.slice(0,n);for(let rep=0;rep<2;rep++){notes.forEach((m,k)=>gtr([m-12],t+k*e,k===notes.length-1&&rep?e*4:e*.9,.55));beat(t,Math.ceil(notes.length/8),e);if(rep)gtr([40,47,52],t+notes.length*e,1.6,.3);t+=Math.ceil(notes.length/8)*8*e}
+ crash(t);kick(t);gtr([40,47,52,56-1],t,2.2,.35);return t-a.currentTime+2.2}
+function noteSnd(m){const a=ac();if(!a||!SON)return;gtr([m-12],a.currentTime+.02,.45,.5)}
+const SFX={
+ click:()=>tone(1400,0,.03,{type:'square',v:.05}),
+ ok:()=>{[0,4,7,12].forEach((s,i)=>tone(mf(72+s),i*.07,.4,{type:'triangle',v:.12}))},
+ ko:()=>{tone(180,0,.35,{type:'sawtooth',v:.12,to:110});tone(150,.18,.4,{type:'sawtooth',v:.1,to:90})},
+ win:()=>{[60,64,67,72,76,79,84].forEach((m,i)=>tone(mf(m),i*.09,.5,{type:'triangle',v:.12}))}
+};
+/* ===== voce ===== */
+let VO=null;function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));VO=vs.find(v=>/alice|elsa|federica|paola|isabella|google italiano|female|donna/i.test(v.name))||vs[0]||null}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch{}
+function say(t){try{if(!S.voice||!SON||!self.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,''));u.lang='it-IT';if(VO)u.voice=VO;u.rate=1.02;speechSynthesis.speak(u)}catch{}}
+const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+
+/* ===== disco ===== */
+let ROT=0,BUSY=false;
+function drawRec(){const a=360/7,R=104,r1=62;let g='<defs><radialGradient id="vg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a3340"/><stop offset=".6" stop-color="#121014"/><stop offset="1" stop-color="#050406"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>';
+ g+='<circle r="108" fill="#000" opacity=".5" transform="translate(3 6)"/><g id="rot"><circle r="'+R+'" fill="url(#vg)"/>';
+ const P=(rr,d)=>{const t=(d-90)*Math.PI/180;return[rr*Math.cos(t),rr*Math.sin(t)]};
+ for(let i=0;i<7;i++){const[x1,y1]=P(R,i*a),[x2,y2]=P(R,(i+1)*a),[x3,y3]=P(r1,(i+1)*a),[x4,y4]=P(r1,i*a);
+  g+=`<path d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z" fill="${ECOL[i]}" opacity=".88" stroke="#0a0710" stroke-width="1.5"/>`;
+  const[tx,ty]=P(83,(i+.5)*a);g+=`<text x="${tx}" y="${ty}" transform="rotate(${((i+.5)*a>90&&(i+.5)*a<270)?(i+.5)*a+180:(i+.5)*a} ${tx} ${ty})" text-anchor="middle" dominant-baseline="central" font-family="rooText,sans-serif" font-weight="900" font-size="${ERS[i].length>4?11:14}" fill="#1a0f22">${ERS[i]}</text>`}
+ for(let k=0;k<9;k++)g+=`<circle r="${R-3-k*4.4}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".8"/>`;
+ for(let rr=58;rr>30;rr-=3)g+=`<circle r="${rr}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width=".7"/>`;
+ g+='<circle r="27" fill="#d8323c"/><circle r="27" fill="none" stroke="#ffc93c" stroke-width="2"/><text y="-7" text-anchor="middle" font-family="rooText,sans-serif" font-weight="900" font-size="8.5" fill="#ffe9b0">ROCK</text><text y="16" text-anchor="middle" font-family="rooText,sans-serif" font-weight="900" font-size="5.6" fill="#ffe9b0">1950 · OGGI</text><circle r="3" fill="#111"/></g>';
+ g+='<circle r="'+R+'" fill="url(#sh)" pointer-events="none"/><g transform="translate(0 -101)"><path d="M0 14C-6 6-12-2-12-8c0-6 5-9 12-9s12 3 12 9c0 6-6 14-12 22z" fill="#ffc93c" stroke="#7a3d00" stroke-width="2"/><circle cy="-7" r="3" fill="#7a3d00" opacity=".5"/></g>';
+ $('rec').innerHTML=g}
+function spin(){if(BUSY||S.ph!=='play')return;BUSY=true;$('spin').disabled=true;ac();const a=360/7,i=rnd(7),target=-(i+.5)*a;let d=((target-ROT)%360+360)%360;ROT+=360*4+d;
+ $('rot').style.transform=`rotate(${ROT}deg)`;$('recw').classList.add('play');let n=0;const iv=setInterval(()=>{SFX.click();if(++n>26)clearInterval(iv)},110);
+ setTimeout(()=>{$('recw').classList.remove('play');BUSY=false;askEra(i)},3350)}
+
+/* ===== pentagramma ===== */
+function staffSVG(p,idx,big){const L=S.len,r=RIFF[idx%4],W=56+L*34,col=PC[idx%4];
+ let g=`<svg viewBox="0 0 ${W} 74" class="st" style="--pc:${col}" aria-label="Pentagramma di ${esc(p.n)}: ${p.k} note su ${L}">`;
+ for(let k=0;k<5;k++)g+=`<line x1="4" x2="${W-4}" y1="${16+k*10}" y2="${16+k*10}" stroke="#e9dcff" stroke-opacity=".55" stroke-width="1.2"/>`;
+ g+=`<line x1="${W-4}" x2="${W-4}" y1="16" y2="56" stroke="#e9dcff" stroke-opacity=".7" stroke-width="2.5"/><line x1="${W-9}" x2="${W-9}" y1="16" y2="56" stroke="#e9dcff" stroke-opacity=".5" stroke-width="1"/>`;
+ g+=`<path d="M22 64c-3 3-8 2-8-2s5-4 6-1M20 61l-2-54c0-4 6-4 6 2 0 8-12 14-12 24 0 8 7 11 12 9 6-3 5-11-1-12-5-1-9 3-7 7" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+ for(let k=0;k<L;k++){const m=r[k],s=STEP[m],x=50+k*34+13,y=56-s*5,on=k<p.k,up=s<4;
+  if(on){g+=`<g class="nh${big?'':' n'+k}" data-k="${k}" style="filter:drop-shadow(0 0 4px ${col})">`;
+   if(m===70)g+=`<text x="${x-14}" y="${y+4}" font-size="13" fill="${col}" font-weight="800">♭</text>`;
+   g+=`<ellipse cx="${x}" cy="${y}" rx="6.3" ry="4.6" transform="rotate(-22 ${x} ${y})" fill="${col}"/>`;
+   g+=up?`<line x1="${x+5.6}" x2="${x+5.6}" y1="${y-1}" y2="${y-29}" stroke="${col}" stroke-width="1.8"/>`:`<line x1="${x-5.6}" x2="${x-5.6}" y1="${y+1}" y2="${y+29}" stroke="${col}" stroke-width="1.8"/>`;g+='</g>'}
+  else g+=`<ellipse cx="${x}" cy="${y}" rx="6.3" ry="4.6" transform="rotate(-22 ${x} ${y})" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>`}
+ return g+'</svg>'}
+function render(){const n=S.pl.length;$('staffs').style.setProperty('--n',n);
+ $('staffs').innerHTML=S.pl.map((p,i)=>`<div class="pl${i===S.cur&&S.ph==='play'?' cur':''}" style="--pc:${PC[i]}"><div class="plh"><span class="av">${ico(p.a)}</span><span class="nm">${esc(p.n)}</span><span class="ct">${p.k}/${S.len}</span></div>${staffSVG(p,i)}</div>`).join('');
+ const p=S.pl[S.cur];$('turn').innerHTML=S.ph==='play'?`Tocca a <span style="color:${PC[S.cur]}">${esc(p.n)}</span>`:S.ph==='over'?'Partita finita':'Sfida finale';
+ $('spin').disabled=S.ph!=='play'||BUSY;$('spin').textContent=S.ph==='over'?'Partita finita':'Gira il disco'}
+
+/* ===== domande ===== */
+let QS=null,TIM=null;
+function askEra(e){const used=S.used[e]||(S.used[e]=[]);let pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===e&&!used.includes(i));if(!pool.length){S.used[e]=[];pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===e)}
+ const qi=pool[rnd(pool.length)];S.used[e].push(qi);save();const q=Q[qi];
+ openQ({badge:ERE[e],bc:ECOL[e],who:'Domanda per '+S.pl[S.cur].n,q:q[1],opts:q.slice(2,6),exp:q[6],lis:q[7],mode:'turn'})}
+function openQ(o){QS=o;const order=shuf([0,1,2,3]);o.order=order;o.done=false;
+ $('qb').textContent=o.badge;$('qb').style.setProperty('--bc',o.bc);$('qw').textContent=o.who;$('qtx').textContent=o.q;
+ $('qprog').innerHTML=o.mode==='final'?S.fin.res.map((r,i)=>`<i class="${r===1?'ok':r===0?'ko':i===S.fin.i?'now':''}"></i>`).join(''):'';
+ $('opts').innerHTML=order.map((k,i)=>`<button data-k="${k}"><b>${'ABCD'[i]}</b><span>${esc(o.opts[k])}</span></button>`).join('');
+ $('fb').classList.remove('on');$('tbar').style.display=S.timer?'block':'none';
+ if(!$('qd').open)$('qd').showModal();
+ say(o.q+'. '+order.map((k,i)=>'ABCD'[i]+': '+o.opts[k]).join('. '));
+ clearInterval(TIM);if(S.timer){const t0=Date.now(),T=S.timer*1000,bar=$('tbar').firstElementChild;bar.style.transform='scaleX(1)';TIM=setInterval(()=>{const f=1-(Date.now()-t0)/T;bar.style.transform=`scaleX(${Math.max(0,f)})`;if(f<=0){clearInterval(TIM);answer(-1)}},100)}}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b&&!QS.done)answer(+b.dataset.k)};
+function answer(k){const o=QS;if(o.done)return;o.done=true;clearInterval(TIM);hush();const ok=k===0;
+ [...$('opts').children].forEach(b=>{const kk=+b.dataset.k;b.disabled=true;if(kk===0)b.classList.add('ok');else if(kk===k)b.classList.add('ko');else b.classList.add('dim')});
+ const t=$('fbt');t.className=ok?'ok':'ko';
+ if(o.mode==='turn'){t.textContent=ok?'Giusto! Una nota per te':k<0?'Tempo scaduto!':'Sbagliato!';}else{t.textContent=ok?'Giusto!':k<0?'Tempo scaduto!':'Sbagliato!'}
+ $('fbx').textContent=(ok?'':'La risposta era: '+o.opts[0]+'. ')+o.exp;
+ const l=$('fbl');if(o.lis){l.style.display='';l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(o.lis)}else l.style.display='none';
+ $('fb').classList.add('on');$('qnext').focus({preventScroll:true});
+ if(ok)SFX.ok();else SFX.ko();
+ if(o.mode==='turn'&&ok){const p=S.pl[S.cur];p.k=Math.min(S.len,p.k+1);save();render();const el=document.querySelector(`.pl:nth-child(${S.cur+1}) .n${p.k-1}`);if(el)el.classList.add('pop');setTimeout(()=>noteSnd(RIFF[S.cur%4][p.k-1]),350)}
+ if(o.mode==='final'){S.fin.res[S.fin.i]=ok?1:0;save();$('qprog').innerHTML=S.fin.res.map(r=>`<i class="${r===1?'ok':r===0?'ko':''}"></i>`).join('')}
+ say(ok?'Giusto!':'La risposta era '+o.opts[0])}
+$('qnext').onclick=()=>{hush();const o=QS;if(o.mode==='turn'){$('qd').close();const p=S.pl[S.cur];if(p.k>=S.len){staffDone(S.cur);return}S.cur=(S.cur+1)%S.pl.length;save();render()}else{S.fin.i++;save();if(S.fin.i>=10){$('qd').close();finalEnd()}else finalQ()}};
+$('qd').addEventListener('cancel',e=>e.preventDefault());
+
+/* ===== pentagramma completato e sfida finale ===== */
+function staffDone(i){S.ph='done';S.win=i;save();render();const p=S.pl[i];
+ $('fxt').textContent=p.n+' ha completato il pentagramma!';$('fxs').textContent='Ascolta il tuo giro di rock…';
+ $('fxst').outerHTML=staffSVG(p,i,true).replace('class="st"','id="fxst" class="st"');$('fx').showModal();SFX.win();setTimeout(()=>riffShow(i),900)}
+function riffShow(i){const d=playRiff(RIFF[i%4],S.len,true);const e=60/138/2,lead=16*e*2+.1;const heads=[...$('fxst').querySelectorAll('.nh')];
+ if(!d)return;for(let rep=0;rep<2;rep++)heads.forEach((h,k)=>setTimeout(()=>{h.classList.remove('ring');void h.getBBox();h.classList.add('ring')},(lead+rep*Math.ceil(S.len/8)*8*e+k*e)*1000))}
+$('fxr').onclick=()=>riffShow(S.win);
+$('fxg').onclick=()=>{$('fx').close();openPick()};
+$('fx').addEventListener('cancel',e=>e.preventDefault());
+function vinyl(c){return `<svg viewBox="-34 -34 68 68"><circle r="32" fill="#111"/><circle r="28" fill="none" stroke="#fff" stroke-opacity=".08"/><circle r="22" fill="none" stroke="#fff" stroke-opacity=".08"/><circle r="13" fill="${c}"/><circle r="2.5" fill="#111"/><path d="M-26-14A30 30 0 0 1-8-29" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`}
+function openPick(){S.ph='pick';if(!S.fin||!S.fin.opts)S.fin={opts:shuf(Object.keys(BANDS)).slice(0,4)};save();render();
+ $('pks').textContent=S.pl[S.win].n+', scegli un gruppo o un artista: 10 domande. Se le indovini tutte vinci la sua maglietta!';
+ $('bands').innerHTML=S.fin.opts.map(k=>{const b=BANDS[k];return`<button class="bc" data-b="${k}" style="--c:${b.c}">${vinyl(b.c)}<span><span class="bn">${esc(b.n)}</span><br><span class="by">${esc(b.y)} · ${esc(b.g)}</span></span></button>`}).join('');
+ $('pick').showModal();say(S.pl[S.win].n+', scegli il tuo gruppo per la sfida finale.')}
+$('bands').onclick=e=>{const b=e.target.closest('.bc');if(!b)return;const k=b.dataset.b;S.ph='final';S.fin={opts:S.fin.opts,b:k,qs:shuf(BANDS[k].q.map((q,i)=>i)).slice(0,10),i:0,res:Array(10).fill(-1)};save();$('pick').close();render();finalQ()};
+$('pick').addEventListener('cancel',e=>e.preventDefault());
+function finalQ(){const b=BANDS[S.fin.b],q=b.q[S.fin.qs[S.fin.i]];openQ({badge:b.n,bc:b.c,who:`${S.pl[S.win].n} · domanda ${S.fin.i+1} di 10`,q:q[0],opts:q.slice(1,5),exp:q[5],lis:'',mode:'final'})}
+function finalEnd(){const ok=S.fin.res.filter(r=>r===1).length;S.fin.score=ok;S.ph='over';save();render();
+ if(ok===10){const b=BANDS[S.fin.b];$('prs').textContent=`${S.pl[S.win].n} ha risposto giusto a tutte le 10 domande su ${b.n}!`;$('tee').innerHTML=teeSVG(b);$('prize').showModal();confetti();setTimeout(()=>playRiff(RIFF[S.win%4],S.len,true),700);say('Complimenti '+S.pl[S.win].n+'! Hai vinto la maglietta di '+b.n)}
+ else showEnd()}
+$('prr').onclick=()=>playRiff(RIFF[S.win%4],S.len,true);
+$('prn').onclick=()=>{$('prize').close();showEnd()};
+function showEnd(){const w=S.pl[S.win],b=BANDS[S.fin.b],ok=S.fin.score;
+ $('ent').textContent=ok===10?w.n+': maglietta vinta!':`${w.n}: ${ok} su 10`;
+ $('ens').textContent=ok===10?`Pentagramma completato e sfida su ${b.n} superata.`:`Pentagramma completato! Nella sfida su ${b.n} ne servivano 10 su 10 per la maglietta: sarà per la prossima partita.`;
+ $('enr').innerHTML=S.pl.map((p,i)=>({p,i})).sort((x,y)=>(y.i===S.win)-(x.i===S.win)||y.p.k-x.p.k).map(({p,i},r)=>`<li style="color:${PC[i]}">${r+1}. <span style="margin:0;color:var(--ink)">${esc(p.n)}</span><span>${p.k}/${S.len} note</span></li>`).join('');
+ $('end').showModal();if(ok<10)SFX.win()}
+$('enb').onclick=()=>$('end').close();$('enn').onclick=()=>{$('end').close();newGame()};
+function teeSVG(b){const c=b.c,nm=b.n.toUpperCase(),fs=nm.length>14?15:nm.length>9?19:24;
+ return `<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+ <path d="M-62-96Q0-74 62-96L104-70 86-26 64-36V100H-64V-36L-86-26-104-70Z" fill="${c}" stroke="#0006" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M-62-96Q0-74 62-96L104-70 86-26 64-36V100H-64V-36L-86-26-104-70Z" fill="url(#tg)"/>
+ <path d="M-26-90Q0-74 26-90" fill="none" stroke="#0005" stroke-width="6"/>
+ <circle cy="6" r="46" fill="#14101c"/><circle cy="6" r="46" fill="none" stroke="#ffc93c" stroke-width="3"/>
+ <path d="M-36 6h72" stroke="#ffc93c" stroke-width="1" opacity=".4"/>
+ <path d="M8-30-12 6h12L-6 38 16 0H4z" fill="#ffc93c"/>
+ <g fill="#fff">${[[-30,-18],[28,-22],[-24,28],[32,24]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.5)" d="M0-10 3-3 10 0 3 3 0 10-3 3-10 0-3-3z"/>`).join('')}</g>
+ <text y="72" text-anchor="middle" font-family="rooText,sans-serif" font-weight="900" font-size="${fs}" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">${esc(nm)}</text>
+ <text y="90" text-anchor="middle" font-family="rooText,sans-serif" font-weight="800" font-size="9" fill="#fff" opacity=".85">ESPERTO 10/10 · PENTAGRAMMA ROCK</text>`}
+function confetti(){const c=$('conf');c.innerHTML='';const cols=[...PC,'#fff','#ff8a00'];for(let i=0;i<90;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%cols.length];e.style.animationDuration=2.5+Math.random()*2.5+'s';e.style.animationDelay=Math.random()*1.2+'s';c.appendChild(e)}setTimeout(()=>c.innerHTML='',7000)}
+
+/* ===== impostazioni ===== */
+let D=null;
+function seg(id,vals,cur,lab,on){$(id).innerHTML=vals.map((v,i)=>`<button aria-pressed="${v===cur}" data-v="${i}">${lab[i]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;on(vals[+b.dataset.v]);openSetDraw()}}
+function openSet(){D=JSON.parse(JSON.stringify({pl:S.pl.map(p=>({n:p.n,a:p.a})),len:S.len,timer:S.timer,voice:S.voice}));openSetDraw();$('set').showModal()}
+function syncNames(){document.querySelectorAll('#sP input').forEach((e,i)=>{if(D.pl[i])D.pl[i].n=e.value})}
+function openSetDraw(){syncNames();
+ seg('sN',[1,2,3,4],D.pl.length,['1','2','3','4'],n=>{syncNames();const k=Object.keys(INS);while(D.pl.length<n)D.pl.push({n:'Giocatore '+(D.pl.length+1),a:k[D.pl.length%k.length]});D.pl.length=n});
+ $('sP').innerHTML=D.pl.map((p,i)=>`<div class="prow" style="--pc:${PC[i]}"><span class="dot" style="background:${PC[i]}"></span><input maxlength="16" value="${esc(p.n)}" aria-label="Nome giocatore ${i+1}"><span></span><div class="ins">${Object.keys(INS).map(k=>`<button aria-pressed="${p.a===k}" data-p="${i}" data-a="${k}" title="${INS[k].n}" aria-label="${INS[k].n}">${ico(k)}</button>`).join('')}</div></div>`).join('');
+ seg('sL',[6,8,10],D.len,['6 note','8 note','10 note'],v=>D.len=v);
+ seg('sT',[0,20,30],D.timer,['Senza tempo','20 secondi','30 secondi'],v=>D.timer=v);
+ seg('sV',[true,false],D.voice,['Sì','No'],v=>D.voice=v)}
+$('sP').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;D.pl[+b.dataset.p].a=b.dataset.a;openSetDraw()};
+$('sGo').onclick=()=>{syncNames();S.pl=D.pl.map((p,i)=>({n:p.n.trim()||'Giocatore '+(i+1),a:p.a,k:0}));S.len=D.len;S.timer=D.timer;S.voice=D.voice;$('set').close();newGame()};
+function newGame(){S.pl.forEach(p=>p.k=0);S.cur=0;S.ph='play';S.fin=null;S.win=null;save();render();say('Si comincia! Tocca a '+S.pl[0].n)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ===== ripasso ===== */
+let ST=0;function drawStudy(){$('etabs').innerHTML=ERE.map((e,i)=>`<button aria-pressed="${i===ST}" data-e="${i}">${e}</button>`).join('');
+ $('elist').innerHTML=STUDIO[ST].map(([t,a,y,w])=>`<div class="sit"><span class="yr">${y}</span><span class="tt">«${esc(t)}» <span class="ar">· ${esc(a)}</span></span><a class="lis" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a+' '+t)}" aria-label="Ascolta ${esc(t)}"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a><span class="wh">${esc(w)}</span></div>`).join('')}
+$('etabs').onclick=e=>{const b=e.target.closest('button');if(b){ST=+b.dataset.e;drawStudy()}};
+$('bStudy').onclick=()=>{drawStudy();$('study').showModal()};
+
+/* ===== comandi ===== */
+$('spin').onclick=spin;$('bSet').onclick=openSet;
+$('bSnd').onclick=()=>{SON=!SON;try{localStorage[KEY+'-snd']=SON?'1':'0'}catch{}$('bSnd').classList.toggle('mute',!SON);if(!SON)hush();else ac()};
+$('bFs').onclick=()=>{const d=document;if(!d.fullscreenElement)(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||(()=>{})).call(d.documentElement);else(d.exitFullscreen||d.webkitExitFullscreen).call(d)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if($('qd').open&&QS){if(!QS.done){const i='abcd1234'.indexOf(e.key.toLowerCase());if(i>=0){const b=$('opts').children[i%4];if(b)answer(+b.dataset.k)}}else if(e.key==='Enter'||e.key===' '){e.preventDefault();$('qnext').click()}}else if(!document.querySelector('dialog[open]')&&(e.key===' '||e.key==='Enter')){e.preventDefault();spin()}});
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+
+// ===== ritorno a rooMusic =====
+function home(){let app=false;try{const o=window.opener;app=!!o&&!o.closed&&/\/(index\.html)?$/.test(o.location.pathname)}catch{}
+ if(app){window.close();setTimeout(()=>{location.href='./?app'},300)}else location.href='./?app'}
+$('home').onclick=home;
+/* ===== avvio ===== */
+S=load()||def();drawRec();$('bSnd').classList.toggle('mute',!SON);render();
+if(!load())openSet();
+else if(S.ph==='done'&&S.win!=null)staffDone(S.win);
+else if(S.ph==='pick')openPick();
+else if(S.ph==='final'&&S.fin&&S.fin.b)finalQ();
+</script></body></html>
